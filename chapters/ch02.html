@@ -107,7 +107,6 @@
       <li><a href="#examples"><span data-lang-th>2.7 ตัวอย่างในงานเกษตร</span><span data-lang-en>2.7 Agricultural examples</span></a></li>
       <li><a href="#choose"><span data-lang-th>2.8 จะเลือกแบบไหนดี</span><span data-lang-en>2.8 Choosing a scheme</span></a></li>
       <li><a href="#activity"><span data-lang-th>2.9 กิจกรรมในชั้นเรียน</span><span data-lang-en>2.9 In-class activity</span></a></li>
-      <li><a href="#lab"><span data-lang-th>2.10 ปฏิบัติการที่ 2</span><span data-lang-en>2.10 Laboratory 2</span></a></li>
       <li><a href="#summary"><span data-lang-th>สรุปและคำศัพท์สำคัญ</span><span data-lang-en>Summary &amp; key terms</span></a></li>
       <li><a href="#posttest"><span data-lang-th>แบบทดสอบหลังเรียน</span><span data-lang-en>Post-test</span></a></li>
       <li><a href="#references"><span data-lang-th>รายการอ้างอิง</span><span data-lang-en>References</span></a></li>
@@ -926,133 +925,6 @@
       </div>
     </section>
 
-    <!-- --------------------------------------------------- 2.10 --------- -->
-    <section id="lab">
-      <h2><span data-lang-th>2.10 ปฏิบัติการที่ 2</span><span data-lang-en>2.10 Laboratory 2</span></h2>
-
-      <div class="lab">
-        <div class="lab__head">
-          <div class="lab__icon"><i class="fa-solid fa-flask-vial"></i></div>
-          <div>
-            <h3><span data-lang-th>ปฏิบัติการที่ 2 — วัดผลของการป้อนกลับด้วยชุดควบคุมอุณหภูมิ</span><span data-lang-en>Laboratory 2 — Measuring what feedback actually buys you</span></h3>
-            <p><span data-lang-th>กลุ่มละ 3–4 คน &middot; 2 ชั่วโมง &middot; ห้องปฏิบัติการระบบอัตโนมัติ</span><span data-lang-en>Groups of 3–4 &middot; 2 hours &middot; Automation laboratory</span></p>
-          </div>
-        </div>
-        <div class="lab__body">
-
-          <div class="lab__meta">
-            <span class="badge badge--sky"><i class="fa-solid fa-bullseye"></i> <span data-lang-th>สอดคล้องกับวัตถุประสงค์ข้อ 4–6</span><span data-lang-en>Maps to objectives 4–6</span></span>
-            <span class="badge badge--steel"><i class="fa-solid fa-percent"></i> <span data-lang-th>อยู่ในหมวดปฏิบัติการ งานมอบหมาย และโครงงาน 35%</span><span data-lang-en>part of the 35% for laboratory work, assignments and project</span></span>
-          </div>
-
-          <h4><span data-lang-th>วัตถุประสงค์ของปฏิบัติการ</span><span data-lang-en>Laboratory objectives</span></h4>
-          <ol>
-            <li><span data-lang-th>สร้างระบบควบคุมอุณหภูมิแบบเปิดและแบบปิดบนฮาร์ดแวร์ชุดเดียวกัน</span><span data-lang-en>Build both an open-loop and a closed-loop temperature controller on the same hardware.</span></li>
-            <li><span data-lang-th>วัดการตอบสนองของทั้งสองระบบต่อสิ่งรบกวนที่ควบคุมขนาดได้</span><span data-lang-en>Measure how each responds to a disturbance of known size.</span></li>
-            <li><span data-lang-th>เปรียบเทียบความคลาดเคลื่อนที่วัดได้กับค่าที่ทำนายจากสมการ (2.4)</span><span data-lang-en>Compare the measured error against the prediction of equation (2.4).</span></li>
-          </ol>
-
-          <h4><span data-lang-th>อุปกรณ์</span><span data-lang-en>Equipment</span></h4>
-          <ul class="checklist">
-            <li><span data-lang-th>กล่องทดลองอุณหภูมิ พร้อมหลอดไส้ 12 V เป็นฮีตเตอร์ และพัดลม 12 V เป็นตัวสร้างสิ่งรบกวน</span><span data-lang-en>A small thermal chamber with a 12 V lamp as heater and a 12 V fan as the disturbance source</span></li>
-            <li><span data-lang-th>เซนเซอร์อุณหภูมิ (LM35, DS18B20 หรือเทอร์โมคัปเปิลชนิด K พร้อมโมดูลอ่านค่า)</span><span data-lang-en>A temperature sensor (LM35, DS18B20 or a type-K thermocouple with its module)</span></li>
-            <li><span data-lang-th>ไมโครคอนโทรลเลอร์หรือ PLC ที่มีเอาต์พุต PWM/อนาล็อก</span><span data-lang-en>A microcontroller or PLC with a PWM or analogue output</span></li>
-            <li><span data-lang-th>แหล่งจ่ายไฟ 12 VDC, มัลติมิเตอร์, นาฬิกาจับเวลา</span><span data-lang-en>A 12 VDC supply, a multimeter and a stopwatch</span></li>
-            <li><span data-lang-th>คอมพิวเตอร์สำหรับบันทึกข้อมูลลงไฟล์ CSV</span><span data-lang-en>A computer to log readings to a CSV file</span></li>
-          </ul>
-
-          <h4><span data-lang-th>ขั้นตอนการทดลอง</span><span data-lang-en>Procedure</span></h4>
-          <ol class="steps">
-            <li><b><span data-lang-th>หาค่าอัตราขยายของกระบวนการ \( K \)</span><span data-lang-en>Find the process gain \( K \)</span></b><br>
-              <span data-lang-th>สั่งฮีตเตอร์ที่ 50% แล้วปล่อยจนอุณหภูมิเข้าสู่สถานะคงตัว บันทึกอุณหภูมิที่เพิ่มขึ้นจากค่าเริ่มต้น คำนวณ \( K = \Delta y / \Delta u \)</span>
-              <span data-lang-en>Drive the heater at 50% until the temperature settles, record the rise above ambient, and compute \( K = \Delta y / \Delta u \).</span></li>
-            <li><b><span data-lang-th>ทดลองระบบเปิด</span><span data-lang-en>Open-loop run</span></b><br>
-              <span data-lang-th>คำนวณคำสั่งคงที่ \( u_0 = r / K \) สำหรับเป้าหมาย \( r \) ที่กำหนด สั่งค่านี้ค้างไว้ บันทึกอุณหภูมิทุก 5 วินาที เป็นเวลา 5 นาที</span>
-              <span data-lang-en>Compute the fixed command \( u_0 = r / K \) for the assigned setpoint, hold it, and log the temperature every 5 s for five minutes.</span></li>
-            <li><b><span data-lang-th>ใส่สิ่งรบกวน</span><span data-lang-en>Apply the disturbance</span></b><br>
-              <span data-lang-th>ที่นาทีที่ 3 เปิดพัดลมค้างไว้ บันทึกต่อจนครบ 5 นาที บันทึกอุณหภูมิสุดท้ายเป็น \( y_{\text{ol}} \)</span>
-              <span data-lang-en>At minute three, switch the fan on and leave it on. Continue logging to five minutes and record the final temperature as \( y_{\text{ol}} \).</span></li>
-            <li><b><span data-lang-th>เขียนโปรแกรมควบคุมสัดส่วน</span><span data-lang-en>Program proportional control</span></b><br>
-              <span data-lang-th>เปลี่ยนโปรแกรมให้คำนวณ \( u = K_p (r - y) \) โดยจำกัดค่าไว้ในช่วง 0–100% เริ่มด้วย \( K_p = 2 \)</span>
-              <span data-lang-en>Change the program to compute \( u = K_p (r - y) \), clamped to 0–100%, starting with \( K_p = 2 \).</span></li>
-            <li><b><span data-lang-th>ทดลองระบบปิดซ้ำเงื่อนไขเดิม</span><span data-lang-en>Repeat closed-loop under identical conditions</span></b><br>
-              <span data-lang-th>ทำซ้ำขั้นตอนที่ 2–3 ทุกประการ บันทึกอุณหภูมิสุดท้ายเป็น \( y_{\text{cl}} \)</span>
-              <span data-lang-en>Repeat steps 2–3 exactly, and record the final temperature as \( y_{\text{cl}} \).</span></li>
-            <li><b><span data-lang-th>ทำซ้ำที่อัตราขยายอื่น</span><span data-lang-en>Sweep the gain</span></b><br>
-              <span data-lang-th>ทำซ้ำขั้นตอนที่ 5 ด้วย \( K_p = 4 \) และ \( K_p = 8 \) สังเกตทั้งความคลาดเคลื่อนและอาการแกว่ง</span>
-              <span data-lang-en>Repeat step 5 with \( K_p = 4 \) and \( K_p = 8 \), watching both the error and any oscillation.</span></li>
-          </ol>
-
-          <h4><span data-lang-th>ตารางบันทึกผลที่ 2.1</span><span data-lang-en>Data sheet 2.1</span></h4>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th><span data-lang-th>การทดลอง</span><span data-lang-en>Run</span></th>
-                  <th>\( K_p \)</th>
-                  <th><span data-lang-th>อุณหภูมิก่อนใส่สิ่งรบกวน (°C)</span><span data-lang-en>Temp. before disturbance (°C)</span></th>
-                  <th><span data-lang-th>อุณหภูมิหลังใส่สิ่งรบกวน (°C)</span><span data-lang-en>Temp. after disturbance (°C)</span></th>
-                  <th>\( |e_{\text{ss}}| \) <span data-lang-th>วัดได้</span><span data-lang-en>measured</span></th>
-                  <th>\( |e_{\text{ss}}| \) <span data-lang-th>ทำนาย</span><span data-lang-en>predicted</span></th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td><span data-lang-th>ระบบเปิด</span><span data-lang-en>Open loop</span></td><td>—</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-                <tr><td><span data-lang-th>ระบบปิด</span><span data-lang-en>Closed loop</span></td><td>2</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-                <tr><td><span data-lang-th>ระบบปิด</span><span data-lang-en>Closed loop</span></td><td>4</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-                <tr><td><span data-lang-th>ระบบปิด</span><span data-lang-en>Closed loop</span></td><td>8</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <h4><span data-lang-th>การวิเคราะห์ผล</span><span data-lang-en>Analysis</span></h4>
-          <ol>
-            <li><span data-lang-th>พล็อตกราฟอุณหภูมิเทียบเวลาของทั้งสี่การทดลองลงในแกนเดียวกัน พร้อมเส้นประแสดงค่า \( r \)</span><span data-lang-en>Plot all four temperature traces on one set of axes, with \( r \) as a dashed line.</span></li>
-            <li><span data-lang-th>คำนวณค่าทำนายจากสมการ (2.4) แล้วเทียบกับค่าที่วัดได้ อธิบายสาเหตุของความแตกต่างอย่างน้อย 2 ข้อ</span><span data-lang-en>Compute the prediction from equation (2.4), compare with measurement, and give at least two reasons for any gap.</span></li>
-            <li><span data-lang-th>อัตราส่วน \( |e_{\text{ol}}| / |e_{\text{cl}}| \) ที่วัดได้ เข้าใกล้ \( 1 + K K_p \) หรือไม่</span><span data-lang-en>Does the measured ratio \( |e_{\text{ol}}| / |e_{\text{cl}}| \) approach \( 1 + K K_p \)?</span></li>
-            <li><span data-lang-th>ที่ \( K_p = 8 \) พบอาการแกว่งหรือไม่ ถ้าพบ ให้ประมาณคาบการแกว่งและอธิบายว่าเหตุใดสมการ (2.4) จึงทำนายเรื่องนี้ไม่ได้</span><span data-lang-en>Did oscillation appear at \( K_p = 8 \)? If so, estimate its period and explain why equation (2.4) cannot predict it.</span></li>
-            <li><span data-lang-th>หากต้องนำระบบนี้ไปใช้กับโรงเรือนจริงที่มีปริมาตรอากาศมากกว่า 1,000 เท่า ควรปรับอะไรบ้าง</span><span data-lang-en>If this scheme were scaled to a real greenhouse with a thousand times the air volume, what would have to change?</span></li>
-          </ol>
-
-          <h4><span data-lang-th>สิ่งที่ต้องส่ง</span><span data-lang-en>Deliverables</span></h4>
-          <ul class="checklist">
-            <li><span data-lang-th>รายงานปฏิบัติการไม่เกิน 5 หน้า ส่งภายใน 1 สัปดาห์</span><span data-lang-en>A report of at most five pages, due within one week.</span></li>
-            <li><span data-lang-th>ไฟล์ CSV ของข้อมูลที่บันทึกทั้งสี่การทดลอง</span><span data-lang-en>The CSV log files from all four runs.</span></li>
-            <li><span data-lang-th>กราฟเปรียบเทียบพร้อมคำอธิบายแกนและหน่วยครบถ้วน</span><span data-lang-en>The comparison plot with fully labelled axes and units.</span></li>
-            <li><span data-lang-th>ตารางเปรียบเทียบค่าวัดกับค่าทำนายจากสมการ (2.4)</span><span data-lang-en>The measured-versus-predicted table based on equation (2.4).</span></li>
-            <li><span data-lang-th>โค้ดโปรแกรมควบคุมที่ใช้จริง พร้อมคำอธิบายบรรทัดสำคัญ</span><span data-lang-en>The control code actually used, with the key lines commented.</span></li>
-          </ul>
-
-          <h4><span data-lang-th>เกณฑ์การให้คะแนน</span><span data-lang-en>Marking rubric</span></h4>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th><span data-lang-th>เกณฑ์</span><span data-lang-en>Criterion</span></th>
-                  <th><span data-lang-th>คะแนน</span><span data-lang-en>Marks</span></th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td><span data-lang-th>สร้างและทดสอบระบบทั้งสองแบบได้สำเร็จ</span><span data-lang-en>Both schemes built and tested successfully</span></td><td>25</td></tr>
-                <tr><td><span data-lang-th>คุณภาพข้อมูลและกราฟ (หน่วย แกน ความสม่ำเสมอของการวัด)</span><span data-lang-en>Data and plot quality: units, axes, sampling consistency</span></td><td>20</td></tr>
-                <tr><td><span data-lang-th>การเปรียบเทียบกับสมการ (2.4) และการอธิบายความคลาดเคลื่อน</span><span data-lang-en>Comparison with equation (2.4) and explanation of the gap</span></td><td>25</td></tr>
-                <tr><td><span data-lang-th>การอภิปรายเรื่องอัตราขยายกับการแกว่ง</span><span data-lang-en>Discussion of gain versus oscillation</span></td><td>20</td></tr>
-                <tr><td><span data-lang-th>ความปลอดภัยและความเป็นระเบียบในการปฏิบัติงาน</span><span data-lang-en>Safe and orderly laboratory practice</span></td><td>10</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="callout callout--danger" style="margin-bottom:0">
-            <div class="callout__title"><i class="fa-solid fa-helmet-safety"></i> <span data-lang-th>ความปลอดภัย</span><span data-lang-en>Safety</span></div>
-            <p>
-              <span data-lang-th>หลอดไส้ที่ใช้เป็นฮีตเตอร์ร้อนพอที่จะทำให้ผิวหนังพองได้ ห้ามสัมผัสขณะจ่ายไฟและรออย่างน้อย 2 นาทีหลังตัดไฟก่อนแตะต้อง ตรวจสอบว่ากล่องทดลองระบายความร้อนได้และไม่มีวัสดุติดไฟอยู่ใกล้ ตัดไฟทุกครั้งก่อนแก้ไขวงจรตามหลัก lockout–tagout</span>
-              <span data-lang-en>The lamp used as a heater gets hot enough to blister skin. Never touch it while powered, and wait at least two minutes after switching off. Check that the chamber can vent its heat and that nothing flammable is nearby. Always kill power before rewiring, following lockout–tagout.</span>
-            </p>
-          </div>
-
-        </div>
-      </div>
-    </section>
 
     <!-- --------------------------------------------------- Summary ------ -->
     <section id="summary">
@@ -1164,7 +1036,6 @@
         <ul>
           <li><a href="#pretest"><span data-lang-th>แบบทดสอบก่อนเรียน</span><span data-lang-en>Pre-test</span></a></li>
           <li><a href="#open-closed"><span data-lang-th>ระบบเปิด vs ระบบปิด</span><span data-lang-en>Open vs closed loop</span></a></li>
-          <li><a href="#lab"><span data-lang-th>ปฏิบัติการที่ 2</span><span data-lang-en>Laboratory 2</span></a></li>
           <li><a href="#references"><span data-lang-th>รายการอ้างอิง</span><span data-lang-en>References</span></a></li>
         </ul>
       </div>

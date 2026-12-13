@@ -106,7 +106,6 @@
       <li><a href="#compare"><span data-lang-th>5.6 การเปรียบเทียบและการตัดสินใจ</span><span data-lang-en>5.6 Comparison and decisions</span></a></li>
       <li><a href="#practice"><span data-lang-th>5.7 แบบฝึกปฏิบัติ</span><span data-lang-en>5.7 Practical exercises</span></a></li>
       <li><a href="#activity"><span data-lang-th>5.8 กิจกรรมในชั้นเรียน</span><span data-lang-en>5.8 In-class activity</span></a></li>
-      <li><a href="#lab"><span data-lang-th>5.9 ปฏิบัติการที่ 5</span><span data-lang-en>5.9 Laboratory 5</span></a></li>
       <li><a href="#summary"><span data-lang-th>สรุปและคำศัพท์สำคัญ</span><span data-lang-en>Summary &amp; key terms</span></a></li>
       <li><a href="#posttest"><span data-lang-th>แบบทดสอบหลังเรียน</span><span data-lang-en>Post-test</span></a></li>
       <li><a href="#references"><span data-lang-th>รายการอ้างอิง</span><span data-lang-en>References</span></a></li>
@@ -860,126 +859,6 @@
       </div>
     </section>
 
-    <!-- ---------------------------------------------------- 5.9 --------- -->
-    <section id="lab">
-      <h2><span data-lang-th>5.9 ปฏิบัติการที่ 5</span><span data-lang-en>5.9 Laboratory 5</span></h2>
-
-      <div class="lab">
-        <div class="lab__head">
-          <div class="lab__icon"><i class="fa-solid fa-flask-vial"></i></div>
-          <div>
-            <h3><span data-lang-th>ปฏิบัติการที่ 5 — เดินสาย I/O และสเกลสัญญาณอนาล็อกบน PLC จริง</span><span data-lang-en>Laboratory 5 — Wiring I/O and scaling an analogue input on a real PLC</span></h3>
-            <p><span data-lang-th>กลุ่มละ 2–3 คน &middot; 4 ชั่วโมง (2 คาบ) &middot; ห้องปฏิบัติการระบบอัตโนมัติ</span><span data-lang-en>Groups of 2–3 &middot; 4 hours across two sessions &middot; Automation laboratory</span></p>
-          </div>
-        </div>
-        <div class="lab__body">
-
-          <div class="lab__meta">
-            <span class="badge badge--sky"><i class="fa-solid fa-bullseye"></i> <span data-lang-th>สอดคล้องกับวัตถุประสงค์ข้อ 2–6</span><span data-lang-en>Maps to objectives 2–6</span></span>
-            <span class="badge badge--steel"><i class="fa-solid fa-percent"></i> <span data-lang-th>อยู่ในหมวดปฏิบัติการ งานมอบหมาย และโครงงาน 35%</span><span data-lang-en>part of the 35% for laboratory work, assignments and project</span></span>
-          </div>
-
-          <h4><span data-lang-th>อุปกรณ์</span><span data-lang-en>Equipment</span></h4>
-          <ul class="checklist">
-            <li><span data-lang-th>ชุดฝึก PLC พร้อมโมดูลอนาล็อกอินพุตอย่างน้อย 2 ช่อง</span><span data-lang-en>A PLC trainer with an analogue input module of at least two channels</span></li>
-            <li><span data-lang-th>เซนเซอร์พร็อกซิมิตีแบบ PNP หนึ่งตัว และแบบ NPN หนึ่งตัว</span><span data-lang-en>One PNP and one NPN proximity sensor</span></li>
-            <li><span data-lang-th>เครื่องจำลองสัญญาณ 4–20 mA หรือโพเทนชิโอมิเตอร์พร้อมแหล่งจ่าย</span><span data-lang-en>A 4–20 mA signal simulator, or a potentiometer with a supply</span></li>
-            <li><span data-lang-th>เซนเซอร์ความชื้นดินที่สอบเทียบแล้วจากปฏิบัติการที่ 3</span><span data-lang-en>The soil-moisture probe calibrated in Laboratory 3</span></li>
-            <li><span data-lang-th>มัลติมิเตอร์ และหน้าจอ HMI หรือซอฟต์แวร์มอนิเตอร์ของผู้ผลิต</span><span data-lang-en>A multimeter, and an HMI or the vendor&rsquo;s monitoring software</span></li>
-          </ul>
-
-          <h4><span data-lang-th>ขั้นตอนการทดลอง</span><span data-lang-en>Procedure</span></h4>
-          <ol class="steps">
-            <li><b><span data-lang-th>เดินสายเซนเซอร์ทั้งสองแบบ</span><span data-lang-en>Wire both sensor types</span></b><br>
-              <span data-lang-th>ต่อเซนเซอร์ PNP เข้าอินพุต X0 ให้ถูกขั้ว ทดสอบจนไฟติด จากนั้นต่อเซนเซอร์ NPN เข้า X1 บันทึกว่าต้องเปลี่ยนอะไรที่ขั้วคอมมอน และวัดแรงดันที่ขั้ว X ทั้งสองกรณีด้วยมัลติมิเตอร์</span>
-              <span data-lang-en>Wire the PNP sensor to X0 correctly and prove the light comes on, then the NPN sensor to X1. Record what had to change at the common terminal, and measure the terminal voltage in both cases.</span></li>
-            <li><b><span data-lang-th>ทดลองต่อผิดโดยเจตนา</span><span data-lang-en>Get it deliberately wrong</span></b><br>
-              <span data-lang-th>สลับคอมมอนของ X0 ให้ผิดชนิด บันทึกอาการที่สังเกตได้และแรงดันที่วัดได้ที่ขั้วอินพุต อธิบายด้วยทิศทางการไหลของกระแสว่าทำไมจึงไม่มีอะไรเกิดขึ้น</span>
-              <span data-lang-en>Move X0&rsquo;s common to the wrong polarity. Record the symptom and the measured terminal voltage, and explain from the direction of current flow why nothing happens.</span></li>
-            <li><b><span data-lang-th>สเกลสัญญาณ 4–20 mA</span><span data-lang-en>Scale the 4–20 mA input</span></b><br>
-              <span data-lang-th>ป้อนสัญญาณที่ 4, 8, 12, 16 และ 20 mA บันทึกค่าดิบที่อ่านได้ในรีจิสเตอร์ พล็อตกราฟค่าดิบเทียบกระแส แล้วหาค่า \( x_{\min} \) และ \( x_{\max} \) จริงของโมดูล</span>
-              <span data-lang-en>Inject 4, 8, 12, 16 and 20 mA, record the raw register value at each, plot raw against current, and determine the module&rsquo;s actual \( x_{\min} \) and \( x_{\max} \).</span></li>
-            <li><b><span data-lang-th>เขียนตรรกะการสเกลสองแบบ</span><span data-lang-en>Write both scaling orders</span></b><br>
-              <span data-lang-th>เขียนทั้งแบบคูณก่อนหารและแบบหารก่อนคูณลงในโปรแกรมเดียวกัน โดยเก็บผลลัพธ์ไว้คนละรีจิสเตอร์ บันทึกค่าทั้งสองที่ทุกจุดทดสอบลงตารางที่ 5.1</span>
-              <span data-lang-en>Implement both the multiply-first and divide-first orders in one program, results in separate registers, and record both at every test point in data sheet 5.1.</span></li>
-            <li><b><span data-lang-th>ควบคุมด้วยแถบตาย</span><span data-lang-en>Control with a deadband</span></b><br>
-              <span data-lang-th>ใช้เซนเซอร์ความชื้นดินจากปฏิบัติการที่ 3 สั่งไฟแสดงผลแทนวาล์ว โดยเปิดที่ต่ำกว่า 55 %VWC และปิดที่ 65 %VWC นับจำนวนครั้งการสลับใน 10 นาที จากนั้นลดแถบตายเหลือ 0 แล้วนับใหม่</span>
-              <span data-lang-en>Using the Laboratory 3 probe, drive a lamp in place of a valve: on below 55 %VWC, off at 65 %VWC. Count switching events over ten minutes, then collapse the deadband to zero and count again.</span></li>
-            <li><b><span data-lang-th>ทดสอบการคงค่าในหน่วยความจำ</span><span data-lang-en>Test memory retention</span></b><br>
-              <span data-lang-th>ตั้งตัวนับไว้สองตัว ตัวหนึ่งเป็น retentive อีกตัวเป็นธรรมดา นับให้ได้ค่าหนึ่ง แล้วตัดไฟ PLC 30 วินาที จ่ายไฟใหม่และบันทึกค่าของทั้งสองตัว</span>
-              <span data-lang-en>Set up two counters, one retentive and one ordinary, count them up, remove power for 30 s, restore it and record both values.</span></li>
-          </ol>
-
-          <h4><span data-lang-th>ตารางบันทึกผลที่ 5.1</span><span data-lang-en>Data sheet 5.1</span></h4>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th><span data-lang-th>กระแสที่ป้อน (mA)</span><span data-lang-en>Injected current (mA)</span></th>
-                  <th><span data-lang-th>ค่าดิบที่อ่านได้</span><span data-lang-en>Raw count</span></th>
-                  <th><span data-lang-th>ค่าที่คาดจากสมการ (5.2)</span><span data-lang-en>Predicted by (5.2)</span></th>
-                  <th><span data-lang-th>ผลแบบคูณก่อน</span><span data-lang-en>Multiply-first result</span></th>
-                  <th><span data-lang-th>ผลแบบหารก่อน</span><span data-lang-en>Divide-first result</span></th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td>4</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-                <tr><td>8</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-                <tr><td>12</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-                <tr><td>16</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-                <tr><td>20</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <h4><span data-lang-th>การวิเคราะห์ผล</span><span data-lang-en>Analysis</span></h4>
-          <ol>
-            <li><span data-lang-th>กราฟค่าดิบเทียบกระแสเป็นเส้นตรงหรือไม่ และค่า \( x_{\min} \) ที่วัดได้ตรงกับที่คู่มือระบุหรือไม่ ถ้าไม่ตรงจะกระทบผลการสเกลอย่างไร</span><span data-lang-en>Is raw against current linear, and does the measured \( x_{\min} \) match the manual? If not, how does that affect the scaled result?</span></li>
-            <li><span data-lang-th>ที่จุดทดสอบใดที่ผลแบบหารก่อนให้ค่าผิดมากที่สุด และเพราะเหตุใดจึงเป็นจุดนั้น</span><span data-lang-en>At which test point is the divide-first result worst, and why that point in particular?</span></li>
-            <li><span data-lang-th>จำนวนครั้งการสลับลดลงกี่เท่าเมื่อใส่แถบตาย 10 %VWC และถ้ารีเลย์มีอายุหนึ่งล้านครั้ง อายุใช้งานต่างกันกี่ปี</span><span data-lang-en>By what factor did switching fall with a 10 %VWC deadband, and at a one-million-operation relay life, how many years does that difference represent?</span></li>
-            <li><span data-lang-th>จากการทดลองตัดไฟ ตัวนับใดคงค่าไว้ได้ และเหตุใดจึงไม่ควรเก็บสถานะขั้นของลำดับการทำงานไว้แบบ retentive</span><span data-lang-en>Which counter survived the outage, and why should a sequence&rsquo;s step state nevertheless not be retentive?</span></li>
-            <li><span data-lang-th>ถ้าต้องวัดอุณหภูมิช่วง −10 ถึง 60 °C ด้วยโมดูลเดิม สมการ (5.2) จะเปลี่ยนไปอย่างไร และต้องระวังอะไรเป็นพิเศษเรื่องค่าติดลบในรีจิสเตอร์</span><span data-lang-en>If the range became −10 to 60 °C on the same module, how does equation (5.2) change, and what needs care about negative values in a register?</span></li>
-          </ol>
-
-          <h4><span data-lang-th>สิ่งที่ต้องส่ง</span><span data-lang-en>Deliverables</span></h4>
-          <ul class="checklist">
-            <li><span data-lang-th>รายงานปฏิบัติการไม่เกิน 6 หน้า ส่งภายใน 1 สัปดาห์</span><span data-lang-en>A report of at most six pages, due within one week.</span></li>
-            <li><span data-lang-th>ตารางสัญลักษณ์ของโปรแกรมทั้งหมด พร้อมระบุชนิดหน้าสัมผัสของทุกอินพุต</span><span data-lang-en>The full symbol table, stating the contact type of every input.</span></li>
-            <li><span data-lang-th>แผนผังการเดินสายของอินพุตทั้งสองแบบ แสดงทิศทางการไหลของกระแสอย่างชัดเจน</span><span data-lang-en>Wiring diagrams for both input types, with the current direction shown clearly.</span></li>
-            <li><span data-lang-th>กราฟค่าดิบเทียบกระแส และตารางเปรียบเทียบผลการสเกลสองแบบ</span><span data-lang-en>The raw-versus-current plot and the table comparing the two scaling orders.</span></li>
-            <li><span data-lang-th>ไฟล์โปรแกรม PLC พร้อมคอมเมนต์ทุกบรรทัดที่ทำการคำนวณ</span><span data-lang-en>The PLC project with every arithmetic rung commented.</span></li>
-          </ul>
-
-          <h4><span data-lang-th>เกณฑ์การให้คะแนน</span><span data-lang-en>Marking rubric</span></h4>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th><span data-lang-th>เกณฑ์</span><span data-lang-en>Criterion</span></th>
-                  <th><span data-lang-th>คะแนน</span><span data-lang-en>Marks</span></th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td><span data-lang-th>เดินสาย PNP และ NPN ได้ถูกต้อง และอธิบายอาการตอนต่อผิดได้ด้วยทิศทางกระแส</span><span data-lang-en>Both sensor types wired correctly, with the mis-wired symptom explained by current direction</span></td><td>25</td></tr>
-                <tr><td><span data-lang-th>คุณภาพข้อมูลการสเกลและการหาค่าปลายพิสัยจริงของโมดูล</span><span data-lang-en>Quality of the scaling data and of the module&rsquo;s measured endpoints</span></td><td>20</td></tr>
-                <tr><td><span data-lang-th>การเปรียบเทียบลำดับคำสั่งสองแบบและการอธิบายการตัดเศษ</span><span data-lang-en>Comparison of the two instruction orders and the truncation explanation</span></td><td>20</td></tr>
-                <tr><td><span data-lang-th>การทดลองแถบตายและการเชื่อมโยงกับอายุของรีเลย์</span><span data-lang-en>The deadband experiment and its link to relay life</span></td><td>20</td></tr>
-                <tr><td><span data-lang-th>ตารางสัญลักษณ์ ความเป็นระเบียบของโปรแกรม และความปลอดภัยในการปฏิบัติงาน</span><span data-lang-en>Symbol table, program tidiness and safe working</span></td><td>15</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="callout callout--danger" style="margin-bottom:0">
-            <div class="callout__title"><i class="fa-solid fa-helmet-safety"></i> <span data-lang-th>ความปลอดภัย</span><span data-lang-en>Safety</span></div>
-            <p class="mb-0">
-              <span data-lang-th>ขั้นตอนที่ 6 ต้องตัดไฟให้ PLC ซึ่งต้องทำที่เบรกเกอร์ของชุดฝึกเท่านั้น ห้ามถอดขั้วต่อขณะจ่ายไฟ เพราะอาจเกิดอาร์กที่ขั้วและทำให้โมดูลเสียหาย ก่อนต่อเครื่องจำลองสัญญาณ 4–20 mA ให้ตรวจสอบว่าตั้งโหมดถูกต้อง เพราะการป้อนแรงดันเข้าช่องที่ตั้งไว้รับกระแสจะทำให้โมดูลอนาล็อกเสียหายถาวร และต้องตรวจขั้วบวกลบก่อนจ่ายไฟทุกครั้ง</span>
-              <span data-lang-en>Step 6 removes power from the PLC, which must be done at the trainer&rsquo;s breaker only — never unplug a connector while energised, as arcing at the pins can destroy a module. Before connecting the 4–20 mA simulator, confirm its mode: feeding voltage into a channel configured for current permanently damages an analogue module. Check polarity every time before applying power.</span>
-            </p>
-          </div>
-
-        </div>
-      </div>
-    </section>
 
     <!-- --------------------------------------------------- Summary ------ -->
     <section id="summary">
@@ -1095,7 +974,6 @@
           <li><a href="#pretest"><span data-lang-th>แบบทดสอบก่อนเรียน</span><span data-lang-en>Pre-test</span></a></li>
           <li><a href="#wiring"><span data-lang-th>การเดินสาย I/O</span><span data-lang-en>Wiring the I/O</span></a></li>
           <li><a href="#math"><span data-lang-th>การสเกลสัญญาณ</span><span data-lang-en>Scaling</span></a></li>
-          <li><a href="#lab"><span data-lang-th>ปฏิบัติการที่ 5</span><span data-lang-en>Laboratory 5</span></a></li>
           <li><a href="#references"><span data-lang-th>รายการอ้างอิง</span><span data-lang-en>References</span></a></li>
         </ul>
       </div>

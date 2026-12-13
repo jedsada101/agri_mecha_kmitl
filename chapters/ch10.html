@@ -106,7 +106,6 @@
       <li><a href="#planning"><span data-lang-th>10.6 การวางแผนเส้นทางและการครอบคลุมแปลง</span><span data-lang-en>10.6 Path planning and field coverage</span></a></li>
       <li><a href="#webots"><span data-lang-th>10.7 การจำลองด้วย Webots</span><span data-lang-en>10.7 Simulation in Webots</span></a></li>
       <li><a href="#activity"><span data-lang-th>10.8 กิจกรรมในชั้นเรียน</span><span data-lang-en>10.8 In-class activity</span></a></li>
-      <li><a href="#lab"><span data-lang-th>10.9 ปฏิบัติการที่ 10</span><span data-lang-en>10.9 Laboratory 10</span></a></li>
       <li><a href="#summary"><span data-lang-th>สรุปและคำศัพท์สำคัญ</span><span data-lang-en>Summary &amp; key terms</span></a></li>
       <li><a href="#posttest"><span data-lang-th>แบบทดสอบหลังเรียน</span><span data-lang-en>Post-test</span></a></li>
       <li><a href="#references"><span data-lang-th>รายการอ้างอิง</span><span data-lang-en>References</span></a></li>
@@ -1150,8 +1149,8 @@
       <h3><span data-lang-th>10.7.2 โครงของตัวควบคุม</span><span data-lang-en>10.7.2 The shape of a controller</span></h3>
 
       <p>
-        <span data-lang-th>ตัวควบคุมใน Webots คือโปรแกรมที่วนรอบเดียวกับที่รถจริงใช้ คือ อ่านเซนเซอร์ ปรับความเชื่อเรื่องตำแหน่ง ตัดสินใจ แล้วสั่งมอเตอร์ จากนั้นรอให้เวลาจำลองเดินไปหนึ่งคาบ โครงนี้ตรงกับรอบการสแกนของ PLC ในบทที่ 4 ทุกประการ และควรเขียนให้แยกส่วนกันชัดเจนตั้งแต่ต้น เพราะทั้งสี่ส่วนจะถูกย้ายไปรันบนรถจริงในปฏิบัติการที่ 10</span>
-        <span data-lang-en>A Webots controller is a program with the same loop a real vehicle runs: read the sensors, update the belief about position, decide, command the motors, then wait one simulation step. The structure matches the PLC scan cycle of Chapter 4 exactly, and the four parts should be kept clearly separate from the start, because all four move onto the real vehicle in Laboratory 10.</span>
+        <span data-lang-th>ตัวควบคุมใน Webots คือโปรแกรมที่วนรอบเดียวกับที่รถจริงใช้ คือ อ่านเซนเซอร์ ปรับความเชื่อเรื่องตำแหน่ง ตัดสินใจ แล้วสั่งมอเตอร์ จากนั้นรอให้เวลาจำลองเดินไปหนึ่งคาบ โครงนี้ตรงกับรอบการสแกนของ PLC ในบทที่ 4 ทุกประการ และควรเขียนให้แยกส่วนกันชัดเจนตั้งแต่ต้น เพราะทั้งสี่ส่วนจะถูกย้ายไปรันบนรถจริง</span>
+        <span data-lang-en>A Webots controller is a program with the same loop a real vehicle runs: read the sensors, update the belief about position, decide, command the motors, then wait one simulation step. The structure matches the PLC scan cycle of Chapter 4 exactly, and the four parts should be kept clearly separate from the start, because all four move onto the real vehicle.</span>
       </p>
 
       <ol class="steps">
@@ -1225,158 +1224,6 @@
       </div>
     </section>
 
-    <!-- ---------------------------------------------------- 10.9 -------- -->
-    <section id="lab">
-      <h2><span data-lang-th>10.9 ปฏิบัติการที่ 10</span><span data-lang-en>10.9 Laboratory 10</span></h2>
-
-      <div class="lab">
-        <div class="lab__head">
-          <div class="lab__icon"><i class="fa-solid fa-flask-vial"></i></div>
-          <div>
-            <h3><span data-lang-th>ปฏิบัติการที่ 10 — สอบเทียบการนับรอบล้อ และเทียบของจริงกับ Webots</span><span data-lang-en>Laboratory 10 — Calibrating odometry, and reality against Webots</span></h3>
-            <p><span data-lang-th>กลุ่มละ 3–4 คน &middot; 2 ชั่วโมง &middot; ลานปฏิบัติการหุ่นยนต์เคลื่อนที่</span><span data-lang-en>Groups of 3–4 &middot; 2 hours &middot; Mobile robot test area</span></p>
-          </div>
-        </div>
-        <div class="lab__body">
-
-          <div class="lab__meta">
-            <span class="badge badge--sky"><i class="fa-solid fa-bullseye"></i> <span data-lang-th>สอดคล้องกับวัตถุประสงค์ข้อ 3–8</span><span data-lang-en>Maps to objectives 3–8</span></span>
-            <span class="badge badge--steel"><i class="fa-solid fa-percent"></i> <span data-lang-th>อยู่ในหมวดปฏิบัติการ งานมอบหมาย และโครงงาน 35%</span><span data-lang-en>part of the 35% for laboratory work, assignments and project</span></span>
-            <span class="badge badge--gold"><i class="fa-solid fa-link"></i> <span data-lang-th>ใช้วงรอบควบคุมความเร็วจากบทที่ 7</span><span data-lang-en>Uses the speed loop of Chapter 7</span></span>
-          </div>
-
-          <h4><span data-lang-th>อุปกรณ์</span><span data-lang-en>Equipment</span></h4>
-          <ul class="checklist">
-            <li><span data-lang-th>รถหุ่นยนต์ขับเคลื่อนเชิงผลต่างพร้อมตัวเข้ารหัสที่ล้อทั้งสองข้าง</span><span data-lang-en>A differential-drive robot with an encoder on each wheel</span></li>
-            <li><span data-lang-th>คอมพิวเตอร์ที่ติดตั้ง Webots และ Python พร้อมตัวควบคุมตัวอย่างของรายวิชา</span><span data-lang-en>A computer with Webots and Python, and the course&rsquo;s example controller</span></li>
-            <li><span data-lang-th>ตลับเมตร ชอล์กหรือเทปตีเส้น และลูกดิ่งสำหรับทำเครื่องหมายจุดเริ่มต้น</span><span data-lang-en>A tape measure, chalk or line tape, and a plumb bob for marking the start point</span></li>
-            <li><span data-lang-th>แผ่นวัสดุสองชนิดสำหรับเปลี่ยนสภาพพื้น เช่น พื้นเรียบกับแผ่นยางหรือพรมหยาบ</span><span data-lang-en>Two surface materials for changing the ground, such as smooth floor and a rubber or coarse mat</span></li>
-          </ul>
-
-          <h4><span data-lang-th>ขั้นตอนการทดลอง</span><span data-lang-en>Procedure</span></h4>
-          <ol class="steps">
-            <li><b><span data-lang-th>ตรวจวงรอบความเร็วของล้อก่อน</span><span data-lang-en>Check the wheel speed loops first</span></b><br>
-              <span data-lang-th>สั่งความเร็วเท่ากันทั้งสองล้อ แล้ววัดความเร็วจริงของแต่ละข้างจากตัวเข้ารหัส ปรับวงรอบ PI ตามบทที่ 7 จนทั้งสองข้างตามค่าสั่งได้ภายใน 2% มิฉะนั้นการทดลองที่เหลือจะวัดแต่ความผิดพลาดของวงรอบควบคุม ไม่ใช่ของการนับรอบล้อ</span>
-              <span data-lang-en>Command equal speeds and measure each wheel&rsquo;s actual speed from its encoder, tuning the PI loop of Chapter 7 until both track the command within 2%. Otherwise the rest of the experiment measures the control loop&rsquo;s error rather than the odometry&rsquo;s.</span></li>
-            <li><b><span data-lang-th>ยืนยันจลนศาสตร์</span><span data-lang-en>Confirm the kinematics</span></b><br>
-              <span data-lang-th>สั่งคู่ \( (v, \omega) \) สามชุดที่ให้รัศมีวงเลี้ยวต่างกัน วัดรัศมีจริงจากรอยที่รถวิ่ง แล้วเทียบกับสมการ (10.3) บันทึกเปอร์เซ็นต์ความคลาดเคลื่อนของแต่ละชุด</span>
-              <span data-lang-en>Command three \( (v, \omega) \) pairs giving different turning radii, measure the actual radius from the track left on the ground, compare with equation (10.3), and record the percentage error of each.</span></li>
-            <li><b><span data-lang-th>ทดสอบสี่เหลี่ยมสองทิศ</span><span data-lang-en>The bidirectional square test</span></b><br>
-              <span data-lang-th>ทำเครื่องหมายจุดเริ่มต้นและทิศหัวรถ สั่งให้วิ่งสี่เหลี่ยมด้านละ 3 m ตามเข็มนาฬิกาห้ารอบ วัดตำแหน่งปลายทางทุกรอบ แล้วทำซ้ำทวนเข็มนาฬิกาอีกห้ารอบ นี่คือการทดสอบมาตรฐานที่แยกสาเหตุของความคลาดเคลื่อนสองอย่างออกจากกันได้</span>
-              <span data-lang-en>Mark the start point and heading, drive a 3 m square clockwise five times measuring the end point each run, then repeat anticlockwise. This is the standard test that separates the two sources of systematic error.</span></li>
-            <li><b><span data-lang-th>คำนวณค่าแก้และนำไปใช้</span><span data-lang-en>Compute the corrections and apply them</span></b><br>
-              <span data-lang-th>จากค่าเฉลี่ยของสองทิศ คำนวณมุม \( \alpha \) และ \( \beta \) ตามสมการ (10.25) แล้วหาค่าแก้ของระยะห่างล้อและอัตราส่วนรัศมีล้อตามสมการ (10.26) ใส่ค่าแก้ลงในโปรแกรม แล้วทำซ้ำขั้นตอนที่ 3 หนึ่งรอบเพื่อยืนยันว่าความคลาดเคลื่อนลดลง</span>
-              <span data-lang-en>From the two directional means compute the angles \( \alpha \) and \( \beta \) of equation (10.25), then the wheelbase and wheel-radius corrections of equation (10.26). Enter them in the program and repeat step 3 once to confirm the error has fallen.</span></li>
-            <li><b><span data-lang-th>เปลี่ยนพื้นผิวแล้ววัดความลื่นไถล</span><span data-lang-en>Change the surface and measure slip</span></b><br>
-              <span data-lang-th>วิ่งตรง 5 m บนพื้นสองชนิด วัดระยะที่เดินทางได้จริงด้วยตลับเมตร เทียบกับระยะที่คำนวณจากการนับรอบล้อ แล้วหาอัตราการลื่นไถลตามสมการ (10.1) เทียบกับตารางที่ 10.1</span>
-              <span data-lang-en>Drive 5 m straight on both surfaces, measure the real distance with the tape, compare with the distance computed from wheel counts, and find the slip ratio of equation (10.1) against Table 10.1.</span></li>
-            <li><b><span data-lang-th>สร้างโลกเดียวกันใน Webots</span><span data-lang-en>Build the same world in Webots</span></b><br>
-              <span data-lang-th>สร้างลานทดสอบขนาดเท่าของจริง ใส่รถที่มีระยะห่างล้อและรัศมีล้อตรงกับรถจริง ย้ายตัวควบคุมตัวเดียวกันเข้าไป แล้วรันการทดสอบสี่เหลี่ยมในขั้นตอนที่ 3 ซ้ำ บันทึกความคลาดเคลื่อนที่ได้ และตั้ง <code>ContactProperties</code> จนความลื่นไถลใกล้เคียงกับที่วัดได้จริง</span>
-              <span data-lang-en>Build a test area of the real dimensions, add a vehicle whose wheel separation and radius match the real one, move the same controller across, and repeat the square test of step 3, recording the error and tuning <code>ContactProperties</code> until the slip resembles what you measured.</span></li>
-          </ol>
-
-          <div class="eq">
-            <div class="eq__body">$$ \alpha = \frac{x_{\text{cw}} + x_{\text{ccw}}}{-4L}, \qquad \beta = \frac{x_{\text{cw}} - x_{\text{ccw}}}{-4L} $$</div>
-            <div class="eq__num">(10.25)</div>
-          </div>
-
-          <div class="eq">
-            <div class="eq__body">$$ b_{\text{corrected}} = \frac{90\deg}{90\deg - \alpha}\, b, \qquad
-                                   E_d = \frac{R_{\beta} + b/2}{R_{\beta} - b/2}, \quad R_{\beta} = \frac{L/2}{\sin(\beta/2)} $$</div>
-            <div class="eq__num">(10.26)</div>
-          </div>
-
-          <h4><span data-lang-th>ตารางบันทึกผลที่ 10.1</span><span data-lang-en>Data sheet 10.1</span></h4>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th><span data-lang-th>รอบที่</span><span data-lang-en>Run</span></th>
-                  <th><span data-lang-th>ตามเข็ม</span><span data-lang-en>Clockwise</span> \( x \) (mm)</th>
-                  <th><span data-lang-th>ตามเข็ม</span><span data-lang-en>Clockwise</span> \( y \) (mm)</th>
-                  <th><span data-lang-th>ทวนเข็ม</span><span data-lang-en>Anticlockwise</span> \( x \) (mm)</th>
-                  <th><span data-lang-th>ทวนเข็ม</span><span data-lang-en>Anticlockwise</span> \( y \) (mm)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td>1</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-                <tr><td>2</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-                <tr><td>3</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-                <tr><td>4</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-                <tr><td>5</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-                <tr><td><b><span data-lang-th>ค่าเฉลี่ย</span><span data-lang-en>mean</span></b></td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <h4><span data-lang-th>ตารางบันทึกผลที่ 10.2</span><span data-lang-en>Data sheet 10.2</span></h4>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th><span data-lang-th>รายการ</span><span data-lang-en>Item</span></th>
-                  <th><span data-lang-th>ก่อนแก้ค่า</span><span data-lang-en>Before correction</span></th>
-                  <th><span data-lang-th>หลังแก้ค่า</span><span data-lang-en>After correction</span></th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td><span data-lang-th>ความคลาดเคลื่อนปลายทางเฉลี่ย ตามเข็ม</span><span data-lang-en>Mean end-point error, clockwise</span></td><td>&nbsp;</td><td>&nbsp;</td></tr>
-                <tr><td><span data-lang-th>ความคลาดเคลื่อนปลายทางเฉลี่ย ทวนเข็ม</span><span data-lang-en>Mean end-point error, anticlockwise</span></td><td>&nbsp;</td><td>&nbsp;</td></tr>
-                <tr><td>\( \alpha \), \( \beta \)</td><td>&nbsp;</td><td>&mdash;</td></tr>
-                <tr><td>\( b_{\text{corrected}} \), \( E_d \)</td><td>&mdash;</td><td>&nbsp;</td></tr>
-                <tr><td><span data-lang-th>อัตราการลื่นไถล พื้นเรียบ และพื้นหยาบ</span><span data-lang-en>Slip ratio, smooth and coarse surfaces</span></td><td>&nbsp;</td><td>&nbsp;</td></tr>
-                <tr><td><span data-lang-th>ความคลาดเคลื่อนของสี่เหลี่ยมเดียวกันใน Webots</span><span data-lang-en>Error on the same square in Webots</span></td><td>&nbsp;</td><td>&nbsp;</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <h4><span data-lang-th>การวิเคราะห์ผล</span><span data-lang-en>Analysis</span></h4>
-          <ol>
-            <li><span data-lang-th>ความคลาดเคลื่อนของการวิ่งตามเข็มกับทวนเข็มไปคนละทิศหรือทิศเดียวกัน และผลนั้นบอกอะไรเกี่ยวกับสาเหตุที่แท้จริง</span><span data-lang-en>Did the clockwise and anticlockwise errors fall on the same side or on opposite sides, and what does that say about which cause dominates?</span></li>
-            <li><span data-lang-th>ค่าแก้ที่คำนวณได้ลดความคลาดเคลื่อนลงกี่เปอร์เซ็นต์ และส่วนที่เหลืออยู่น่าจะมาจากอะไร</span><span data-lang-en>By what percentage did the corrections reduce the error, and where is the remainder likely to come from?</span></li>
-            <li><span data-lang-th>แทนค่ารัศมีล้อที่ต่างกันซึ่งวัดได้ลงในสมการ (10.13) แล้วเทียบกับความคลาดเคลื่อนของทิศทางที่วัดได้จริง ตรงกันหรือไม่</span><span data-lang-en>Put the measured wheel-radius difference into equation (10.13) and compare with the heading error you actually measured. Do they agree?</span></li>
-            <li><span data-lang-th>อัตราการลื่นไถลบนพื้นสองชนิดต่างกันกี่เท่า และถ้ารถนี้ต้องออกไปวิ่งในแปลงดินร่วน ควรเพิ่มเซนเซอร์ชนิดใดก่อนเป็นอันดับแรก</span><span data-lang-en>By what factor did the slip differ between the two surfaces, and if this vehicle were to work on tilled soil, which sensor should be added first?</span></li>
-            <li><span data-lang-th>ความคลาดเคลื่อนใน Webots น้อยกว่าของจริงมากหรือไม่ และถ้าใช่ ให้ระบุว่าสิ่งใดในโลกจริงที่โปรแกรมจำลองไม่ได้จำลองไว้</span><span data-lang-en>Was the error in Webots much smaller than in reality, and if so, name what in the real world the simulation did not model.</span></li>
-          </ol>
-
-          <h4><span data-lang-th>สิ่งที่ต้องส่ง</span><span data-lang-en>Deliverables</span></h4>
-          <ul class="checklist">
-            <li><span data-lang-th>รายงานปฏิบัติการไม่เกิน 6 หน้า ส่งภายใน 1 สัปดาห์</span><span data-lang-en>A report of at most six pages, due within one week.</span></li>
-            <li><span data-lang-th>กราฟกระจายของจุดปลายทางทั้งสิบรอบในระนาบ \( xy \) แยกสีตามทิศการวิ่ง</span><span data-lang-en>A scatter plot of all ten end points in the \( xy \) plane, coloured by direction of travel.</span></li>
-            <li><span data-lang-th>ค่า \( b_{\text{corrected}} \) และ \( E_d \) ที่ได้ พร้อมหลักฐานว่าความคลาดเคลื่อนลดลงจริงหลังใส่ค่า</span><span data-lang-en>The \( b_{\text{corrected}} \) and \( E_d \) obtained, with evidence that the error really fell after applying them.</span></li>
-            <li><span data-lang-th>ไฟล์โลกและตัวควบคุมของ Webots พร้อมภาพเทียบเส้นทางจำลองกับเส้นทางจริง</span><span data-lang-en>The Webots world and controller files, with a figure comparing the simulated and real paths.</span></li>
-          </ul>
-
-          <h4><span data-lang-th>เกณฑ์การให้คะแนน</span><span data-lang-en>Marking rubric</span></h4>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th><span data-lang-th>เกณฑ์</span><span data-lang-en>Criterion</span></th>
-                  <th><span data-lang-th>คะแนน</span><span data-lang-en>Marks</span></th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td><span data-lang-th>การทดสอบสี่เหลี่ยมสองทิศที่ครบสิบรอบและบันทึกอย่างเป็นระบบ</span><span data-lang-en>A complete ten-run bidirectional square test, systematically recorded</span></td><td>20</td></tr>
-                <tr><td><span data-lang-th>การคำนวณค่าแก้และหลักฐานว่าความคลาดเคลื่อนลดลงจริง</span><span data-lang-en>The computed corrections, and evidence that the error actually fell</span></td><td>25</td></tr>
-                <tr><td><span data-lang-th>การวัดความลื่นไถลบนสองพื้นผิวและการเชื่อมโยงกับตารางที่ 10.1</span><span data-lang-en>Slip measured on two surfaces and tied back to Table 10.1</span></td><td>20</td></tr>
-                <tr><td><span data-lang-th>โลกจำลองที่ตรงกับของจริง และการอธิบายส่วนที่ยังต่างกัน</span><span data-lang-en>A simulation that matches reality, with the remaining differences explained</span></td><td>20</td></tr>
-                <tr><td><span data-lang-th>ความปลอดภัยและความเป็นระเบียบในการปฏิบัติงาน</span><span data-lang-en>Safe and orderly laboratory practice</span></td><td>15</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="callout callout--danger" style="margin-bottom:0">
-            <div class="callout__title"><i class="fa-solid fa-helmet-safety"></i> <span data-lang-th>ความปลอดภัย</span><span data-lang-en>Safety</span></div>
-            <p class="mb-0">
-              <span data-lang-th>หุ่นยนต์เคลื่อนที่ต่างจากแขนกลตรงที่มันออกจากพื้นที่ที่เราคิดว่ามันจะอยู่ได้ และอันตรายของมันคือการวิ่งชนคนหรือตกจากขอบ ขั้นตอนที่ 3 และ 4 รถจะวิ่งออกนอกเส้นทางที่ตั้งใจไว้มากตามที่คาดไว้แล้ว ต้องกำหนดขอบเขตพื้นที่ทดลองด้วยกรวยหรือเทปให้ชัดเจน มีคนหนึ่งคนถือสวิตช์หยุดฉุกเฉินแบบไร้สายและไม่ทำอย่างอื่นตลอดการทดลอง ห้ามทดลองใกล้บันได ทางลาด หรือขอบชานชาลา และถอดแบตเตอรี่ออกทุกครั้งก่อนเปลี่ยนล้อหรือปรับแรงดันลมยาง</span>
-              <span data-lang-en>A mobile robot differs from an arm in that it leaves the space one expected it to stay in, and its hazards are running into people and driving off an edge. In steps 3 and 4 the vehicle will depart from its intended path substantially, by design. Mark the test area clearly with cones or tape, have one person holding a wireless emergency stop and doing nothing else for the whole test, never test near stairs, ramps or a platform edge, and remove the battery before changing a wheel or adjusting tyre pressure.</span>
-            </p>
-          </div>
-
-        </div>
-      </div>
-    </section>
 
     <!-- --------------------------------------------------- Summary ------ -->
     <section id="summary">
@@ -1458,7 +1305,7 @@
         <li>Bechar, A., &amp; Vigneault, C. (2016). Agricultural robots for field operations: Concepts and components. <em>Biosystems Engineering, 149</em>, 94–111.</li>
         <li>Wong, J. Y. (2008). <em>Theory of Ground Vehicles</em> (4th ed.). Wiley. <span data-lang-th>— กลศาสตร์ของล้อกับดิน ซึ่งเป็นที่มาของตัวเลขในตารางที่ 10.1</span><span data-lang-en>— the mechanics of wheel and soil behind the figures of Table 10.1.</span></li>
         <li>Michel, O. (2004). Cyberbotics Ltd. Webots: Professional mobile robot simulation. <em>International Journal of Advanced Robotic Systems, 1</em>(1), 39–42.</li>
-        <li>Cyberbotics Ltd. (2024). <em>Webots Reference Manual and User Guide</em>. <span data-lang-th>— คู่มือของเครื่องมือที่ใช้ในหัวข้อ 10.7 และปฏิบัติการที่ 10</span><span data-lang-en>— the manual for the tool used in §10.7 and Laboratory 10.</span></li>
+        <li>Cyberbotics Ltd. (2024). <em>Webots Reference Manual and User Guide</em>. <span data-lang-th>— คู่มือของเครื่องมือที่ใช้ในหัวข้อ 10.7</span><span data-lang-en>— the manual for the tool used in §10.7.</span></li>
         <li>Zhang, Q., &amp; Pierce, F. J. (Eds.). (2013). <em>Agricultural Automation: Fundamentals and Practices</em>. CRC Press.</li>
       </ol>
     </section>
@@ -1503,7 +1350,6 @@
           <li><a href="#pretest"><span data-lang-th>แบบทดสอบก่อนเรียน</span><span data-lang-en>Pre-test</span></a></li>
           <li><a href="#diffdrive"><span data-lang-th>ขับเคลื่อนเชิงผลต่าง</span><span data-lang-en>Differential drive</span></a></li>
           <li><a href="#localization"><span data-lang-th>การระบุตำแหน่ง</span><span data-lang-en>Localization</span></a></li>
-          <li><a href="#lab"><span data-lang-th>ปฏิบัติการที่ 10</span><span data-lang-en>Laboratory 10</span></a></li>
           <li><a href="#references"><span data-lang-th>รายการอ้างอิง</span><span data-lang-en>References</span></a></li>
         </ul>
       </div>

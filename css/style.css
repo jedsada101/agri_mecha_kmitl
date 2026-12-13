@@ -1107,17 +1107,3 @@ html[data-theme="dark"] .anim__readout b { color: var(--green-400); }
   font-size: .75rem; color: var(--ink-mute); line-height: 1.5;
 }
 .fig-credit a { color: inherit; text-decoration: underline; }
-
-/* --------------------------------------------------------------------------
-   23. Laboratories held back
-   The ten laboratory sheets are written and live in the chapter files, but
-   the schedule is not settled, so they are not shown yet. This block is the
-   only thing hiding them: delete it and all eleven chapters publish their
-   laboratory section, its table-of-contents entry and its footer link again.
-   Chapter 11's integrated project is deliberately not covered here; it stays
-   visible. Note that the markup is still present in the page source — this
-   hides the section, it does not withhold the text.
-   -------------------------------------------------------------------------- */
-#lab,
-.toc li:has(> a[href="#lab"]),
-.footer li:has(> a[href="#lab"]) { display: none; }

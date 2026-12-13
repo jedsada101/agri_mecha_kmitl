@@ -105,7 +105,6 @@
       <li><a href="#pid"><span data-lang-th>7.5 PID รวมกัน</span><span data-lang-en>7.5 PID assembled</span></a></li>
       <li><a href="#tuning"><span data-lang-th>7.6 การปรับจูน</span><span data-lang-en>7.6 Tuning</span></a></li>
       <li><a href="#activity"><span data-lang-th>7.7 กิจกรรมในชั้นเรียน</span><span data-lang-en>7.7 In-class activity</span></a></li>
-      <li><a href="#lab"><span data-lang-th>7.8 ปฏิบัติการที่ 7</span><span data-lang-en>7.8 Laboratory 7</span></a></li>
       <li><a href="#summary"><span data-lang-th>สรุปและคำศัพท์สำคัญ</span><span data-lang-en>Summary &amp; key terms</span></a></li>
       <li><a href="#posttest"><span data-lang-th>แบบทดสอบหลังเรียน</span><span data-lang-en>Post-test</span></a></li>
       <li><a href="#references"><span data-lang-th>รายการอ้างอิง</span><span data-lang-en>References</span></a></li>
@@ -128,7 +127,7 @@
         <li><span data-lang-th>อธิบายหน้าที่ของเทอมอินทิกรัล และระบุสภาวะที่ทำให้เกิดวินด์อัปพร้อมวิธีป้องกัน</span><span data-lang-en>State what the integral term does, identify the conditions that cause windup, and prevent it.</span></li>
         <li><span data-lang-th>อธิบายข้อดีและข้อเสียของเทอมอนุพันธ์ และบอกเหตุผลที่งานเกษตรหลายกรณีไม่ใช้เทอมนี้</span><span data-lang-en>Weigh the derivative term&rsquo;s benefits against its costs, and say why much agricultural work omits it.</span></li>
         <li><span data-lang-th>เขียนสมการ PID ทั้งในรูปมาตรฐานและรูปขนาน และแปลงค่าพารามิเตอร์ระหว่างสองรูปได้</span><span data-lang-en>Write PID in both standard and parallel form, and convert parameters between them.</span></li>
-        <li><span data-lang-th>ปรับจูน PID ด้วยวิธี Ziegler–Nichols จากข้อมูลที่วัดได้ในปฏิบัติการที่ 6</span><span data-lang-en>Tune a PID by the Ziegler–Nichols rules from the data measured in Laboratory 6.</span></li>
+        <li><span data-lang-th>ปรับจูน PID ด้วยวิธี Ziegler–Nichols จากข้อมูลการทดสอบขั้นบันไดในบทที่ 6</span><span data-lang-en>Tune a PID by the Ziegler–Nichols rules from the step-test data of Chapter 6.</span></li>
       </ul>
     </section>
 
@@ -473,8 +472,8 @@
       <h2><span data-lang-th>7.6 การปรับจูน</span><span data-lang-en>7.6 Tuning</span></h2>
 
       <p>
-        <span data-lang-th>การปรับจูนคือการหาค่า \( K_p, T_i, T_d \) ที่ทำให้ระบบตอบสนองดีพอโดยไม่แกว่ง วิธีที่สอนกันทั่วโลกและยังใช้ได้จริงคือกฎของ Ziegler และ Nichols ซึ่งมีสองแบบ แบบแรกใช้ข้อมูลจากการทดสอบขั้นบันไดที่เราทำไว้แล้วในปฏิบัติการที่ 6</span>
-        <span data-lang-en>Tuning means finding \( K_p, T_i \) and \( T_d \) that give an acceptable response without hunting. The rules taught everywhere, and still genuinely useful, are those of Ziegler and Nichols. There are two; the first uses the step-test data already gathered in Laboratory 6.</span>
+        <span data-lang-th>การปรับจูนคือการหาค่า \( K_p, T_i, T_d \) ที่ทำให้ระบบตอบสนองดีพอโดยไม่แกว่ง วิธีที่สอนกันทั่วโลกและยังใช้ได้จริงคือกฎของ Ziegler และ Nichols ซึ่งมีสองแบบ แบบแรกใช้ข้อมูลจากการทดสอบขั้นบันไดที่อธิบายไว้แล้วในบทที่ 6</span>
+        <span data-lang-en>Tuning means finding \( K_p, T_i \) and \( T_d \) that give an acceptable response without hunting. The rules taught everywhere, and still genuinely useful, are those of Ziegler and Nichols. There are two; the first uses the step-test data already described in Chapter 6.</span>
       </p>
 
       <h3><span data-lang-th>7.6.1 วิธีที่หนึ่ง — จากเส้นโค้งการตอบสนอง</span><span data-lang-en>7.6.1 Method one — from the reaction curve</span></h3>
@@ -523,8 +522,8 @@
       <h3><span data-lang-th>7.6.2 วิธีที่สอง — จากอัตราขยายวิกฤต</span><span data-lang-en>7.6.2 Method two — from the ultimate gain</span></h3>
 
       <p>
-        <span data-lang-th>วิธีนี้ใช้ข้อมูลจากขั้นตอนสุดท้ายของปฏิบัติการที่ 6 โดยตรง คือค่อย ๆ เพิ่ม \( K_p \) ของตัวควบคุมสัดส่วนล้วนจนระบบแกว่งด้วยแอมพลิจูดคงที่ ค่าอัตราขยาย ณ จุดนั้นเรียกว่า \( K_u \) และคาบของการแกว่งเรียกว่า \( P_u \)</span>
-        <span data-lang-en>This uses the final step of Laboratory 6 directly: raise the gain of a pure proportional controller until the loop oscillates at constant amplitude. That gain is the ultimate gain \( K_u \) and the period of the oscillation is \( P_u \).</span>
+        <span data-lang-th>วิธีนี้ทำกับระบบที่กำลังเดินอยู่โดยตรง คือค่อย ๆ เพิ่ม \( K_p \) ของตัวควบคุมสัดส่วนล้วนจนระบบแกว่งด้วยแอมพลิจูดคงที่ ค่าอัตราขยาย ณ จุดนั้นเรียกว่า \( K_u \) และคาบของการแกว่งเรียกว่า \( P_u \)</span>
+        <span data-lang-en>This is done directly on the running loop: raise the gain of a pure proportional controller until the loop oscillates at constant amplitude. That gain is the ultimate gain \( K_u \) and the period of the oscillation is \( P_u \).</span>
       </p>
 
       <div class="table-wrap">
@@ -633,119 +632,6 @@
       </div>
     </section>
 
-    <!-- ---------------------------------------------------- 7.8 --------- -->
-    <section id="lab">
-      <h2><span data-lang-th>7.8 ปฏิบัติการที่ 7</span><span data-lang-en>7.8 Laboratory 7</span></h2>
-
-      <div class="lab">
-        <div class="lab__head">
-          <div class="lab__icon"><i class="fa-solid fa-flask-vial"></i></div>
-          <div>
-            <h3><span data-lang-th>ปฏิบัติการที่ 7 — จูน PID บนกล่องทดลองอุณหภูมิ</span><span data-lang-en>Laboratory 7 — Tuning a PID on the thermal chamber</span></h3>
-            <p><span data-lang-th>กลุ่มละ 3–4 คน &middot; 2 ชั่วโมง &middot; ห้องปฏิบัติการระบบอัตโนมัติ</span><span data-lang-en>Groups of 3–4 &middot; 2 hours &middot; Automation laboratory</span></p>
-          </div>
-        </div>
-        <div class="lab__body">
-
-          <div class="lab__meta">
-            <span class="badge badge--sky"><i class="fa-solid fa-bullseye"></i> <span data-lang-th>สอดคล้องกับวัตถุประสงค์ข้อ 1–6</span><span data-lang-en>Maps to objectives 1–6</span></span>
-            <span class="badge badge--steel"><i class="fa-solid fa-percent"></i> <span data-lang-th>อยู่ในหมวดปฏิบัติการ งานมอบหมาย และโครงงาน 35%</span><span data-lang-en>part of the 35% for laboratory work, assignments and project</span></span>
-            <span class="badge badge--gold"><i class="fa-solid fa-link"></i> <span data-lang-th>ใช้ข้อมูลจากปฏิบัติการที่ 6</span><span data-lang-en>Uses the data from Laboratory 6</span></span>
-          </div>
-
-          <h4><span data-lang-th>ขั้นตอนการทดลอง</span><span data-lang-en>Procedure</span></h4>
-          <ol class="steps">
-            <li><b><span data-lang-th>ควบคุมแบบ ON–OFF เป็นฐานเปรียบเทียบ</span><span data-lang-en>ON–OFF as the baseline</span></b><br>
-              <span data-lang-th>ตั้งแถบตาย 2 °C เดินระบบ 10 นาที บันทึกความกว้างการแกว่งที่วัดได้จริงและจำนวนครั้งการสลับ เทียบกับที่สมการ (7.2) ทำนาย</span>
-              <span data-lang-en>Set a 2 °C deadband, run for ten minutes, and record the actual swing and the number of switches, comparing with the prediction of equation (7.2).</span></li>
-            <li><b><span data-lang-th>ตัวควบคุมสัดส่วนล้วน และการวัดออฟเซต</span><span data-lang-en>Pure proportional, and measuring the offset</span></b><br>
-              <span data-lang-th>ใช้ \( K_p \) สามค่าที่ต่างกัน วัดออฟเซตที่สถานะคงตัวของแต่ละค่า แล้วพล็อตออฟเซตเทียบกับ \( 1/(1+KK_p) \) ควรได้เส้นตรง</span>
-              <span data-lang-en>Run three different \( K_p \) values, measure the steady-state offset of each, and plot offset against \( 1/(1+KK_p) \); it should be a straight line.</span></li>
-            <li><b><span data-lang-th>หาอัตราขยายวิกฤต</span><span data-lang-en>Find the ultimate gain</span></b><br>
-              <span data-lang-th>ค่อย ๆ เพิ่ม \( K_p \) จนการแกว่งคงแอมพลิจูด บันทึก \( K_u \) และวัดคาบ \( P_u \) จากกราฟ หรือใช้ค่าที่วัดไว้แล้วในปฏิบัติการที่ 6</span>
-              <span data-lang-en>Raise \( K_p \) until the oscillation holds its amplitude, record \( K_u \), and measure \( P_u \) from the trace — or reuse the values from Laboratory 6.</span></li>
-            <li><b><span data-lang-th>คำนวณและทดสอบค่าจาก ZN</span><span data-lang-en>Compute and test the ZN settings</span></b><br>
-              <span data-lang-th>คำนวณค่า PI และ PID จากตารางที่ 7.2 ทดสอบทั้งสองชุด บันทึกค่าพุ่งเกินและเวลาเข้าที่ของแต่ละชุด</span>
-              <span data-lang-en>Compute the PI and PID settings from Table 7.2, test both, and record overshoot and settling time for each.</span></li>
-            <li><b><span data-lang-th>ปรับให้ดีขึ้นด้วยมือ</span><span data-lang-en>Improve it by hand</span></b><br>
-              <span data-lang-th>ลด \( K_p \) ลงครึ่งหนึ่งจากค่า ZN แล้วทดสอบซ้ำ เปรียบเทียบว่าค่าใดเหมาะกับโรงเรือนที่มีพืชอยู่มากกว่า พร้อมเหตุผล</span>
-              <span data-lang-en>Halve \( K_p \) from the ZN figure, retest, and argue which setting suits a house with a crop in it, and why.</span></li>
-            <li><b><span data-lang-th>สาธิตวินด์อัป</span><span data-lang-en>Demonstrate windup</span></b><br>
-              <span data-lang-th>ปิดแอนติวินด์อัป ตั้งเป้าหมายสูงเกินกว่าที่ฮีตเตอร์จะทำได้ รอ 3 นาที แล้วลดเป้าหมายลงมาที่ค่าปกติ บันทึกเวลาที่ใช้กว่าระบบจะกลับเข้าที่ จากนั้นเปิดแอนติวินด์อัปแล้วทำซ้ำ</span>
-              <span data-lang-en>Turn anti-windup off, set a target beyond what the heater can reach, wait three minutes, then drop the target back to normal and record how long recovery takes. Switch anti-windup on and repeat.</span></li>
-          </ol>
-
-          <h4><span data-lang-th>ตารางบันทึกผลที่ 7.1</span><span data-lang-en>Data sheet 7.1</span></h4>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th><span data-lang-th>ตัวควบคุม</span><span data-lang-en>Controller</span></th>
-                  <th>\( K_p \)</th>
-                  <th>\( T_i \)</th>
-                  <th>\( T_d \)</th>
-                  <th><span data-lang-th>ออฟเซต</span><span data-lang-en>Offset</span></th>
-                  <th>\( M_p \)</th>
-                  <th>\( t_s \)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td>ON–OFF</td><td>—</td><td>—</td><td>—</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-                <tr><td>P</td><td>&nbsp;</td><td>—</td><td>—</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-                <tr><td>PI (ZN)</td><td>&nbsp;</td><td>&nbsp;</td><td>—</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-                <tr><td>PID (ZN)</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-                <tr><td><span data-lang-th>PID ปรับมือ</span><span data-lang-en>PID, hand-tuned</span></td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <h4><span data-lang-th>การวิเคราะห์ผล</span><span data-lang-en>Analysis</span></h4>
-          <ol>
-            <li><span data-lang-th>ออฟเซตที่วัดได้ของตัวควบคุม P ทั้งสามค่า เป็นไปตามสมการ (7.5) หรือไม่ ถ้าเบี่ยงเบนให้เสนอสาเหตุ</span><span data-lang-en>Do the three measured P offsets follow equation (7.5)? If they deviate, propose a cause.</span></li>
-            <li><span data-lang-th>การเพิ่มเทอม I ทำให้ออฟเซตหายไปจริงหรือไม่ และต้องแลกด้วยอะไรในรูปของผลตอบสนอง</span><span data-lang-en>Did adding the I term truly remove the offset, and what was traded away in the response?</span></li>
-            <li><span data-lang-th>ค่าจากกฎ ZN ให้ผลพุ่งเกินกี่เปอร์เซ็นต์ และสอดคล้องกับที่กฎนี้ตั้งใจออกแบบไว้หรือไม่</span><span data-lang-en>What overshoot did the ZN settings give, and is that consistent with what the rules intend?</span></li>
-            <li><span data-lang-th>เวลาที่ใช้ฟื้นตัวหลังวินด์อัป ต่างจากกรณีที่เปิดแอนติวินด์อัปกี่เท่า</span><span data-lang-en>By what factor did recovery after windup differ from the case with anti-windup on?</span></li>
-            <li><span data-lang-th>สำหรับโรงเรือนปลูกผักสลัดที่ไวต่อการแกว่งของอุณหภูมิ ควรเลือกค่าชุดใดจากตารางที่ 7.2 และเพราะเหตุใด</span><span data-lang-en>For a lettuce house sensitive to temperature swings, which row of Table 7.2 would you ship, and why?</span></li>
-          </ol>
-
-          <h4><span data-lang-th>สิ่งที่ต้องส่ง</span><span data-lang-en>Deliverables</span></h4>
-          <ul class="checklist">
-            <li><span data-lang-th>รายงานปฏิบัติการไม่เกิน 5 หน้า ส่งภายใน 1 สัปดาห์</span><span data-lang-en>A report of at most five pages, due within one week.</span></li>
-            <li><span data-lang-th>กราฟเปรียบเทียบผลตอบสนองของตัวควบคุมทั้งห้าแบบในแกนเดียวกัน</span><span data-lang-en>One set of axes comparing the responses of all five controllers.</span></li>
-            <li><span data-lang-th>กราฟออฟเซตเทียบกับ \( 1/(1+KK_p) \) พร้อมเส้นถดถอยและค่า \( R^2 \)</span><span data-lang-en>The offset against \( 1/(1+KK_p) \), with a fitted line and its \( R^2 \).</span></li>
-            <li><span data-lang-th>กราฟสองเส้นแสดงการฟื้นตัวหลังวินด์อัป โดยเปิดและปิดแอนติวินด์อัป</span><span data-lang-en>Two traces of the recovery after windup, with anti-windup on and off.</span></li>
-          </ul>
-
-          <h4><span data-lang-th>เกณฑ์การให้คะแนน</span><span data-lang-en>Marking rubric</span></h4>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th><span data-lang-th>เกณฑ์</span><span data-lang-en>Criterion</span></th>
-                  <th><span data-lang-th>คะแนน</span><span data-lang-en>Marks</span></th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td><span data-lang-th>การวัดออฟเซตและการยืนยันสมการ (7.5) ด้วยข้อมูลสามจุด</span><span data-lang-en>Offset measurement and the three-point confirmation of equation (7.5)</span></td><td>20</td></tr>
-                <tr><td><span data-lang-th>การหา \( K_u \) และ \( P_u \) และการคำนวณค่าจากตารางที่ 7.2</span><span data-lang-en>Finding \( K_u \) and \( P_u \), and computing the settings from Table 7.2</span></td><td>25</td></tr>
-                <tr><td><span data-lang-th>การสาธิตวินด์อัปและการอธิบายกลไกที่ทำให้ฟื้นตัวช้า</span><span data-lang-en>The windup demonstration and the explanation of the slow recovery</span></td><td>20</td></tr>
-                <tr><td><span data-lang-th>การเลือกค่าที่จะส่งมอบจริง พร้อมเหตุผลที่อิงกับพืชที่ปลูก</span><span data-lang-en>The choice of settings to ship, justified against the crop being grown</span></td><td>20</td></tr>
-                <tr><td><span data-lang-th>ความปลอดภัยและความเป็นระเบียบในการปฏิบัติงาน</span><span data-lang-en>Safe and orderly laboratory practice</span></td><td>15</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="callout callout--danger" style="margin-bottom:0">
-            <div class="callout__title"><i class="fa-solid fa-helmet-safety"></i> <span data-lang-th>ความปลอดภัย</span><span data-lang-en>Safety</span></div>
-            <p class="mb-0">
-              <span data-lang-th>ขั้นตอนที่ 3 และ 6 ทำให้ฮีตเตอร์ทำงานที่กำลังสูงเป็นเวลานาน กล่องทดลองจะร้อนกว่าปกติมาก ห้ามสัมผัสผิวกล่องและห้ามวางสิ่งใดคลุมช่องระบายอากาศ ตั้งขีดจำกัดอุณหภูมิสูงสุดไว้ในโปรแกรมก่อนเริ่มทุกครั้ง และให้มีผู้เฝ้าดูตลอดช่วงที่ปิดแอนติวินด์อัป เพราะเป็นสภาวะที่ตัวควบคุมจะสั่งฮีตเตอร์เต็มกำลังค้างไว้โดยตั้งใจ</span>
-              <span data-lang-en>Steps 3 and 6 hold the heater at high power for extended periods and the chamber gets much hotter than usual. Do not touch its surface and never cover the vents. Set a maximum-temperature limit in the program before each run, and keep someone watching throughout the anti-windup-off phase, since that condition deliberately leaves the heater commanded to full.</span>
-            </p>
-          </div>
-
-        </div>
-      </div>
-    </section>
 
     <!-- --------------------------------------------------- Summary ------ -->
     <section id="summary">
@@ -861,7 +747,6 @@
           <li><a href="#pretest"><span data-lang-th>แบบทดสอบก่อนเรียน</span><span data-lang-en>Pre-test</span></a></li>
           <li><a href="#i"><span data-lang-th>เทอม I และวินด์อัป</span><span data-lang-en>The I term and windup</span></a></li>
           <li><a href="#tuning"><span data-lang-th>การปรับจูน</span><span data-lang-en>Tuning</span></a></li>
-          <li><a href="#lab"><span data-lang-th>ปฏิบัติการที่ 7</span><span data-lang-en>Laboratory 7</span></a></li>
           <li><a href="#references"><span data-lang-th>รายการอ้างอิง</span><span data-lang-en>References</span></a></li>
         </ul>
       </div>

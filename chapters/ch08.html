@@ -106,7 +106,6 @@
       <li><a href="#eoat"><span data-lang-th>8.6 อุปกรณ์ปลายแขน</span><span data-lang-en>8.6 End effectors</span></a></li>
       <li><a href="#safety"><span data-lang-th>8.7 ความปลอดภัยและมาตรฐาน</span><span data-lang-en>8.7 Safety and standards</span></a></li>
       <li><a href="#activity"><span data-lang-th>8.8 กิจกรรมในชั้นเรียน</span><span data-lang-en>8.8 In-class activity</span></a></li>
-      <li><a href="#lab"><span data-lang-th>8.9 ปฏิบัติการที่ 8</span><span data-lang-en>8.9 Laboratory 8</span></a></li>
       <li><a href="#summary"><span data-lang-th>สรุปและคำศัพท์สำคัญ</span><span data-lang-en>Summary &amp; key terms</span></a></li>
       <li><a href="#posttest"><span data-lang-th>แบบทดสอบหลังเรียน</span><span data-lang-en>Post-test</span></a></li>
       <li><a href="#references"><span data-lang-th>รายการอ้างอิง</span><span data-lang-en>References</span></a></li>
@@ -1361,146 +1360,6 @@
       </div>
     </section>
 
-    <!-- ---------------------------------------------------- 8.9 --------- -->
-    <section id="lab">
-      <h2><span data-lang-th>8.9 ปฏิบัติการที่ 8</span><span data-lang-en>8.9 Laboratory 8</span></h2>
-
-      <div class="lab">
-        <div class="lab__head">
-          <div class="lab__icon"><i class="fa-solid fa-flask-vial"></i></div>
-          <div>
-            <h3><span data-lang-th>ปฏิบัติการที่ 8 — เฟรมอ้างอิง การ jog และการวัดความเที่ยงตรง</span><span data-lang-en>Laboratory 8 — Frames, jogging and measuring repeatability</span></h3>
-            <p><span data-lang-th>กลุ่มละ 3–4 คน &middot; 2 ชั่วโมง &middot; ห้องปฏิบัติการหุ่นยนต์</span><span data-lang-en>Groups of 3–4 &middot; 2 hours &middot; Robotics laboratory</span></p>
-          </div>
-        </div>
-        <div class="lab__body">
-
-          <div class="lab__meta">
-            <span class="badge badge--sky"><i class="fa-solid fa-bullseye"></i> <span data-lang-th>สอดคล้องกับวัตถุประสงค์ข้อ 3–5</span><span data-lang-en>Maps to objectives 3–5</span></span>
-            <span class="badge badge--steel"><i class="fa-solid fa-percent"></i> <span data-lang-th>อยู่ในหมวดปฏิบัติการ งานมอบหมาย และโครงงาน 35%</span><span data-lang-en>part of the 35% for laboratory work, assignments and project</span></span>
-            <span class="badge badge--gold"><i class="fa-solid fa-link"></i> <span data-lang-th>ค่า TCP ที่ตั้งได้จะใช้ต่อในปฏิบัติการที่ 9</span><span data-lang-en>The TCP set here is reused in Laboratory 9</span></span>
-          </div>
-
-          <h4><span data-lang-th>อุปกรณ์</span><span data-lang-en>Equipment</span></h4>
-          <ul class="checklist">
-            <li><span data-lang-th>หุ่นยนต์อาร์ติคูเลต 6 แกนพร้อมกล่องสอนงาน และมือจับสองนิ้ว</span><span data-lang-en>A six-axis articulated robot with its teach pendant, and a two-finger gripper</span></li>
-            <li><span data-lang-th>แท่งปลายแหลมสำหรับตั้ง TCP และหมุดอ้างอิงที่ยึดแน่นกับโต๊ะ</span><span data-lang-en>A pointed tool for TCP definition, and a reference pin clamped to the bench</span></li>
-            <li><span data-lang-th>ไดอัลอินดิเคเตอร์ความละเอียด 0.01 mm สองตัวพร้อมขาตั้งแม่เหล็ก</span><span data-lang-en>Two dial indicators reading to 0.01 mm, with magnetic stands</span></li>
-            <li><span data-lang-th>เกจบล็อกหรือแผ่นวัดที่ทราบขนาดแน่นอน สำหรับตรวจความแม่นยำ</span><span data-lang-en>A gauge block or plate of known dimension, for the accuracy check</span></li>
-            <li><span data-lang-th>ถาดเพาะกล้าหนึ่งใบ พร้อมที่ยึดถาดที่ถอดและย้ายตำแหน่งได้</span><span data-lang-en>One seedling tray with a holder that can be unclamped and moved</span></li>
-          </ul>
-
-          <h4><span data-lang-th>ขั้นตอนการทดลอง</span><span data-lang-en>Procedure</span></h4>
-          <ol class="steps">
-            <li><b><span data-lang-th>ตรวจความปลอดภัยก่อนจ่ายไฟ</span><span data-lang-en>Safety checks before power</span></b><br>
-              <span data-lang-th>ทดสอบปุ่มหยุดฉุกเฉินทั้งบนกล่องสอนงานและบนตู้ควบคุม บันทึกว่าหุ่นยนต์หยุดภายในกี่วินาที ตรวจว่าโหมดความเร็วจำกัดทำงานอยู่ และตั้งขีดจำกัดพื้นที่ในซอฟต์แวร์ให้ครอบคลุมเฉพาะบริเวณการทดลอง</span>
-              <span data-lang-en>Test the emergency stops on both the pendant and the cabinet, recording how long the robot takes to halt. Confirm that reduced-speed mode is active, and set the software area limits to cover only the experiment.</span></li>
-            <li><b><span data-lang-th>เปรียบเทียบโหมดการ jog</span><span data-lang-en>Compare the jog modes</span></b><br>
-              <span data-lang-th>สอนจุด A และจุด B ให้ห่างกันราว 300 mm โดยมีกล่องเตี้ยวางกลางทาง สั่งเคลื่อนที่แบบแปรค่าข้อต่อ แล้วแบบเชิงเส้น บันทึกว่าแบบใดชนกล่อง และบันทึกค่ามุมของสองข้อต่อแรกที่กึ่งกลางทางของทั้งสองแบบ</span>
-              <span data-lang-en>Teach points A and B about 300 mm apart with a low box between them. Run a joint-interpolated move and then a linear move, recording which one strikes the box, and the first two joint angles at the midpoint of each.</span></li>
-            <li><b><span data-lang-th>สำรวจขอบปริภูมิทำงาน</span><span data-lang-en>Map the edge of the workspace</span></b><br>
-              <span data-lang-th>ใช้การ jog แบบเชิงเส้นพาปลายเครื่องมือออกไปจนระบบปฏิเสธคำสั่ง บันทึกระยะเอื้อมสูงสุดที่วัดได้ในสามทิศทาง เทียบกับตัวเลขในแค็ตตาล็อก แล้วสังเกตพฤติกรรมของหุ่นยนต์เมื่อเข้าใกล้ขอบ</span>
-              <span data-lang-en>Jog linearly outwards until the controller refuses the command. Record the maximum reach measured in three directions, compare with the catalogue figure, and note how the robot behaves as the edge approaches.</span></li>
-            <li><b><span data-lang-th>ตั้งเฟรมเครื่องมือและตรวจสอบ</span><span data-lang-en>Define and verify the tool frame</span></b><br>
-              <span data-lang-th>ติดแท่งปลายแหลม ตั้ง TCP ด้วยวิธีสี่จุด โดยพาปลายแหลมมาแตะหมุดอ้างอิงเดิมในสี่ท่าที่ต่างกันมาก จดค่า \( \vect{t}_{\text{tool}} \) ที่ระบบคำนวณได้ จากนั้นตรวจสอบโดยสั่งหมุนรอบ TCP 90 องศา ถ้าตั้งถูกปลายแหลมจะอยู่นิ่งที่เดิม ให้วัดระยะที่มันเลื่อนไปและบันทึกเป็นค่าความคลาดเคลื่อนของ TCP</span>
-              <span data-lang-en>Fit the pointed tool and define the TCP by the four-point method, touching the same reference pin in four widely different poses. Note the \( \vect{t}_{\text{tool}} \) the controller computes, then verify it by commanding a 90-degree rotation about the TCP: if it is correct the point stays still. Measure how far it does move and record that as the TCP error.</span></li>
-            <li><b><span data-lang-th>ตั้งเฟรมชิ้นงานแล้วย้ายถาด</span><span data-lang-en>Define a work-object frame, then move the tray</span></b><br>
-              <span data-lang-th>ตั้งเฟรมชิ้นงานที่มุมถาด สอนจุดหยิบสามจุดโดยอ้างในเฟรมนี้ รันโปรแกรมให้ผ่าน จากนั้นปลดที่ยึดถาดแล้วย้ายไป 100 mm พร้อมหมุนราว 15 องศา วัดเฟรมชิ้นงานใหม่เพียงครั้งเดียวแล้วรันโปรแกรมเดิมซ้ำ บันทึกว่าต้องแก้จุดใดเพิ่มหรือไม่</span>
-              <span data-lang-en>Define a work-object frame at the corner of the tray and teach three pick points referenced to it. Run the program. Now unclamp the tray, shift it 100 mm and rotate it about 15 degrees, re-measure the frame once only, and run the same program again, recording whether any point needed further editing.</span></li>
-            <li><b><span data-lang-th>วัดความเที่ยงตรงและความแม่นยำ</span><span data-lang-en>Measure repeatability and accuracy</span></b><br>
-              <span data-lang-th>ตั้งไดอัลอินดิเคเตอร์สองตัวให้สัมผัสหน้าแปลนในแนว \( x \) และ \( y \) สั่งหุ่นยนต์ออกไปไกลแล้วกลับมาที่จุดเดิม 20 ครั้ง บันทึกค่าทั้งสองแกนทุกครั้ง คำนวณ \( \pm 3\sigma \) ตามสมการ (8.6) จากนั้นวัดระยะระหว่างสองจุดที่สั่งห่างกัน 200.00 mm ด้วยเกจ เทียบกับระยะที่วัดได้จริง และคำนวณความแม่นยำตามสมการ (8.7)</span>
-              <span data-lang-en>Set the two indicators against the flange in \( x \) and \( y \). Send the robot away and back to the same point twenty times, recording both axes each time, and compute \( \pm 3\sigma \) by equation (8.6). Then command two points 200.00 mm apart, measure the actual separation with the gauge, and compute the accuracy by equation (8.7).</span></li>
-          </ol>
-
-          <h4><span data-lang-th>ตารางบันทึกผลที่ 8.1</span><span data-lang-en>Data sheet 8.1</span></h4>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th><span data-lang-th>ครั้งที่</span><span data-lang-en>Trial</span></th>
-                  <th>\( x \) (mm)</th>
-                  <th>\( y \) (mm)</th>
-                  <th>\( \lVert \vect{p}_i - \bar{\vect{p}} \rVert \) (mm)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td>1</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-                <tr><td>2</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-                <tr><td>&hellip;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-                <tr><td>20</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-                <tr><td><b><span data-lang-th>ค่าเฉลี่ย</span><span data-lang-en>mean</span></b></td><td>&nbsp;</td><td>&nbsp;</td><td>\( \sigma = \)</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <h4><span data-lang-th>ตารางบันทึกผลที่ 8.2</span><span data-lang-en>Data sheet 8.2</span></h4>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th><span data-lang-th>รายการ</span><span data-lang-en>Item</span></th>
-                  <th><span data-lang-th>ค่าที่วัดหรือคำนวณได้</span><span data-lang-en>Measured or computed</span></th>
-                  <th><span data-lang-th>ค่าจากแค็ตตาล็อก</span><span data-lang-en>Catalogue value</span></th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td><span data-lang-th>เวลาหยุดหลังกดปุ่มฉุกเฉิน</span><span data-lang-en>Stopping time after the e-stop</span></td><td>&nbsp;</td><td>&nbsp;</td></tr>
-                <tr><td><span data-lang-th>ระยะเอื้อมสูงสุดที่วัดได้</span><span data-lang-en>Maximum reach measured</span></td><td>&nbsp;</td><td>&nbsp;</td></tr>
-                <tr><td>\( \vect{t}_{\text{tool}} = (x, y, z) \)</td><td>&nbsp;</td><td>&mdash;</td></tr>
-                <tr><td><span data-lang-th>ความคลาดเคลื่อนของ TCP จากการหมุนตรวจสอบ</span><span data-lang-en>TCP error from the rotation check</span></td><td>&nbsp;</td><td>&mdash;</td></tr>
-                <tr><td><span data-lang-th>ความเที่ยงตรง \( \pm 3\sigma \)</span><span data-lang-en>Repeatability \( \pm 3\sigma \)</span></td><td>&nbsp;</td><td>&nbsp;</td></tr>
-                <tr><td><span data-lang-th>ความแม่นยำบนระยะ 200.00 mm</span><span data-lang-en>Accuracy over 200.00 mm</span></td><td>&nbsp;</td><td>&mdash;</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <h4><span data-lang-th>การวิเคราะห์ผล</span><span data-lang-en>Analysis</span></h4>
-          <ol>
-            <li><span data-lang-th>ความเที่ยงตรงที่วัดได้ตรงกับที่แค็ตตาล็อกระบุหรือไม่ ถ้าแย่กว่าให้เสนอสาเหตุที่เป็นไปได้สามข้อ และบอกว่าจะแยกแยะแต่ละข้อออกจากกันด้วยการทดลองใดได้</span><span data-lang-en>Does the measured repeatability match the catalogue? If it is worse, propose three possible causes and say what experiment would separate them.</span></li>
-            <li><span data-lang-th>ความแม่นยำที่วัดได้แย่กว่าความเที่ยงตรงกี่เท่า และอธิบายว่าทำไมแค็ตตาล็อกจึงไม่ระบุตัวเลขนี้</span><span data-lang-en>By what factor is the accuracy worse than the repeatability, and why does the catalogue not quote it?</span></li>
-            <li><span data-lang-th>ที่กึ่งกลางทางของการเคลื่อนที่ ค่ามุมข้อต่อของโหมดข้อต่อกับโหมดเชิงเส้นต่างกันเท่าใด และอธิบายว่าความต่างนั้นทำให้เส้นทางต่างกันอย่างไร</span><span data-lang-en>At the midpoint of the move, how far apart are the joint angles in the two modes, and how does that difference produce the different paths?</span></li>
-            <li><span data-lang-th>หลังย้ายถาด ต้องแก้จุดที่สอนไว้หรือไม่ และผลนี้บอกอะไรเกี่ยวกับประโยชน์ของเฟรมชิ้นงานในงานที่ต้องเปลี่ยนจิ๊กบ่อย</span><span data-lang-en>After moving the tray, did any taught point need editing, and what does that say about the value of a work-object frame where jigs change often?</span></li>
-            <li><span data-lang-th>ใช้เวลาหยุดที่วัดได้ในขั้นตอนที่ 1 คำนวณ \( S_p \) จากสมการ (8.22) สำหรับหุ่นยนต์ตัวนี้ที่ความเร็ว 1.0 m/s แล้วเทียบกับระยะจากขอบรั้วถึงจุดที่หุ่นยนต์เอื้อมถึงได้ไกลสุด ว่าเพียงพอหรือไม่</span><span data-lang-en>Using the stopping time from step 1, compute \( S_p \) from equation (8.22) for this robot at 1.0 m/s, and compare it with the distance from the fence to the robot&rsquo;s furthest reach. Is it sufficient?</span></li>
-          </ol>
-
-          <h4><span data-lang-th>สิ่งที่ต้องส่ง</span><span data-lang-en>Deliverables</span></h4>
-          <ul class="checklist">
-            <li><span data-lang-th>รายงานปฏิบัติการไม่เกิน 5 หน้า ส่งภายใน 1 สัปดาห์</span><span data-lang-en>A report of at most five pages, due within one week.</span></li>
-            <li><span data-lang-th>กราฟกระจายของจุดทั้ง 20 ครั้งในระนาบ \( xy \) พร้อมวงกลม \( \pm 3\sigma \) รอบค่าเฉลี่ย</span><span data-lang-en>A scatter plot of all twenty landings in the \( xy \) plane, with the \( \pm 3\sigma \) circle about the mean.</span></li>
-            <li><span data-lang-th>ภาพวาดเส้นทางของ TCP ทั้งสองโหมดทับกันในภาพเดียว พร้อมตำแหน่งของกล่องที่วางกีดขวาง</span><span data-lang-en>One drawing with both TCP paths overlaid and the position of the obstructing box.</span></li>
-            <li><span data-lang-th>ค่า \( \vect{t}_{\text{tool}} \) ที่ตั้งได้ ซึ่งต้องนำไปใช้ต่อในปฏิบัติการที่ 9</span><span data-lang-en>The \( \vect{t}_{\text{tool}} \) obtained, to be carried into Laboratory 9.</span></li>
-          </ul>
-
-          <h4><span data-lang-th>เกณฑ์การให้คะแนน</span><span data-lang-en>Marking rubric</span></h4>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th><span data-lang-th>เกณฑ์</span><span data-lang-en>Criterion</span></th>
-                  <th><span data-lang-th>คะแนน</span><span data-lang-en>Marks</span></th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td><span data-lang-th>การตั้ง TCP ที่ผ่านการตรวจสอบด้วยการหมุน และความคลาดเคลื่อนที่ได้</span><span data-lang-en>A TCP definition verified by the rotation check, and the error achieved</span></td><td>25</td></tr>
-                <tr><td><span data-lang-th>การวัดความเที่ยงตรง 20 ครั้งและการคำนวณ \( \pm 3\sigma \) อย่างถูกต้อง</span><span data-lang-en>Twenty repeatability trials and a correct \( \pm 3\sigma \) calculation</span></td><td>20</td></tr>
-                <tr><td><span data-lang-th>การแยกความแม่นยำออกจากความเที่ยงตรงด้วยข้อมูลที่วัดได้เอง</span><span data-lang-en>Separating accuracy from repeatability using your own measurements</span></td><td>20</td></tr>
-                <tr><td><span data-lang-th>การสาธิตเฟรมชิ้นงานและการอธิบายประโยชน์จากผลที่เกิด</span><span data-lang-en>The work-object demonstration and the explanation of its value</span></td><td>20</td></tr>
-                <tr><td><span data-lang-th>ความปลอดภัยและความเป็นระเบียบในการปฏิบัติงาน</span><span data-lang-en>Safe and orderly laboratory practice</span></td><td>15</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="callout callout--danger" style="margin-bottom:0">
-            <div class="callout__title"><i class="fa-solid fa-helmet-safety"></i> <span data-lang-th>ความปลอดภัย</span><span data-lang-en>Safety</span></div>
-            <p class="mb-0">
-              <span data-lang-th>ขั้นตอนที่ 3 พาหุ่นยนต์ออกไปถึงขอบปริภูมิทำงาน ซึ่งเป็นบริเวณที่การเคลื่อนที่คาดเดาได้น้อยที่สุดและข้อต่ออาจเหวี่ยงเร็วกว่าที่คาด ต้องอยู่ในโหมดความเร็วจำกัดตลอด และให้มีเพียงผู้ถือกล่องสอนงานอยู่ในระยะเอื้อม ขั้นตอนที่ 4 มีแท่งปลายแหลมติดอยู่ที่ข้อมือ ซึ่งอันตรายต่อดวงตาเมื่อหุ่นยนต์หมุนรอบ TCP ให้สวมแว่นนิรภัยและยืนด้านข้างเสมอ ส่วนขั้นตอนที่ 6 มีไดอัลอินดิเคเตอร์อยู่ในเส้นทางของหุ่นยนต์ ต้องเดินโปรแกรมด้วยความเร็วต่ำสุดครั้งแรกก่อนทุกครั้ง</span>
-              <span data-lang-en>Step 3 takes the robot to the edge of its workspace, where motion is least predictable and a joint may swing faster than expected: stay in reduced-speed mode and let only the pendant holder stand within reach. Step 4 leaves a pointed tool on the wrist, which is an eye hazard while the robot rotates about the TCP — wear safety glasses and always stand to one side. In step 6 the dial indicators sit in the robot&rsquo;s path, so run the program at minimum speed on the first pass, every time.</span>
-            </p>
-          </div>
-
-        </div>
-      </div>
-    </section>
 
     <!-- --------------------------------------------------- Summary ------ -->
     <section id="summary">
@@ -1626,7 +1485,6 @@
           <li><a href="#pretest"><span data-lang-th>แบบทดสอบก่อนเรียน</span><span data-lang-en>Pre-test</span></a></li>
           <li><a href="#config"><span data-lang-th>โครงร่างและปริภูมิทำงาน</span><span data-lang-en>Configurations and workspace</span></a></li>
           <li><a href="#specs"><span data-lang-th>ข้อกำหนดสมรรถนะ</span><span data-lang-en>Performance specifications</span></a></li>
-          <li><a href="#lab"><span data-lang-th>ปฏิบัติการที่ 8</span><span data-lang-en>Laboratory 8</span></a></li>
           <li><a href="#references"><span data-lang-th>รายการอ้างอิง</span><span data-lang-en>References</span></a></li>
         </ul>
       </div>

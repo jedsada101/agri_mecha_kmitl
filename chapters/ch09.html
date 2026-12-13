@@ -106,7 +106,6 @@
       <li><a href="#delta"><span data-lang-th>9.6 หุ่นยนต์ขนานแบบเดลต้า</span><span data-lang-en>9.6 The parallel delta robot</span></a></li>
       <li><a href="#robodk"><span data-lang-th>9.7 การจำลองด้วย RoboDK</span><span data-lang-en>9.7 Simulation in RoboDK</span></a></li>
       <li><a href="#activity"><span data-lang-th>9.8 กิจกรรมในชั้นเรียน</span><span data-lang-en>9.8 In-class activity</span></a></li>
-      <li><a href="#lab"><span data-lang-th>9.9 ปฏิบัติการที่ 9</span><span data-lang-en>9.9 Laboratory 9</span></a></li>
       <li><a href="#summary"><span data-lang-th>สรุปและคำศัพท์สำคัญ</span><span data-lang-en>Summary &amp; key terms</span></a></li>
       <li><a href="#posttest"><span data-lang-th>แบบทดสอบหลังเรียน</span><span data-lang-en>Post-test</span></a></li>
       <li><a href="#references"><span data-lang-th>รายการอ้างอิง</span><span data-lang-en>References</span></a></li>
@@ -613,8 +612,8 @@
       </div>
 
       <p>
-        <span data-lang-th>สังเกตว่า \( a_4 = a_5 = 0 \) และ \( d_5 = 0 \) ซึ่งเป็นลายเซ็นของข้อมือทรงกลมในตาราง DH คือสามแกนหลังไม่มีระยะเยื้องออกจากกันเลย ตารางลักษณะนี้คำนวณด้วยมือได้ยาก แต่เขียนเป็นโปรแกรมสั้น ๆ ได้ง่ายมาก ซึ่งเป็นสิ่งที่ปฏิบัติการที่ 9 จะให้ทำ</span>
-        <span data-lang-en>Notice that \( a_4 = a_5 = 0 \) and \( d_5 = 0 \): that is the signature of a spherical wrist in a DH table, the last three axes having no offset between them. A table like this is laborious by hand but very short to program, which is what Laboratory 9 asks for.</span>
+        <span data-lang-th>สังเกตว่า \( a_4 = a_5 = 0 \) และ \( d_5 = 0 \) ซึ่งเป็นลายเซ็นของข้อมือทรงกลมในตาราง DH คือสามแกนหลังไม่มีระยะเยื้องออกจากกันเลย ตารางลักษณะนี้คำนวณด้วยมือได้ยาก แต่เขียนเป็นโปรแกรมสั้น ๆ ได้ง่ายมาก ซึ่งเป็นงานที่เหมาะกับโปรแกรมสั้น ๆ มากกว่าการคำนวณด้วยมือ</span>
+        <span data-lang-en>Notice that \( a_4 = a_5 = 0 \) and \( d_5 = 0 \): that is the signature of a spherical wrist in a DH table, the last three axes having no offset between them. A table like this is laborious by hand but very short to program, which is work for a short program rather than for hand calculation.</span>
       </p>
 
       <!-- ===================== Animation 9.2 ===================== -->
@@ -1127,8 +1126,8 @@
           <span data-lang-th>รุ่นในไลบรารีมาพร้อมพารามิเตอร์ DH และขีดจำกัดข้อต่อที่ถูกต้องตามผู้ผลิต จึงไม่ต้องป้อนตารางเอง แต่ควรเปิดดูเพื่อเทียบกับตารางที่ 9.2</span>
           <span data-lang-en>A library model arrives with the manufacturer&rsquo;s own DH parameters and joint limits, so no table need be typed — but it is worth opening to compare with Table 9.2.</span></li>
         <li><b><span data-lang-th>ตั้งเฟรมเครื่องมือ</span><span data-lang-en>Define the tool frame</span></b><br>
-          <span data-lang-th>ใส่ค่า \( \vect{t}_{\text{tool}} \) ที่วัดได้จากปฏิบัติการที่ 8 ถ้าค่านี้ผิด ทุกอย่างที่ตามมาจะผิดตามโดยที่โปรแกรมไม่เตือนเลย</span>
-          <span data-lang-en>Enter the \( \vect{t}_{\text{tool}} \) measured in Laboratory 8. If this value is wrong, everything downstream is wrong and the program gives no warning at all.</span></li>
+          <span data-lang-th>ใส่ค่า \( \vect{t}_{\text{tool}} \) ที่วัดได้ของเครื่องมือที่ติดอยู่ ถ้าค่านี้ผิด ทุกอย่างที่ตามมาจะผิดตามโดยที่โปรแกรมไม่เตือนเลย</span>
+          <span data-lang-en>Enter the \( \vect{t}_{\text{tool}} \) measured for the tool fitted. If this value is wrong, everything downstream is wrong and the program gives no warning at all.</span></li>
         <li><b><span data-lang-th>ตั้งเฟรมชิ้นงาน</span><span data-lang-en>Define the work-object frame</span></b><br>
           <span data-lang-th>สอนจุดทั้งหมดในเฟรมนี้ตามเหตุผลในหัวข้อ 8.5 เมื่อย้ายถาดในของจริง จะแก้ได้ด้วยการวัดเฟรมใหม่ครั้งเดียวทั้งในโปรแกรมจำลองและบนหุ่นยนต์</span>
           <span data-lang-en>Teach every point in this frame, for the reason given in §8.5: when the tray moves in reality, one re-measurement fixes both the simulation and the robot.</span></li>
@@ -1220,142 +1219,6 @@
       </div>
     </section>
 
-    <!-- ---------------------------------------------------- 9.9 --------- -->
-    <section id="lab">
-      <h2><span data-lang-th>9.9 ปฏิบัติการที่ 9</span><span data-lang-en>9.9 Laboratory 9</span></h2>
-
-      <div class="lab">
-        <div class="lab__head">
-          <div class="lab__icon"><i class="fa-solid fa-flask-vial"></i></div>
-          <div>
-            <h3><span data-lang-th>ปฏิบัติการที่ 9 — จากสมการ สู่โปรแกรมจำลอง สู่หุ่นยนต์จริง</span><span data-lang-en>Laboratory 9 — From the equations, through the simulator, onto the robot</span></h3>
-            <p><span data-lang-th>กลุ่มละ 3–4 คน &middot; 4 ชั่วโมง แบ่งเป็นสองคาบ &middot; ห้องปฏิบัติการหุ่นยนต์</span><span data-lang-en>Groups of 3–4 &middot; 4 hours over two sessions &middot; Robotics laboratory</span></p>
-          </div>
-        </div>
-        <div class="lab__body">
-
-          <div class="lab__meta">
-            <span class="badge badge--sky"><i class="fa-solid fa-bullseye"></i> <span data-lang-th>สอดคล้องกับวัตถุประสงค์ข้อ 2–8</span><span data-lang-en>Maps to objectives 2–8</span></span>
-            <span class="badge badge--steel"><i class="fa-solid fa-percent"></i> <span data-lang-th>อยู่ในหมวดปฏิบัติการ งานมอบหมาย และโครงงาน 35%</span><span data-lang-en>part of the 35% for laboratory work, assignments and project</span></span>
-            <span class="badge badge--gold"><i class="fa-solid fa-link"></i> <span data-lang-th>ใช้ค่า TCP จากปฏิบัติการที่ 8</span><span data-lang-en>Uses the TCP from Laboratory 8</span></span>
-          </div>
-
-          <h4><span data-lang-th>อุปกรณ์</span><span data-lang-en>Equipment</span></h4>
-          <ul class="checklist">
-            <li><span data-lang-th>คอมพิวเตอร์ที่ติดตั้ง RoboDK และ Python พร้อมแพ็กเกจ robodk</span><span data-lang-en>A computer with RoboDK and Python, with the robodk package installed</span></li>
-            <li><span data-lang-th>หุ่นยนต์อาร์ติคูเลต 6 แกนตัวเดียวกับปฏิบัติการที่ 8 พร้อมมือจับและค่า \( \vect{t}_{\text{tool}} \) ที่วัดไว้</span><span data-lang-en>The same six-axis robot as Laboratory 8, with its gripper and the \( \vect{t}_{\text{tool}} \) already measured</span></li>
-            <li><span data-lang-th>ถาดเพาะกล้าพร้อมที่ยึด และหมุดอ้างอิงสามจุดสำหรับตั้งเฟรมชิ้นงาน</span><span data-lang-en>A seedling tray with its holder, and three reference pins for defining the work-object frame</span></li>
-            <li><span data-lang-th>กล่องหรือโครงจำลองสิ่งกีดขวางที่ต้องหลบในการทดสอบการชน</span><span data-lang-en>A box or frame standing in for the obstacle used in the collision test</span></li>
-          </ul>
-
-          <h4><span data-lang-th>ขั้นตอนการทดลอง</span><span data-lang-en>Procedure</span></h4>
-          <ol class="steps">
-            <li><b><span data-lang-th>สร้างสถานีและตรวจตาราง DH</span><span data-lang-en>Build the station and verify the DH table</span></b><br>
-              <span data-lang-th>โหลดรุ่นหุ่นยนต์จากไลบรารี เปิดดูพารามิเตอร์ที่ซอฟต์แวร์ใช้ แล้วจดลงตารางบันทึกผลที่ 9.1 เทียบรูปแบบกับตารางที่ 9.2 และระบุว่าใช้ธรรมเนียมใด</span>
-              <span data-lang-en>Load the robot from the library, open the parameters the software uses, record them on data sheet 9.1, compare their shape with Table 9.2 and state which convention is in use.</span></li>
-            <li><b><span data-lang-th>เขียนจลนศาสตร์ไปข้างหน้าด้วยตัวเอง</span><span data-lang-en>Write your own forward kinematics</span></b><br>
-              <span data-lang-th>เขียนฟังก์ชัน Python ที่รับมุมข้อต่อหกค่าแล้วคืน \( \T{0}{6} \) โดยคูณเมทริกซ์ตามสมการ (9.10) และ (9.11) จากนั้นเทียบกับท่าที่ RoboDK รายงานที่ห้าท่าที่ต่างกันมาก บันทึกความคลาดเคลื่อนสูงสุด</span>
-              <span data-lang-en>Write a Python function that takes six joint angles and returns \( \T{0}{6} \) by multiplying out equations (9.10) and (9.11). Compare it with the pose RoboDK reports at five widely different poses and record the largest discrepancy.</span></li>
-            <li><b><span data-lang-th>เขียนจลนศาสตร์ย้อนกลับของแขนในระนาบ</span><span data-lang-en>Write the inverse kinematics of the planar sub-arm</span></b><br>
-              <span data-lang-th>ใช้สมการ (9.18) ถึง (9.20) เขียนฟังก์ชันที่คืนคำตอบทั้งสองชุด และคืนค่าที่บอกได้ว่าเอื้อมไม่ถึงเมื่อ \( \lvert c_2 \rvert > 1 \) ทดสอบกับเป้าหมายในตารางที่ 9.4 ทุกจุด</span>
-              <span data-lang-en>From equations (9.18) to (9.20), write a function returning both solutions, and returning a clear unreachable result when \( \lvert c_2 \rvert > 1 \). Test it against every target of Table 9.4.</span></li>
-            <li><b><span data-lang-th>สำรวจจุดเอกฐานในโปรแกรมจำลองและของจริง</span><span data-lang-en>Explore a singularity, in simulation and in reality</span></b><br>
-              <span data-lang-th>สั่งให้ปลายเครื่องมือเดินเป็นเส้นตรงด้วยความเร็วคงที่ผ่านบริเวณที่แขนเกือบเหยียดตรง บันทึกความเร็วข้อต่อสูงสุดที่โปรแกรมรายงาน แล้วทำซ้ำกับหุ่นยนต์จริงที่ความเร็วต่ำ บันทึกข้อความแจ้งเตือนที่ขึ้นและตำแหน่งที่มันขึ้น</span>
-              <span data-lang-en>Command a straight-line move at constant speed through the region where the arm is nearly extended. Record the peak joint speed the simulator reports, then repeat on the real robot at low speed, noting the alarm raised and where it appears.</span></li>
-            <li><b><span data-lang-th>เขียนโปรแกรมนอกสายการผลิตและตรวจการชน</span><span data-lang-en>Write an offline program and check for collisions</span></b><br>
-              <span data-lang-th>ตั้งเฟรมชิ้นงานที่มุมถาด สร้างรูปแบบการวางลงหลุมเพาะ 3 &times; 4 หลุมในเฟรมนั้น วางกล่องกีดขวางไว้ในเส้นทาง เปิดการตรวจการชน แล้วแก้เส้นทางจนผ่าน บันทึกว่าต้องเพิ่มจุดกี่จุด</span>
-              <span data-lang-en>Define the work-object frame at the corner of the tray, generate a 3 &times; 4 pattern of cell positions in it, place the obstacle in the path, switch collision checking on, and revise the path until it passes, recording how many via points were needed.</span></li>
-            <li><b><span data-lang-th>ส่งออกและเดินบนหุ่นยนต์จริง</span><span data-lang-en>Post-process and run on the real robot</span></b><br>
-              <span data-lang-th>แปลงโปรแกรมด้วยตัวแปลงของหุ่นยนต์ในห้องปฏิบัติการ เปิดไฟล์ที่ได้แล้วอ่านให้เข้าใจว่าแต่ละบรรทัดมาจากอะไร โหลดลงหุ่นยนต์ เดินด้วยความเร็ว 10% ครั้งแรกเสมอ แล้ววัดว่าปลายเครื่องมือหยุดห่างจากจุดที่จำลองไว้เท่าใดในสามหลุม</span>
-              <span data-lang-en>Post-process with the laboratory robot&rsquo;s own processor, open the result and account for where each line came from, load it, run the first pass at 10% speed, and measure how far the tool stops from the simulated position at three of the cells.</span></li>
-          </ol>
-
-          <h4><span data-lang-th>ตารางบันทึกผลที่ 9.1</span><span data-lang-en>Data sheet 9.1</span></h4>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>\( i \)</th><th>\( a_i \)</th><th>\( \alpha_i \)</th><th>\( d_i \)</th><th>\( \theta_i \) <span data-lang-th>ที่ท่าบ้าน</span><span data-lang-en>at home</span></th>
-                  <th><span data-lang-th>ขีดจำกัดข้อต่อ</span><span data-lang-en>Joint limits</span></th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td>1</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-                <tr><td>2</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-                <tr><td>3</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-                <tr><td>4</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-                <tr><td>5</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-                <tr><td>6</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <h4><span data-lang-th>ตารางบันทึกผลที่ 9.2</span><span data-lang-en>Data sheet 9.2</span></h4>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th><span data-lang-th>รายการ</span><span data-lang-en>Item</span></th>
-                  <th><span data-lang-th>ค่าที่วัดหรือคำนวณได้</span><span data-lang-en>Measured or computed</span></th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td><span data-lang-th>ความคลาดเคลื่อนสูงสุดระหว่างโปรแกรมของเรากับ RoboDK (5 ท่า)</span><span data-lang-en>Largest discrepancy between our code and RoboDK over five poses</span></td><td>&nbsp;</td></tr>
-                <tr><td><span data-lang-th>ธรรมเนียม DH ที่ซอฟต์แวร์ใช้</span><span data-lang-en>DH convention used by the software</span></td><td>&nbsp;</td></tr>
-                <tr><td><span data-lang-th>ความเร็วข้อต่อสูงสุดใกล้จุดเอกฐาน เทียบกับที่ท่ากลางปริภูมิ</span><span data-lang-en>Peak joint speed near the singularity, against mid-workspace</span></td><td>&nbsp;</td></tr>
-                <tr><td><span data-lang-th>จำนวนจุดผ่านที่ต้องเพิ่มเพื่อหลบสิ่งกีดขวาง</span><span data-lang-en>Number of via points added to clear the obstacle</span></td><td>&nbsp;</td></tr>
-                <tr><td><span data-lang-th>ระยะห่างระหว่างตำแหน่งจริงกับตำแหน่งที่จำลองไว้ (3 หลุม)</span><span data-lang-en>Real minus simulated position at three cells</span></td><td>&nbsp;</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <h4><span data-lang-th>การวิเคราะห์ผล</span><span data-lang-en>Analysis</span></h4>
-          <ol>
-            <li><span data-lang-th>โปรแกรมจลนศาสตร์ไปข้างหน้าที่เขียนเองตรงกับ RoboDK หรือไม่ ถ้าไม่ตรงให้ระบุว่าเป็นความคลาดเคลื่อนเชิงตัวเลขหรือเป็นความผิดพลาดเชิงธรรมเนียม และใช้หลักฐานใดแยกสองอย่างนี้</span><span data-lang-en>Does your forward kinematics agree with RoboDK? If not, is the difference numerical or a convention error, and what evidence separates the two?</span></li>
-            <li><span data-lang-th>ความเร็วข้อต่อใกล้จุดเอกฐานสูงกว่าที่ท่ากลางปริภูมิกี่เท่า และสอดคล้องกับที่สมการ (9.26) ทำนายหรือไม่</span><span data-lang-en>By what factor did the joint speed rise near the singularity, and does that match the prediction of equation (9.26)?</span></li>
-            <li><span data-lang-th>ระยะห่างระหว่างของจริงกับที่จำลองไว้ อยู่ในระดับเดียวกับความแม่นยำที่วัดได้ในปฏิบัติการที่ 8 หรือไม่ และถ้าต่างกันมากให้เสนอสาเหตุ</span><span data-lang-en>Is the real-minus-simulated distance of the same order as the accuracy measured in Laboratory 8? If it differs greatly, propose a cause.</span></li>
-            <li><span data-lang-th>ถ้าย้ายถาดไป 50 mm ในของจริง ต้องแก้อะไรบ้างในสถานีจำลองและในโปรแกรมที่ส่งออกไปแล้ว</span><span data-lang-en>If the tray moved 50 mm in reality, what would have to change in the station and in the program already posted?</span></li>
-            <li><span data-lang-th>สำหรับงานหยิบผลไม้จากสายพานที่ 60 ชิ้นต่อนาที ควรใช้หุ่นยนต์อนุกรมหรือขนาน ให้ตอบโดยอ้างตารางเปรียบเทียบในหัวข้อ 9.6 อย่างน้อยสามข้อ</span><span data-lang-en>For picking fruit off a belt at 60 a minute, would a serial or a parallel robot serve better? Answer by citing at least three rows of the comparison in §9.6.</span></li>
-          </ol>
-
-          <h4><span data-lang-th>สิ่งที่ต้องส่ง</span><span data-lang-en>Deliverables</span></h4>
-          <ul class="checklist">
-            <li><span data-lang-th>รายงานปฏิบัติการไม่เกิน 8 หน้า ส่งภายใน 2 สัปดาห์</span><span data-lang-en>A report of at most eight pages, due within two weeks.</span></li>
-            <li><span data-lang-th>ซอร์สโค้ดของฟังก์ชันจลนศาสตร์ไปข้างหน้าและย้อนกลับ พร้อมชุดทดสอบที่รันผ่าน</span><span data-lang-en>The source of both kinematics functions, with the tests that pass.</span></li>
-            <li><span data-lang-th>ไฟล์สถานี RoboDK และไฟล์โปรแกรมที่แปลงแล้ว พร้อมคำอธิบายทีละบรรทัดของสิบบรรทัดแรก</span><span data-lang-en>The RoboDK station and the posted program file, with a line-by-line account of its first ten lines.</span></li>
-            <li><span data-lang-th>กราฟความเร็วข้อต่อตามเส้นทางที่ผ่านใกล้จุดเอกฐาน</span><span data-lang-en>A plot of joint speed along the path that passes near the singularity.</span></li>
-          </ul>
-
-          <h4><span data-lang-th>เกณฑ์การให้คะแนน</span><span data-lang-en>Marking rubric</span></h4>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th><span data-lang-th>เกณฑ์</span><span data-lang-en>Criterion</span></th>
-                  <th><span data-lang-th>คะแนน</span><span data-lang-en>Marks</span></th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td><span data-lang-th>จลนศาสตร์ไปข้างหน้าที่เขียนเองและตรงกับซอฟต์แวร์ที่ห้าท่า</span><span data-lang-en>Forward kinematics written from scratch and agreeing with the software at five poses</span></td><td>20</td></tr>
-                <tr><td><span data-lang-th>จลนศาสตร์ย้อนกลับที่คืนสองคำตอบและจัดการกรณีเอื้อมไม่ถึงอย่างถูกต้อง</span><span data-lang-en>Inverse kinematics returning both solutions and handling the unreachable case correctly</span></td><td>20</td></tr>
-                <tr><td><span data-lang-th>การสาธิตจุดเอกฐานและการเชื่อมโยงผลกับสมการ (9.25) และ (9.26)</span><span data-lang-en>The singularity demonstration, tied back to equations (9.25) and (9.26)</span></td><td>20</td></tr>
-                <tr><td><span data-lang-th>โปรแกรมนอกสายการผลิตที่ผ่านการตรวจการชนและเดินบนหุ่นยนต์จริงได้</span><span data-lang-en>An offline program that passes the collision check and runs on the real robot</span></td><td>25</td></tr>
-                <tr><td><span data-lang-th>ความปลอดภัยและความเป็นระเบียบในการปฏิบัติงาน</span><span data-lang-en>Safe and orderly laboratory practice</span></td><td>15</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="callout callout--danger" style="margin-bottom:0">
-            <div class="callout__title"><i class="fa-solid fa-helmet-safety"></i> <span data-lang-th>ความปลอดภัย</span><span data-lang-en>Safety</span></div>
-            <p class="mb-0">
-              <span data-lang-th>ขั้นตอนที่ 6 คือการโหลดโปรแกรมที่คนเขียนขึ้นนอกห้องปฏิบัติการเข้าสู่หุ่นยนต์จริง ซึ่งเป็นสถานการณ์ที่อันตรายที่สุดในรายวิชานี้ เพราะไม่มีใครเคยเห็นเส้นทางนั้นด้วยตาจริงมาก่อน บังคับให้เดินครั้งแรกที่ความเร็ว 10% เสมอ โดยมือวางอยู่บนปุ่มหยุดฉุกเฉินตลอดเวลา และต้องมีผู้ควบคุมอนุมัติก่อนทุกครั้ง ขั้นตอนที่ 4 พาหุ่นยนต์เข้าใกล้จุดเอกฐานโดยตั้งใจ ซึ่งเป็นบริเวณที่ข้อต่ออาจเหวี่ยงเร็วกว่าที่เห็นในโปรแกรมจำลองมาก ให้ตั้งขีดจำกัดความเร็วข้อต่อในตัวควบคุมไว้ก่อนเริ่ม และห้ามอยู่ในระยะเอื้อมของหุ่นยนต์ขณะทดสอบ</span>
-              <span data-lang-en>Step 6 loads a program written outside the laboratory onto a real robot, the most hazardous situation in this course, because nobody has yet seen that path with their own eyes. The first pass must always run at 10% speed with a hand on the emergency stop throughout, and only after an instructor has approved it. Step 4 deliberately takes the robot close to a singularity, where a joint may swing much faster than the simulation suggested: set the controller&rsquo;s joint-speed limits before starting, and stand outside the robot&rsquo;s reach for the whole test.</span>
-            </p>
-          </div>
-
-        </div>
-      </div>
-    </section>
 
     <!-- --------------------------------------------------- Summary ------ -->
     <section id="summary">
@@ -1432,11 +1295,11 @@
         <li>Spong, M. W., Hutchinson, S., &amp; Vidyasagar, M. (2020). <em>Robot Modeling and Control</em> (2nd ed.). Wiley. <span data-lang-th>— อธิบายจาโคเบียนและจุดเอกฐานได้ชัดเจนที่สุดในระดับปริญญาตรี</span><span data-lang-en>— the clearest undergraduate treatment of the Jacobian and of singularities.</span></li>
         <li>Siciliano, B., Sciavicco, L., Villani, L., &amp; Oriolo, G. (2010). <em>Robotics: Modelling, Planning and Control</em>. Springer.</li>
         <li>Lynch, K. M., &amp; Park, F. C. (2017). <em>Modern Robotics: Mechanics, Planning, and Control</em>. Cambridge University Press. <span data-lang-th>— เสนอวิธีแกนสกรูที่เป็นทางเลือกแทน DH และหลีกเลี่ยงปัญหาสองธรรมเนียม</span><span data-lang-en>— offers the screw-axis approach as an alternative to DH that avoids the two-convention problem.</span></li>
-        <li>Corke, P. (2017). <em>Robotics, Vision and Control: Fundamental Algorithms in MATLAB</em> (2nd ed.). Springer. <span data-lang-th>— มีชุดเครื่องมือที่ใช้ตรวจคำตอบของปฏิบัติการที่ 9 ได้โดยตรง</span><span data-lang-en>— its toolbox can check the results of Laboratory 9 directly.</span></li>
+        <li>Corke, P. (2017). <em>Robotics, Vision and Control: Fundamental Algorithms in MATLAB</em> (2nd ed.). Springer. <span data-lang-th>— มีชุดเครื่องมือที่ใช้ตรวจคำตอบของบทนี้ได้โดยตรง</span><span data-lang-en>— its toolbox can check this chapter&rsquo;s results directly.</span></li>
         <li>Clavel, R. (1990). <em>Device for the movement and positioning of an element in space</em> (US Patent No. 4,976,582). <span data-lang-th>— สิทธิบัตรต้นฉบับของหุ่นยนต์เดลต้าในหัวข้อ 9.6</span><span data-lang-en>— the original delta robot patent behind §9.6.</span></li>
         <li>Merlet, J.-P. (2006). <em>Parallel Robots</em> (2nd ed.). Springer.</li>
         <li>Williams II, R. L. (2016). <em>The Delta Parallel Robot: Kinematics Solutions</em>. Ohio University. <span data-lang-th>— ให้สมการจลนศาสตร์ของเดลต้าแบบเต็ม ซึ่งหัวข้อ 9.6 ย่อไว้</span><span data-lang-en>— gives in full the delta kinematics that §9.6 condenses.</span></li>
-        <li>RoboDK Inc. (2024). <em>RoboDK Documentation and Python API Reference</em>. <span data-lang-th>— คู่มือของเครื่องมือที่ใช้ในหัวข้อ 9.7 และปฏิบัติการที่ 9</span><span data-lang-en>— the manual for the tool used in §9.7 and Laboratory 9.</span></li>
+        <li>RoboDK Inc. (2024). <em>RoboDK Documentation and Python API Reference</em>. <span data-lang-th>— คู่มือของเครื่องมือที่ใช้ในหัวข้อ 9.7</span><span data-lang-en>— the manual for the tool used in §9.7.</span></li>
         <li>Zhao, Y., Gong, L., Huang, Y., &amp; Liu, C. (2016). A review of key techniques of vision-based control for harvesting robot. <em>Computers and Electronics in Agriculture, 127</em>, 311–323.</li>
         <li>Zhang, Q., &amp; Pierce, F. J. (Eds.). (2013). <em>Agricultural Automation: Fundamentals and Practices</em>. CRC Press.</li>
       </ol>
@@ -1482,7 +1345,6 @@
           <li><a href="#pretest"><span data-lang-th>แบบทดสอบก่อนเรียน</span><span data-lang-en>Pre-test</span></a></li>
           <li><a href="#dh"><span data-lang-th>พารามิเตอร์ DH</span><span data-lang-en>DH parameters</span></a></li>
           <li><a href="#ik"><span data-lang-th>จลนศาสตร์ย้อนกลับ</span><span data-lang-en>Inverse kinematics</span></a></li>
-          <li><a href="#lab"><span data-lang-th>ปฏิบัติการที่ 9</span><span data-lang-en>Laboratory 9</span></a></li>
           <li><a href="#references"><span data-lang-th>รายการอ้างอิง</span><span data-lang-en>References</span></a></li>
         </ul>
       </div>

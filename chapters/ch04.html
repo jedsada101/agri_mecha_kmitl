@@ -107,7 +107,6 @@
       <li><a href="#timer"><span data-lang-th>4.7 ไทเมอร์</span><span data-lang-en>4.7 Timers</span></a></li>
       <li><a href="#counter"><span data-lang-th>4.8 เคาน์เตอร์</span><span data-lang-en>4.8 Counters</span></a></li>
       <li><a href="#activity"><span data-lang-th>4.9 กิจกรรมในชั้นเรียน</span><span data-lang-en>4.9 In-class activity</span></a></li>
-      <li><a href="#lab"><span data-lang-th>4.10 ปฏิบัติการที่ 4</span><span data-lang-en>4.10 Laboratory 4</span></a></li>
       <li><a href="#summary"><span data-lang-th>สรุปและคำศัพท์สำคัญ</span><span data-lang-en>Summary &amp; key terms</span></a></li>
       <li><a href="#posttest"><span data-lang-th>แบบทดสอบหลังเรียน</span><span data-lang-en>Post-test</span></a></li>
       <li><a href="#references"><span data-lang-th>รายการอ้างอิง</span><span data-lang-en>References</span></a></li>
@@ -1095,123 +1094,6 @@
       </div>
     </section>
 
-    <!-- --------------------------------------------------- 4.10 --------- -->
-    <section id="lab">
-      <h2><span data-lang-th>4.10 ปฏิบัติการที่ 4</span><span data-lang-en>4.10 Laboratory 4</span></h2>
-
-      <div class="lab">
-        <div class="lab__head">
-          <div class="lab__icon"><i class="fa-solid fa-flask-vial"></i></div>
-          <div>
-            <h3><span data-lang-th>ปฏิบัติการที่ 4 — เขียนแลดเดอร์บน PLC จริง</span><span data-lang-en>Laboratory 4 — Ladder programming on a real PLC</span></h3>
-            <p><span data-lang-th>กลุ่มละ 2–3 คน &middot; 4 ชั่วโมง (2 คาบ) &middot; ห้องปฏิบัติการระบบอัตโนมัติ</span><span data-lang-en>Groups of 2–3 &middot; 4 hours across two sessions &middot; Automation laboratory</span></p>
-          </div>
-        </div>
-        <div class="lab__body">
-
-          <div class="lab__meta">
-            <span class="badge badge--sky"><i class="fa-solid fa-bullseye"></i> <span data-lang-th>สอดคล้องกับวัตถุประสงค์ข้อ 3–6</span><span data-lang-en>Maps to objectives 3–6</span></span>
-            <span class="badge badge--steel"><i class="fa-solid fa-percent"></i> <span data-lang-th>อยู่ในหมวดปฏิบัติการ งานมอบหมาย และโครงงาน 35%</span><span data-lang-en>part of the 35% for laboratory work, assignments and project</span></span>
-          </div>
-
-          <h4><span data-lang-th>อุปกรณ์</span><span data-lang-en>Equipment</span></h4>
-          <ul class="checklist">
-            <li><span data-lang-th>ชุดฝึก PLC (Siemens S7-1200, Mitsubishi FX หรือ Delta DVP) พร้อมซอฟต์แวร์เขียนโปรแกรม</span><span data-lang-en>A PLC trainer (Siemens S7-1200, Mitsubishi FX or Delta DVP) with its programming software</span></li>
-            <li><span data-lang-th>แผงสวิตช์จำลองอินพุต ไฟแสดงผลเอาต์พุต และปุ่มหยุดฉุกเฉินแบบ NC</span><span data-lang-en>A switch panel for inputs, output indicator lamps, and a normally-closed E-stop</span></li>
-            <li><span data-lang-th>ชุดจำลองสายพานขนาดเล็กพร้อมเซนเซอร์พร็อกซิมิตีและกระบอกลมหนึ่งตัว</span><span data-lang-en>A small conveyor rig with a proximity sensor and one air cylinder</span></li>
-            <li><span data-lang-th>มัลติมิเตอร์ และไทม์มิ่งไดอะแกรมเปล่าสำหรับบันทึกผล</span><span data-lang-en>A multimeter and blank timing-diagram sheets</span></li>
-          </ul>
-
-          <h4><span data-lang-th>ขั้นตอนการทดลอง</span><span data-lang-en>Procedure</span></h4>
-          <ol class="steps">
-            <li><b><span data-lang-th>วงจรเริ่ม–หยุด และการพิสูจน์ seal-in</span><span data-lang-en>Start–stop, and proving the seal-in</span></b><br>
-              <span data-lang-th>เขียนแลดเดอร์ตามสมการ (4.7) ดาวน์โหลดลง PLC ทดสอบว่ากดเริ่มแล้วปล่อยยังเดินต่อ จากนั้น <em>ลบหน้าสัมผัส seal-in ออก</em> แล้วทดสอบซ้ำ บันทึกสิ่งที่เกิดขึ้นและอธิบายด้วยรอบสแกน</span>
-              <span data-lang-en>Write the rung of equation (4.7), download it, and confirm the motor keeps running after Start is released. Then <em>delete the seal-in contact</em> and retest; record what happens and explain it in terms of the scan cycle.</span></li>
-            <li><b><span data-lang-th>วัดเวลารอบสแกนจริง</span><span data-lang-en>Measure the real scan time</span></b><br>
-              <span data-lang-th>อ่านค่า scan time จากหน้าสถานะของ CPU จากนั้นเพิ่มบรรทัดโปรแกรมที่ไม่มีผลอีก 200 บรรทัด แล้ววัดซ้ำ เปรียบเทียบกับสมการ (4.6)</span>
-              <span data-lang-en>Read the scan time from the CPU status page, then add 200 harmless rungs and measure again, comparing against equation (4.6).</span></li>
-            <li><b><span data-lang-th>วงจรอินเตอร์ล็อกและเงื่อนไขนิรภัย</span><span data-lang-en>Interlocks and the safety condition</span></b><br>
-              <span data-lang-th>เพิ่มเงื่อนไขฝาครอบและหยุดฉุกเฉินแบบ NC ทดสอบโดย <em>ถอดสายอินพุตหยุดฉุกเฉินออก</em> เพื่อจำลองสายขาด บันทึกว่าเครื่องหยุดหรือไม่ และอธิบายหลัก fail-safe</span>
-              <span data-lang-en>Add the guard and NC E-stop conditions, then test by <em>unplugging the E-stop input wire</em> to simulate a break. Record whether the machine stops, and explain the fail-safe principle.</span></li>
-            <li><b><span data-lang-th>ไทเมอร์ TON และ TOF</span><span data-lang-en>TON and TOF</span></b><br>
-              <span data-lang-th>สร้างวงจรที่พัดลมเดินต่ออีก 5 วินาทีหลังสวิตช์ดับ (TOF) และปั๊มเริ่มทำงานหลังสวิตช์ติดครบ 3 วินาที (TON) วาดไทม์มิ่งไดอะแกรมที่วัดได้จริงเทียบกับที่คาดไว้</span>
-              <span data-lang-en>Build a fan that runs 5 s after its switch opens (TOF) and a pump that starts after its switch has been on for 3 s (TON). Draw the measured timing diagram beside the predicted one.</span></li>
-            <li><b><span data-lang-th>เคาน์เตอร์และการทดสอบขอบสัญญาณ</span><span data-lang-en>Counter, and the edge test</span></b><br>
-              <span data-lang-th>นับวัตถุที่ผ่านเซนเซอร์ให้ครบ 10 ชิ้นแล้วหยุดสายพานอัตโนมัติ จากนั้นเพิ่มความเร็วสายพานขึ้นจนเริ่มนับพลาด บันทึกความเร็วที่เริ่มพลาดและคำนวณความกว้างพัลส์ที่ได้ ณ จุดนั้น</span>
-              <span data-lang-en>Count ten objects past the sensor and stop the conveyor automatically. Then raise belt speed until counts start to be missed; record the speed at which that begins and compute the pulse width there.</span></li>
-            <li><b><span data-lang-th>งานบูรณาการ</span><span data-lang-en>Integration task</span></b><br>
-              <span data-lang-th>นำ SFC ที่ออกแบบไว้ในกิจกรรมที่ 4.1 มาเขียนเป็นแลดเดอร์จริงให้ทำงานได้ครบลำดับ พร้อมใส่ไทเมอร์เฝ้าระวังที่แจ้งเตือนเมื่อขั้นใดค้างเกิน 10 วินาที</span>
-              <span data-lang-en>Implement the SFC designed in Activity 4.1 as working ladder logic, including a watchdog timer that alarms if any step stays active beyond 10 s.</span></li>
-          </ol>
-
-          <h4><span data-lang-th>ตารางบันทึกผลที่ 4.1</span><span data-lang-en>Data sheet 4.1</span></h4>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th><span data-lang-th>การทดลอง</span><span data-lang-en>Test</span></th>
-                  <th><span data-lang-th>สิ่งที่คาดว่าจะเกิด</span><span data-lang-en>Predicted</span></th>
-                  <th><span data-lang-th>สิ่งที่เกิดขึ้นจริง</span><span data-lang-en>Observed</span></th>
-                  <th><span data-lang-th>คำอธิบาย</span><span data-lang-en>Explanation</span></th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td><span data-lang-th>มี seal-in</span><span data-lang-en>with seal-in</span></td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-                <tr><td><span data-lang-th>ไม่มี seal-in</span><span data-lang-en>without seal-in</span></td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-                <tr><td><span data-lang-th>scan time เดิม / +200 บรรทัด</span><span data-lang-en>scan time, base / +200 rungs</span></td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-                <tr><td><span data-lang-th>ถอดสายหยุดฉุกเฉิน</span><span data-lang-en>E-stop wire removed</span></td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-                <tr><td><span data-lang-th>ความเร็วที่เริ่มนับพลาด</span><span data-lang-en>speed at first missed count</span></td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <h4><span data-lang-th>การวิเคราะห์ผล</span><span data-lang-en>Analysis</span></h4>
-          <ol>
-            <li><span data-lang-th>เมื่อลบ seal-in ออก มอเตอร์หยุดทันทีที่ปล่อยปุ่ม จงอธิบายด้วยลำดับจังหวะทั้งสามของรอบสแกนว่าเหตุใดจึงเป็นเช่นนั้น</span><span data-lang-en>With the seal-in removed the motor stops as soon as the button is released. Explain why, using the three beats of the scan cycle.</span></li>
-            <li><span data-lang-th>การเพิ่ม 200 บรรทัดทำให้ scan time เพิ่มขึ้นกี่เปอร์เซ็นต์ และคิดเป็นเวลาต่อบรรทัดเท่าใด</span><span data-lang-en>By what percentage did 200 extra rungs raise the scan time, and what time does that imply per rung?</span></li>
-            <li><span data-lang-th>จากความเร็วที่เริ่มนับพลาด จงคำนวณความกว้างพัลส์ และเทียบกับ scan time ที่วัดได้ ผลสอดคล้องกับที่ทฤษฎีทำนายหรือไม่</span><span data-lang-en>From the speed at which counts were first missed, compute the pulse width and compare it with the measured scan time. Does theory match?</span></li>
-            <li><span data-lang-th>ถ้าต้องนับผลไม้ที่ความเร็วสองเท่าของที่ทดลองได้ จะแก้ด้วยวิธีใด เสนอสองทางเลือกพร้อมข้อดีข้อเสีย</span><span data-lang-en>To count reliably at twice the speed you achieved, what would you change? Offer two options with their trade-offs.</span></li>
-            <li><span data-lang-th>ไทเมอร์เฝ้าระวังที่ใส่ไว้จับความผิดปกติใดได้ และจับอะไรไม่ได้</span><span data-lang-en>What faults does your watchdog catch, and what does it miss?</span></li>
-          </ol>
-
-          <h4><span data-lang-th>สิ่งที่ต้องส่ง</span><span data-lang-en>Deliverables</span></h4>
-          <ul class="checklist">
-            <li><span data-lang-th>รายงานปฏิบัติการไม่เกิน 6 หน้า ส่งภายใน 1 สัปดาห์</span><span data-lang-en>A report of at most six pages, due within one week.</span></li>
-            <li><span data-lang-th>ไฟล์โปรแกรม PLC ทุกข้อ พร้อมคอมเมนต์กำกับทุกบรรทัดที่สำคัญ</span><span data-lang-en>The PLC project files for every task, with the important rungs commented.</span></li>
-            <li><span data-lang-th>ไทม์มิ่งไดอะแกรมที่วัดได้ของ TON และ TOF เทียบกับที่คาดไว้</span><span data-lang-en>Measured timing diagrams for TON and TOF beside the predicted ones.</span></li>
-            <li><span data-lang-th>SFC ที่ปรับแก้แล้วหลังนำไปเขียนเป็นแลดเดอร์จริง พร้อมระบุว่าแก้อะไรและเพราะอะไร</span><span data-lang-en>The SFC as revised after implementation, stating what changed and why.</span></li>
-          </ul>
-
-          <h4><span data-lang-th>เกณฑ์การให้คะแนน</span><span data-lang-en>Marking rubric</span></h4>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th><span data-lang-th>เกณฑ์</span><span data-lang-en>Criterion</span></th>
-                  <th><span data-lang-th>คะแนน</span><span data-lang-en>Marks</span></th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td><span data-lang-th>วงจรเริ่ม–หยุดและอินเตอร์ล็อกทำงานถูกต้อง รวมถึงการทดสอบ fail-safe</span><span data-lang-en>Start–stop and interlocks correct, including the fail-safe test</span></td><td>20</td></tr>
-                <tr><td><span data-lang-th>ไทเมอร์และเคาน์เตอร์ถูกชนิดและถูกค่าตั้ง</span><span data-lang-en>Correct timer types and preset values</span></td><td>20</td></tr>
-                <tr><td><span data-lang-th>งานบูรณาการจาก SFC ทำงานครบลำดับและมีไทเมอร์เฝ้าระวัง</span><span data-lang-en>The SFC implementation runs the full sequence, with a watchdog</span></td><td>25</td></tr>
-                <tr><td><span data-lang-th>คุณภาพการวิเคราะห์ โดยเฉพาะการเชื่อมโยงรอบสแกนกับการนับพลาด</span><span data-lang-en>Quality of analysis, especially linking scan time to missed counts</span></td><td>20</td></tr>
-                <tr><td><span data-lang-th>ความเป็นระเบียบของโปรแกรม การตั้งชื่อตัวแปร และคอมเมนต์</span><span data-lang-en>Program tidiness: variable naming and comments</span></td><td>15</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="callout callout--danger" style="margin-bottom:0">
-            <div class="callout__title"><i class="fa-solid fa-helmet-safety"></i> <span data-lang-th>ความปลอดภัย</span><span data-lang-en>Safety</span></div>
-            <p class="mb-0">
-              <span data-lang-th>ชุดฝึก PLC มีทั้งวงจร 24 VDC และวงจร 220 VAC อยู่ในตู้เดียวกัน ห้ามเปิดฝาตู้ด้านไฟกำลังโดยไม่มีผู้ควบคุม ก่อนดาวน์โหลดโปรแกรมใหม่ทุกครั้งต้องแจ้งเพื่อนในกลุ่มและตรวจว่าไม่มีมือใครอยู่ใกล้กระบอกลม เพราะกระบอกลมอาจยืดออกทันทีที่โปรแกรมเริ่มทำงาน ปล่อยลมออกจากระบบก่อนถอดหรือต่อสายลมทุกครั้ง และทดสอบปุ่มหยุดฉุกเฉินก่อนเริ่มงานทุกคาบ</span>
-              <span data-lang-en>The trainer carries both 24 VDC and 220 VAC inside one cabinet; never open the power side without supervision. Before every download, tell your group and check that no hand is near the cylinder — it can extend the instant the program starts. Bleed the air before connecting or removing any pneumatic line, and test the E-stop at the start of every session.</span>
-            </p>
-          </div>
-
-        </div>
-      </div>
-    </section>
 
     <!-- --------------------------------------------------- Summary ------ -->
     <section id="summary">
@@ -1331,7 +1213,6 @@
           <li><a href="#pretest"><span data-lang-th>แบบทดสอบก่อนเรียน</span><span data-lang-en>Pre-test</span></a></li>
           <li><a href="#plc"><span data-lang-th>PLC และรอบสแกน</span><span data-lang-en>The PLC scan</span></a></li>
           <li><a href="#ladder"><span data-lang-th>แลดเดอร์ไดอะแกรม</span><span data-lang-en>Ladder diagrams</span></a></li>
-          <li><a href="#lab"><span data-lang-th>ปฏิบัติการที่ 4</span><span data-lang-en>Laboratory 4</span></a></li>
           <li><a href="#references"><span data-lang-th>รายการอ้างอิง</span><span data-lang-en>References</span></a></li>
         </ul>
       </div>

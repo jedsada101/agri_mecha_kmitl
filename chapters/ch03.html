@@ -106,7 +106,6 @@
       <li><a href="#controllers"><span data-lang-th>3.7 คอนโทรลเลอร์</span><span data-lang-en>3.7 Controllers</span></a></li>
       <li><a href="#interfacing"><span data-lang-th>3.8 การต่อร่วมและสภาพแวดล้อม</span><span data-lang-en>3.8 Interfacing and environment</span></a></li>
       <li><a href="#activity"><span data-lang-th>3.9 กิจกรรมในชั้นเรียน</span><span data-lang-en>3.9 In-class activity</span></a></li>
-      <li><a href="#lab"><span data-lang-th>3.10 ปฏิบัติการที่ 3</span><span data-lang-en>3.10 Laboratory 3</span></a></li>
       <li><a href="#summary"><span data-lang-th>สรุปและคำศัพท์สำคัญ</span><span data-lang-en>Summary &amp; key terms</span></a></li>
       <li><a href="#posttest"><span data-lang-th>แบบทดสอบหลังเรียน</span><span data-lang-en>Post-test</span></a></li>
       <li><a href="#references"><span data-lang-th>รายการอ้างอิง</span><span data-lang-en>References</span></a></li>
@@ -1690,131 +1689,6 @@
       </div>
     </section>
 
-    <!-- --------------------------------------------------- 3.10 --------- -->
-    <section id="lab">
-      <h2><span data-lang-th>3.10 ปฏิบัติการที่ 3</span><span data-lang-en>3.10 Laboratory 3</span></h2>
-
-      <div class="lab">
-        <div class="lab__head">
-          <div class="lab__icon"><i class="fa-solid fa-flask-vial"></i></div>
-          <div>
-            <h3><span data-lang-th>ปฏิบัติการที่ 3 — สอบเทียบเซนเซอร์และขับแอคชูเอเตอร์ด้วย PWM</span><span data-lang-en>Laboratory 3 — Calibrating a sensor and driving an actuator with PWM</span></h3>
-            <p><span data-lang-th>กลุ่มละ 3–4 คน &middot; 4 ชั่วโมง (2 คาบ) &middot; ห้องปฏิบัติการระบบอัตโนมัติ</span><span data-lang-en>Groups of 3–4 &middot; 4 hours across two sessions &middot; Automation laboratory</span></p>
-          </div>
-        </div>
-        <div class="lab__body">
-
-          <div class="lab__meta">
-            <span class="badge badge--sky"><i class="fa-solid fa-bullseye"></i> <span data-lang-th>สอดคล้องกับวัตถุประสงค์ข้อ 1–5</span><span data-lang-en>Maps to objectives 1–5</span></span>
-            <span class="badge badge--steel"><i class="fa-solid fa-percent"></i> <span data-lang-th>อยู่ในหมวดปฏิบัติการ งานมอบหมาย และโครงงาน 35%</span><span data-lang-en>part of the 35% for laboratory work, assignments and project</span></span>
-          </div>
-
-          <h4><span data-lang-th>ตอนที่ 1 — สอบเทียบเซนเซอร์ความชื้นดิน (2 ชม.)</span><span data-lang-en>Part 1 — Calibrating a soil-moisture sensor (2 h)</span></h4>
-          <ol class="steps">
-            <li><b><span data-lang-th>เตรียมตัวอย่างอ้างอิง</span><span data-lang-en>Prepare reference samples</span></b><br>
-              <span data-lang-th>อบดินให้แห้งสนิท ชั่งน้ำหนัก แล้วเติมน้ำเพื่อสร้างตัวอย่างที่ทราบค่าความชื้นเชิงมวล 5 ระดับ ตั้งแต่แห้งจนถึงอิ่มตัว</span>
-              <span data-lang-en>Oven-dry the soil, weigh it, then add water to build five samples of known gravimetric moisture, from dry to saturated.</span></li>
-            <li><b><span data-lang-th>เก็บข้อมูลสอบเทียบ</span><span data-lang-en>Take calibration data</span></b><br>
-              <span data-lang-th>จุ่มเซนเซอร์ในแต่ละตัวอย่าง อ่านค่าดิบจาก ADC 3 ครั้งต่อจุด บันทึกลงตารางที่ 3.1</span>
-              <span data-lang-en>Insert the probe in each sample, take three raw ADC readings per point, and record in data sheet 3.1.</span></li>
-            <li><b><span data-lang-th>หาเส้นสอบเทียบ</span><span data-lang-en>Fit the calibration line</span></b><br>
-              <span data-lang-th>พล็อตค่าดิบเทียบกับความชื้นจริง หาค่า \( S \) และ \( b \) ด้วยการถดถอยเชิงเส้น แล้วเขียนสมการ (3.2) ลงในโปรแกรม</span>
-              <span data-lang-en>Plot raw against true, obtain \( S \) and \( b \) by linear regression, and implement equation (3.2) in your program.</span></li>
-            <li><b><span data-lang-th>ตรวจสอบความถูกต้อง</span><span data-lang-en>Validate</span></b><br>
-              <span data-lang-th>สร้างตัวอย่างใหม่ที่ไม่ได้ใช้สอบเทียบ 2 ตัวอย่าง วัดแล้วคำนวณความคลาดเคลื่อนเป็น %FS</span>
-              <span data-lang-en>Make two fresh samples not used in the fit, measure them, and express the error as %FS.</span></li>
-            <li><b><span data-lang-th>วัดเวลาตอบสนอง</span><span data-lang-en>Measure the response time</span></b><br>
-              <span data-lang-th>ย้ายเซนเซอร์จากอากาศลงในดินเปียกทันที บันทึกค่าทุก 1 วินาที หาค่า \( \tau \) จากจุดที่ไปถึง 63.2% ตามสมการ (3.3)</span>
-              <span data-lang-en>Move the probe abruptly from air into wet soil, log every second, and extract \( \tau \) at the 63.2% point using equation (3.3).</span></li>
-          </ol>
-
-          <h4><span data-lang-th>ตอนที่ 2 — ขับมอเตอร์ด้วย PWM (2 ชม.)</span><span data-lang-en>Part 2 — Driving a motor with PWM (2 h)</span></h4>
-          <ol class="steps">
-            <li><b><span data-lang-th>ต่อวงจรขับ</span><span data-lang-en>Build the drive circuit</span></b><br>
-              <span data-lang-th>ต่อมอเตอร์ DC ผ่านโมดูล MOSFET หรือ H-bridge พร้อม <strong>ไดโอดฟลายแบ็ก</strong> ให้อาจารย์ตรวจวงจรก่อนจ่ายไฟทุกครั้ง</span>
-              <span data-lang-en>Wire the DC motor through a MOSFET or H-bridge module <strong>with its flyback diode</strong>. Have the circuit checked before power is applied.</span></li>
-            <li><b><span data-lang-th>วัดความสัมพันธ์ดิวตี้–ความเร็ว</span><span data-lang-en>Map duty to speed</span></b><br>
-              <span data-lang-th>ตั้งดิวตี้ไซเคิลที่ 20, 40, 60, 80, 100% วัดความเร็วรอบด้วยเอนโคเดอร์หรือแทโคมิเตอร์ พร้อมวัดกระแสที่แต่ละจุด</span>
-              <span data-lang-en>Set duty to 20, 40, 60, 80 and 100%, measure shaft speed with an encoder or tachometer, and record current at each point.</span></li>
-            <li><b><span data-lang-th>ใส่ภาระ</span><span data-lang-en>Add load</span></b><br>
-              <span data-lang-th>ใส่ภาระเบรกที่เพลาแล้ววัดซ้ำที่ดิวตี้ 60% สังเกตว่าความเร็วลดลงและกระแสเพิ่มขึ้นอย่างไร</span>
-              <span data-lang-en>Apply a brake load at the shaft and repeat at 60% duty, noting how speed falls and current rises.</span></li>
-            <li><b><span data-lang-th>ตรวจสอบสมการ (3.13)</span><span data-lang-en>Test equation (3.13)</span></b><br>
-              <span data-lang-th>วัดแรงดันเฉลี่ยคร่อมมอเตอร์ด้วยมัลติมิเตอร์ที่แต่ละดิวตี้ แล้วเทียบกับ \( D V_s \)</span>
-              <span data-lang-en>Measure the average voltage across the motor at each duty and compare with \( D V_s \).</span></li>
-          </ol>
-
-          <h4><span data-lang-th>ตารางบันทึกผลที่ 3.1</span><span data-lang-en>Data sheet 3.1</span></h4>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th><span data-lang-th>ตัวอย่างที่</span><span data-lang-en>Sample</span></th>
-                  <th><span data-lang-th>ความชื้นจริง (%)</span><span data-lang-en>True moisture (%)</span></th>
-                  <th><span data-lang-th>ค่าดิบ ADC (3 ครั้ง)</span><span data-lang-en>Raw ADC (×3)</span></th>
-                  <th><span data-lang-th>ค่าเฉลี่ย</span><span data-lang-en>Mean</span></th>
-                  <th><span data-lang-th>ค่าที่คำนวณกลับ</span><span data-lang-en>Back-computed</span></th>
-                  <th><span data-lang-th>ความคลาดเคลื่อน (%FS)</span><span data-lang-en>Error (%FS)</span></th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td>1</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-                <tr><td>2</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-                <tr><td>3</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-                <tr><td>4</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-                <tr><td>5</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <h4><span data-lang-th>การวิเคราะห์ผล</span><span data-lang-en>Analysis</span></h4>
-          <ol>
-            <li><span data-lang-th>รายงานค่า \( S \) และ \( b \) พร้อมหน่วย และค่าสหสัมพันธ์ \( R^2 \) ของเส้นถดถอย</span><span data-lang-en>Report \( S \) and \( b \) with units, and the \( R^2 \) of the fit.</span></li>
-            <li><span data-lang-th>ความคลาดเคลื่อนที่วัดได้จากตัวอย่างตรวจสอบ เทียบกับสเปกของผู้ผลิตเป็นอย่างไร</span><span data-lang-en>How does the validation error compare with the manufacturer's specification?</span></li>
-            <li><span data-lang-th>คำนวณความละเอียดของระบบตามสมการ (3.7) แล้วตอบว่าความคลาดเคลื่อนที่พบมาจากการปัดขั้นของ ADC หรือจากตัวเซนเซอร์เอง</span><span data-lang-en>Compute the system resolution from equation (3.7) and decide whether the observed error comes from quantisation or from the sensor itself.</span></li>
-            <li><span data-lang-th>จากค่า \( \tau \) ที่วัดได้ ควรตั้งคาบการสุ่มของระบบให้น้อยกว่าเท่าใดจึงจะไม่พลาดการเปลี่ยนแปลง</span><span data-lang-en>From the measured \( \tau \), how short must the sampling interval be so that changes are not missed?</span></li>
-            <li><span data-lang-th>ความสัมพันธ์ดิวตี้–ความเร็วเป็นเส้นตรงหรือไม่ อธิบายสาเหตุที่ช่วงดิวตี้ต่ำมักไม่เป็นเชิงเส้น</span><span data-lang-en>Is the duty–speed relation linear? Explain why the low-duty region usually is not.</span></li>
-          </ol>
-
-          <h4><span data-lang-th>สิ่งที่ต้องส่ง</span><span data-lang-en>Deliverables</span></h4>
-          <ul class="checklist">
-            <li><span data-lang-th>รายงานปฏิบัติการไม่เกิน 6 หน้า ส่งภายใน 1 สัปดาห์</span><span data-lang-en>A report of at most six pages, due within one week.</span></li>
-            <li><span data-lang-th>กราฟเส้นสอบเทียบพร้อมสมการและ \( R^2 \)</span><span data-lang-en>The calibration plot with its equation and \( R^2 \).</span></li>
-            <li><span data-lang-th>กราฟการตอบสนองเชิงเวลาพร้อมจุด \( \tau \) ที่ระบุไว้ชัดเจน</span><span data-lang-en>The time-response plot with \( \tau \) clearly marked.</span></li>
-            <li><span data-lang-th>ตารางดิวตี้–ความเร็ว–กระแส และภาพถ่ายวงจรขับที่ต่อจริง</span><span data-lang-en>The duty–speed–current table and a photograph of the drive circuit as built.</span></li>
-            <li><span data-lang-th>โค้ดที่ใช้ พร้อมบรรทัดที่ใช้สมการ (3.2) ทำเครื่องหมายไว้</span><span data-lang-en>The code, with the line implementing equation (3.2) highlighted.</span></li>
-          </ul>
-
-          <h4><span data-lang-th>เกณฑ์การให้คะแนน</span><span data-lang-en>Marking rubric</span></h4>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th><span data-lang-th>เกณฑ์</span><span data-lang-en>Criterion</span></th>
-                  <th><span data-lang-th>คะแนน</span><span data-lang-en>Marks</span></th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td><span data-lang-th>คุณภาพของการสอบเทียบและการตรวจสอบความถูกต้อง</span><span data-lang-en>Quality of the calibration and its validation</span></td><td>25</td></tr>
-                <tr><td><span data-lang-th>การวัดเวลาตอบสนองและการตีความค่า \( \tau \)</span><span data-lang-en>Response-time measurement and interpretation of \( \tau \)</span></td><td>15</td></tr>
-                <tr><td><span data-lang-th>วงจรขับถูกต้องและปลอดภัย รวมถึงไดโอดฟลายแบ็ก</span><span data-lang-en>A correct, safe drive circuit including the flyback diode</span></td><td>25</td></tr>
-                <tr><td><span data-lang-th>ข้อมูลดิวตี้–ความเร็ว และการอภิปรายความเป็นเชิงเส้น</span><span data-lang-en>Duty–speed data and the linearity discussion</span></td><td>20</td></tr>
-                <tr><td><span data-lang-th>ความปลอดภัยและความเป็นระเบียบในการปฏิบัติงาน</span><span data-lang-en>Safe and orderly laboratory practice</span></td><td>15</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="callout callout--danger" style="margin-bottom:0">
-            <div class="callout__title"><i class="fa-solid fa-helmet-safety"></i> <span data-lang-th>ความปลอดภัย</span><span data-lang-en>Safety</span></div>
-            <p>
-              <span data-lang-th>ห้ามจ่ายไฟให้วงจรขับมอเตอร์ก่อนอาจารย์หรือผู้ช่วยสอนตรวจสอบ โดยเฉพาะการมีไดโอดฟลายแบ็กและขั้วของแหล่งจ่าย เพลาที่หมุนต้องไม่มีเสื้อผ้าหรือผมยาวเข้าใกล้ ให้รวบผมและถอดสร้อยทุกครั้ง ระวังมอเตอร์และตัวต้านทานภาระร้อนจัดหลังเดินเครื่องต่อเนื่อง และตัดไฟทุกครั้งก่อนเปลี่ยนการต่อสายตามหลัก lockout–tagout</span>
-              <span data-lang-en>Do not energise the motor drive until an instructor has checked it, in particular the flyback diode and supply polarity. Keep clothing and long hair away from the rotating shaft: tie hair back and remove jewellery. The motor and load resistor become hot after continuous running. Always kill power before changing any connection, following lockout–tagout.</span>
-            </p>
-          </div>
-
-        </div>
-      </div>
-    </section>
 
     <!-- --------------------------------------------------- Summary ------ -->
     <section id="summary">
@@ -1936,7 +1810,6 @@
         <ul>
           <li><a href="#pretest"><span data-lang-th>แบบทดสอบก่อนเรียน</span><span data-lang-en>Pre-test</span></a></li>
           <li><a href="#conditioning"><span data-lang-th>การปรับสภาพสัญญาณและ ADC</span><span data-lang-en>Conditioning and ADC</span></a></li>
-          <li><a href="#lab"><span data-lang-th>ปฏิบัติการที่ 3</span><span data-lang-en>Laboratory 3</span></a></li>
           <li><a href="#references"><span data-lang-th>รายการอ้างอิง</span><span data-lang-en>References</span></a></li>
         </ul>
       </div>

@@ -235,7 +235,10 @@ document.addEventListener('DOMContentLoaded', function () {
         el.style.opacity = on ? '1' : '0.45';
       });
 
-      c.say('now carrying', zone.name === 'm' ? 'y_m' : zone.name);
+      // The label shown in the readout. Zone keys stay short ('r', 'm')
+      // because they also index c.labels; only the display text changed.
+      var SHOWN = { r: 'y_sp', m: 'y_pv' };
+      c.say('now carrying', SHOWN[zone.name] || zone.name);
     }
   });
 });

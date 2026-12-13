@@ -35,8 +35,8 @@ AMRQuiz.mount('ch06-pre', {
     },
     {
       q: {
-        th: 'วงรอบหนึ่งมีตัวควบคุม \\( C \\) ต่ออนุกรมกับกระบวนการ \\( G \\) และมีเซนเซอร์ \\( H \\) อยู่ในเส้นทางป้อนกลับ ฟังก์ชันถ่ายโอนจาก \\( R \\) ไป \\( Y \\) คือข้อใด',
-        en: 'A loop has controller \\( C \\) in series with process \\( G \\), and sensor \\( H \\) in the feedback path. What is the transfer function from \\( R \\) to \\( Y \\)?'
+        th: 'วงรอบหนึ่งมีตัวควบคุม \\( C \\) ต่ออนุกรมกับกระบวนการ \\( G \\) และมีเซนเซอร์ \\( H \\) อยู่ในเส้นทางป้อนกลับ ฟังก์ชันถ่ายโอนจาก \\( \\Ysp \\) ไป \\( Y \\) คือข้อใด',
+        en: 'A loop has controller \\( C \\) in series with process \\( G \\), and sensor \\( H \\) in the feedback path. What is the transfer function from \\( \\Ysp \\) to \\( Y \\)?'
       },
       options: [
         { th: '\\( \\dfrac{CGH}{1 + CG} \\)', en: '\\( \\dfrac{CGH}{1 + CG} \\)' },

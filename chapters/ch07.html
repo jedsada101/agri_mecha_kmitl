@@ -152,8 +152,8 @@
 
       <div class="eq">
         <div class="eq__body">$$ u = \begin{cases}
-                1, & y \le r - \tfrac{\Delta_{\text{db}}}{2} \\[4pt]
-                0, & y \ge r + \tfrac{\Delta_{\text{db}}}{2} \\[4pt]
+                1, & \ypv \le \ysp - \tfrac{\Delta_{\text{db}}}{2} \\[4pt]
+                0, & \ypv \ge \ysp + \tfrac{\Delta_{\text{db}}}{2} \\[4pt]
                 \text{คงค่าเดิม / unchanged}, & \text{otherwise}
               \end{cases} $$</div>
         <div class="eq__num">(7.1)</div>
@@ -244,7 +244,7 @@
       </p>
 
       <div class="eq">
-        <div class="eq__body">$$ u(t) \;=\; K_p\, e(t) \;+\; u_{\text{bias}}, \qquad e(t) = r - y(t) $$</div>
+        <div class="eq__body">$$ u(t) \;=\; K_p\, e(t) \;+\; u_{\text{bias}}, \qquad e(t) = \ysp(t) - \ypv(t) $$</div>
         <div class="eq__num">(7.3)</div>
       </div>
 
@@ -265,7 +265,7 @@
           <span data-lang-en>A pure proportional controller has a structural limitation: it produces output only while <em>an error remains</em>. Drive the error to zero and the output falls back to \( u_{\text{bias}} \), which rarely balances the disturbance. The loop therefore settles a little short of target, every time.</span>
         </p>
         <div class="eq">
-          <div class="eq__body">$$ e_{\text{ss}} \;=\; \frac{r - d}{1 + K K_p} $$</div>
+          <div class="eq__body">$$ e_{\text{ss}} \;=\; \frac{\ysp - d}{1 + K K_p} $$</div>
           <div class="eq__num">(7.5)</div>
         </div>
         <p class="mb-0">
@@ -370,7 +370,7 @@
       </p>
 
       <div class="eq">
-        <div class="eq__body">$$ u_D(t) \;=\; -\,K_p\, T_d\, \frac{\mathrm{d}y(t)}{\mathrm{d}t} $$</div>
+        <div class="eq__body">$$ u_D(t) \;=\; -\,K_p\, T_d\, \frac{\mathrm{d}\ypv(t)}{\mathrm{d}t} $$</div>
         <div class="eq__num">(7.10)</div>
       </div>
 

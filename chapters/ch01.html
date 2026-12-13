@@ -291,12 +291,12 @@
           <text class="dg-text-b" x="276" y="222" text-anchor="middle" data-lang-en>Power supply</text>
           <text class="dg-text-sm" x="276" y="242" text-anchor="middle">24 VDC / 220 VAC</text>
         </svg>
-        <span class="fig-label fig-label--bare" style="left:4.5%;top:38.5%">\( r(t) \)</span>
+        <span class="fig-label fig-label--bare" style="left:4.5%;top:38.5%">\( \ysp(t) \)</span>
         <span class="fig-label fig-label--bare" style="left:21.2%;top:31.5%">\( e(t) \)</span>
         <span class="fig-label fig-label--bare" style="left:43.0%;top:31.5%">\( u(t) \)</span>
         <span class="fig-label fig-label--bare" style="left:90.2%;top:31.5%">\( y(t) \)</span>
         <span class="fig-label fig-label--bare" style="left:74.5%;top:15.0%">\( d(t) \)</span>
-        <span class="fig-label fig-label--bare" style="left:56.0%;top:76.5%">\( y_m(t) \)</span>
+        <span class="fig-label fig-label--bare" style="left:56.0%;top:76.5%">\( \ypv(t) \)</span>
       </div>
         <figcaption>
           <b><span data-lang-th>รูปที่ 1.2</span><span data-lang-en>Figure 1.2</span></b>
@@ -313,8 +313,15 @@
       </p>
 
       <div class="eq">
-        <div class="eq__body">$$ e(t) \;=\; r(t) - y(t) $$</div>
+        <div class="eq__body">$$ e(t) \;=\; \ysp(t) - \ypv(t) $$</div>
         <div class="eq__num">(1.1)</div>
+      </div>
+
+      <div class="callout callout--note">
+        <p>
+          <span data-lang-th><strong>ทำไมทั้งสองตัวขึ้นต้นด้วย \( y \)</strong> เพราะมันคือปริมาณทางกายภาพเดียวกัน หน่วยเดียวกัน ต่างกันที่ห้วงเท่านั้น: \( \ysp \) คือค่าที่เราขอ ส่วน \( \ypv \) คือค่าที่เซนเซอร์รายงานกลับมา ถ้าหน่วยไม่ตรงกัน การลบในสมการ (1.1) ก็ไม่มีความหมาย อุตสาหกรรมเรียกสองค่านี้ว่า SP กับ PV และหน้าจอ PLC ทุกยี่ห้อแสดงมันคู่กันเสมอ ส่วน \( y \) ที่ไม่มีตัวห้อยคือผลลัพธ์จริง ซึ่งเท่ากับ \( \ypv \) ก็ต่อเมื่อเซนเซอร์สมบูรณ์แบบเท่านั้น</span>
+          <span data-lang-en><strong>Both carry the base letter \( y \)</strong> because they are the same physical quantity in the same units, measured at two ends of the loop: \( \ysp \) is the value we ask for, \( \ypv \) is the value the sensor reports back. Were they different quantities, the subtraction in equation (1.1) would be meaningless. Industry calls this pair SP and PV, and every PLC faceplate displays them side by side. The unsubscripted \( y \) is the true output; it equals \( \ypv \) only when the sensor is perfect.</span>
+        </p>
       </div>
 
       <p>
@@ -331,8 +338,9 @@
       <div class="where">
         <span data-lang-th><strong>โดยที่</strong></span><span data-lang-en><strong>where</strong></span>
         <ul>
-          <li>\( r(t) \) — <span data-lang-th>ค่าที่ต้องการ (setpoint) เช่น ความชื้นดิน 60 %VWC</span><span data-lang-en>the setpoint, e.g. a soil moisture of 60 %VWC</span></li>
-          <li>\( y(t) \) — <span data-lang-th>ค่าที่วัดได้จริงจากเซนเซอร์</span><span data-lang-en>the measured output from the sensor</span></li>
+          <li>\( \ysp(t) \) — <span data-lang-th>ค่าเป้าหมาย (setpoint, SP) เช่น ความชื้นดิน 60 %VWC</span><span data-lang-en>the setpoint (SP), e.g. a soil moisture of 60 %VWC</span></li>
+          <li>\( \ypv(t) \) — <span data-lang-th>ค่าที่วัดได้จริงจากเซนเซอร์ (process variable, PV)</span><span data-lang-en>the value the sensor reports, the process variable (PV)</span></li>
+          <li>\( y(t) \) — <span data-lang-th>ผลลัพธ์จริงของกระบวนการ ซึ่งเราไม่เคยรู้โดยตรง รู้ได้ผ่านเซนเซอร์เท่านั้น</span><span data-lang-en>the true output of the process, which we never observe directly — only through the sensor</span></li>
           <li>\( e(t) \) — <span data-lang-th>ความคลาดเคลื่อน ณ เวลา \( t \)</span><span data-lang-en>the error at time \( t \)</span></li>
           <li>\( u(t) \) — <span data-lang-th>สัญญาณควบคุมที่ส่งไปยังแอคชูเอเตอร์</span><span data-lang-en>the control signal sent to the actuator</span></li>
           <li>\( d(t) \) — <span data-lang-th>สิ่งรบกวน เช่น แดด ลม ฝน หรือภาระโหลดที่เปลี่ยนไป</span><span data-lang-en>disturbances such as sun, wind, rain or changing load</span></li>
@@ -848,7 +856,7 @@
           <ol>
             <li><span data-lang-th>เลือกเครื่องจักรเกษตรอัตโนมัติมา 1 เครื่อง (เช่น โรงเรือนเมล่อนควบคุมอัตโนมัติ เครื่องคัดขนาดทุเรียน หรือโดรนพ่นสาร)</span><span data-lang-en>Pick one automated agricultural machine (an automated melon greenhouse, a durian size-grader, a spraying drone).</span></li>
             <li><span data-lang-th>เขียนแผนภาพบล็อกตามรูปที่ 1.2 ระบุให้ครบทั้ง 5 องค์ประกอบ พร้อมชื่ออุปกรณ์จริงและชนิดสัญญาณ</span><span data-lang-en>Draw the block diagram of Figure 1.2, naming all five blocks with real devices and signal types.</span></li>
-            <li><span data-lang-th>ระบุบนแผนภาพว่าอะไรคือ \( r(t) \), \( y(t) \) และ \( d(t) \) ของเครื่องนี้</span><span data-lang-en>Mark on the diagram what \( r(t) \), \( y(t) \) and \( d(t) \) are for this machine.</span></li>
+            <li><span data-lang-th>ระบุบนแผนภาพว่าอะไรคือ \( \ysp(t) \), \( \ypv(t) \) และ \( d(t) \) ของเครื่องนี้</span><span data-lang-en>Mark on the diagram what \( \ysp(t) \), \( \ypv(t) \) and \( d(t) \) are for this machine.</span></li>
             <li><span data-lang-th>ระบุว่าเป็นหุ่นยนต์แบบติดตั้งกับที่ เคลื่อนที่ หรือแบบผสม พร้อมเหตุผล</span><span data-lang-en>State whether it is fixed, mobile or hybrid, with a reason.</span></li>
             <li><span data-lang-th>ระบุความท้าทายจากหัวข้อ 1.8 ที่กระทบเครื่องนี้มากที่สุด 2 ข้อ และเสนอแนวทางลดผลกระทบ</span><span data-lang-en>Identify the two challenges from §1.8 that hit it hardest, and propose a mitigation for each.</span></li>
             <li><span data-lang-th>นำเสนอ 3 นาทีต่อกลุ่ม</span><span data-lang-en>Present for three minutes per group.</span></li>

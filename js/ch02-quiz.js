@@ -165,8 +165,8 @@ AMRQuiz.mount('ch02-post', {
   questions: [
     {
       q: {
-        th: 'โรงเรือนมี \\( K = 1 \\) °C ต่อหนึ่งหน่วยคำสั่ง ตั้งเป้า \\( r = 30 \\) °C เหนืออุณหภูมิฐาน และเกิดสิ่งรบกวน \\( d = -8 \\) °C ถ้าใช้ \\( K_p = 3 \\) ความคลาดเคลื่อนสถานะคงตัวที่เหลือเป็นเท่าใด',
-        en: 'A greenhouse has \\( K = 1 \\) °C per command unit, a setpoint \\( r = 30 \\) °C above base, and a disturbance \\( d = -8 \\) °C. With \\( K_p = 3 \\), what steady-state error remains?'
+        th: 'โรงเรือนมี \\( K = 1 \\) °C ต่อหนึ่งหน่วยคำสั่ง ตั้งเป้า \\( \\ysp = 30 \\) °C เหนืออุณหภูมิฐาน และเกิดสิ่งรบกวน \\( d = -8 \\) °C ถ้าใช้ \\( K_p = 3 \\) ความคลาดเคลื่อนสถานะคงตัวที่เหลือเป็นเท่าใด',
+        en: 'A greenhouse has \\( K = 1 \\) °C per command unit, a setpoint \\( \\ysp = 30 \\) °C above base, and a disturbance \\( d = -8 \\) °C. With \\( K_p = 3 \\), what steady-state error remains?'
       },
       options: [
         { th: 'ราว 0 °C เพราะที่สถานะคงตัวตัวควบคุมจะดันอุณหภูมิกลับถึงเป้าหมายได้พอดี', en: 'About 0 °C, since at steady state the controller pushes right back to target' },
@@ -271,15 +271,15 @@ AMRQuiz.mount('ch02-post', {
         en: 'Which sequence names the signals correctly around a closed loop, starting from the operator&rsquo;s setpoint?'
       },
       options: [
-        { th: '\\( r \\to y_m \\to e \\to u \\to y \\)', en: '\\( r \\to y_m \\to e \\to u \\to y \\)' },
-        { th: '\\( r \\to e \\to u \\to y \\to y_m \\)', en: '\\( r \\to e \\to u \\to y \\to y_m \\)' },
-        { th: '\\( r \\to u \\to e \\to y_m \\to y \\)', en: '\\( r \\to u \\to e \\to y_m \\to y \\)' },
-        { th: '\\( r \\to e \\to y \\to u \\to y_m \\)', en: '\\( r \\to e \\to y \\to u \\to y_m \\)' }
+        { th: '\\( \\ysp \\to \\ypv \\to e \\to u \\to y \\)', en: '\\( \\ysp \\to \\ypv \\to e \\to u \\to y \\)' },
+        { th: '\\( \\ysp \\to e \\to u \\to y \\to \\ypv \\)', en: '\\( \\ysp \\to e \\to u \\to y \\to \\ypv \\)' },
+        { th: '\\( \\ysp \\to u \\to e \\to \\ypv \\to y \\)', en: '\\( \\ysp \\to u \\to e \\to \\ypv \\to y \\)' },
+        { th: '\\( \\ysp \\to e \\to y \\to u \\to \\ypv \\)', en: '\\( \\ysp \\to e \\to y \\to u \\to \\ypv \\)' }
       ],
       answer: 1,
       explain: {
-        th: 'ค่าที่ต้องการเข้าจุดเปรียบเทียบได้ \\( e \\) ผ่านตัวควบคุมได้ \\( u \\) ผ่านแอคชูเอเตอร์และกระบวนการได้ \\( y \\) แล้วผ่านเซนเซอร์กลับมาเป็น \\( y_m \\) ตัวเลือก A สลับที่ \\( y_m \\) ไปอยู่ก่อน \\( e \\) ซึ่งเป็นลำดับของ <em>รอบก่อนหน้า</em> ไม่ใช่เส้นทางเดียวกัน',
-        en: 'The setpoint enters the comparator to give \\( e \\), the controller gives \\( u \\), the actuator and process give \\( y \\), and the sensor returns \\( y_m \\). Option A puts \\( y_m \\) before \\( e \\), which belongs to the <em>previous</em> trip around the loop, not this path.'
+        th: 'ค่าที่ต้องการเข้าจุดเปรียบเทียบได้ \\( e \\) ผ่านตัวควบคุมได้ \\( u \\) ผ่านแอคชูเอเตอร์และกระบวนการได้ \\( y \\) แล้วผ่านเซนเซอร์กลับมาเป็น \\( \\ypv \\) ตัวเลือก A สลับที่ \\( \\ypv \\) ไปอยู่ก่อน \\( e \\) ซึ่งเป็นลำดับของ <em>รอบก่อนหน้า</em> ไม่ใช่เส้นทางเดียวกัน',
+        en: 'The setpoint enters the comparator to give \\( e \\), the controller gives \\( u \\), the actuator and process give \\( y \\), and the sensor returns \\( \\ypv \\). Option A puts \\( \\ypv \\) before \\( e \\), which belongs to the <em>previous</em> trip around the loop, not this path.'
       }
     },
     {

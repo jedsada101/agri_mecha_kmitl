@@ -200,11 +200,11 @@
 
       <div class="deflist">
         <div class="deflist__item">
-          <div class="deflist__term">Setpoint (SP), \( r \)</div>
+          <div class="deflist__term">Setpoint (SP), \( \ysp \)</div>
           <div class="deflist__def"><span data-lang-th>ค่าที่เราต้องการให้ระบบไปถึง เช่น 28 °C — เป็นสิ่งที่ผู้ใช้กำหนด ไม่ใช่สิ่งที่วัดได้</span><span data-lang-en>The value we want the system to reach, e.g. 28 °C. It is chosen by the operator, never measured.</span></div>
         </div>
         <div class="deflist__item">
-          <div class="deflist__term">Process variable (PV), \( y \)</div>
+          <div class="deflist__term">Process variable (PV), \( \ypv \)</div>
           <div class="deflist__def"><span data-lang-th>ค่าที่เกิดขึ้นจริงและวัดได้จากเซนเซอร์ บางตำราเรียกว่า controlled variable (CV)</span><span data-lang-en>The value that actually occurs and is measured by the sensor; some texts call it the controlled variable (CV).</span></div>
         </div>
         <div class="deflist__item">
@@ -217,7 +217,7 @@
         </div>
         <div class="deflist__item">
           <div class="deflist__term">Error, \( e \)</div>
-          <div class="deflist__def"><span data-lang-th>ผลต่าง \( e = r - y \) เป็นเชื้อเพลิงของระบบป้อนกลับทั้งหมด ถ้าไม่มีความคลาดเคลื่อน ตัวควบคุมก็ไม่มีอะไรให้แก้</span><span data-lang-en>The difference \( e = r - y \). It is the fuel of every feedback system: with no error, a controller has nothing to correct.</span></div>
+          <div class="deflist__def"><span data-lang-th>ผลต่าง \( e = \ysp - \ypv \) เป็นเชื้อเพลิงของระบบป้อนกลับทั้งหมด ถ้าไม่มีความคลาดเคลื่อน ตัวควบคุมก็ไม่มีอะไรให้แก้</span><span data-lang-en>The difference \( e = \ysp - \ypv \). It is the fuel of every feedback system: with no error, a controller has nothing to correct.</span></div>
         </div>
         <div class="deflist__item">
           <div class="deflist__term">Plant / process, \( G \)</div>
@@ -444,19 +444,19 @@
             <path d="M 620 222 L 620 281 L 454 281" class="dg-stroke" stroke-width="2" fill="none" marker-end="url(#ar2)"/>
             <path d="M 300 281 L 80 281 L 80 241" class="dg-stroke" stroke-width="2" fill="none" marker-end="url(#ar2)"/>
           </svg>
-          <span class="fig-label fig-label--bare" style="left:3.0%;top:21.5%">\( r \)</span>
+          <span class="fig-label fig-label--bare" style="left:3.0%;top:21.5%">\( \ysp \)</span>
           <span class="fig-label fig-label--bare" style="left:60.5%;top:17.0%">\( d \)</span>
           <span class="fig-label fig-label--bare" style="left:74.0%;top:21.5%">\( y \)</span>
-          <span class="fig-label fig-label--bare" style="left:3.0%;top:70.0%">\( r \)</span>
+          <span class="fig-label fig-label--bare" style="left:3.0%;top:70.0%">\( \ysp \)</span>
           <span class="fig-label fig-label--bare" style="left:12.8%;top:65.5%">\( e \)</span>
           <span class="fig-label fig-label--bare" style="left:60.0%;top:55.0%">\( d \)</span>
           <span class="fig-label fig-label--bare" style="left:74.0%;top:70.0%">\( y \)</span>
-          <span class="fig-label fig-label--bare" style="left:29.5%;top:93.5%">\( y_m \)</span>
+          <span class="fig-label fig-label--bare" style="left:29.5%;top:93.5%">\( \ypv \)</span>
         </div>
         <figcaption>
           <b><span data-lang-th>รูปที่ 2.1</span><span data-lang-en>Figure 2.1</span></b>
-          <span data-lang-th> ความต่างทั้งหมดอยู่ที่เส้นเดียว: เส้นป้อนกลับที่นำ \( y_m \) กลับมายังจุดเปรียบเทียบ ทำให้เกิด \( e = r - y_m \) ระบบเปิดไม่มีเส้นนี้ จึงไม่มีทางรู้ว่า \( d \) ทำอะไรกับผลลัพธ์</span>
-          <span data-lang-en> The entire difference is one line: the feedback path that brings \( y_m \) back to the comparator and forms \( e = r - y_m \). An open loop has no such line, so it can never know what \( d \) did to the output.</span>
+          <span data-lang-th> ความต่างทั้งหมดอยู่ที่เส้นเดียว: เส้นป้อนกลับที่นำ \( \ypv \) กลับมายังจุดเปรียบเทียบ ทำให้เกิด \( e = \ysp - \ypv \) ระบบเปิดไม่มีเส้นนี้ จึงไม่มีทางรู้ว่า \( d \) ทำอะไรกับผลลัพธ์</span>
+          <span data-lang-en> The entire difference is one line: the feedback path that brings \( \ypv \) back to the comparator and forms \( e = \ysp - \ypv \). An open loop has no such line, so it can never know what \( d \) did to the output.</span>
         </figcaption>
       </figure>
 
@@ -541,7 +541,7 @@
         <div class="anim__legend">
           <span style="color:var(--sky-500)"><i></i><span data-lang-th>อุณหภูมิระบบเปิด</span><span data-lang-en>open-loop temperature</span></span>
           <span style="color:var(--green-500)"><i></i><span data-lang-th>อุณหภูมิระบบปิด</span><span data-lang-en>closed-loop temperature</span></span>
-          <span style="color:var(--ink-mute)"><i></i><span data-lang-th>ค่าที่ต้องการ \( r \)</span><span data-lang-en>setpoint \( r \)</span></span>
+          <span style="color:var(--ink-mute)"><i></i><span data-lang-th>ค่าเป้าหมาย \( \ysp \)</span><span data-lang-en>setpoint \( \ysp \)</span></span>
         </div>
 
         <div class="anim__controls">
@@ -554,7 +554,7 @@
             <output></output>
           </label>
           <label class="anim__param">
-            <span data-lang-th>เป้าหมาย</span><span data-lang-en>Setpoint</span> \( r \)
+            <span data-lang-th>เป้าหมาย</span><span data-lang-en>Setpoint</span> \( \ysp \)
             <input type="range" data-anim-param="sp" data-unit="°C" min="26" max="34" step="0.5" value="30">
             <output></output>
           </label>
@@ -585,7 +585,7 @@
       </p>
 
       <div class="eq">
-        <div class="eq__body">$$ y_{\text{ol}} \;=\; K u_0 + d, \qquad e_{\text{ol}} \;=\; r - y_{\text{ol}} \;=\; -\,d $$</div>
+        <div class="eq__body">$$ y_{\text{ol}} \;=\; K u_0 + d, \qquad e_{\text{ol}} \;=\; \ysp - y_{\text{ol}} \;=\; -\,d $$</div>
         <div class="eq__num">(2.1)</div>
       </div>
 
@@ -596,21 +596,21 @@
 
       <h3><span data-lang-th>2.5.2 ระบบปิดที่ใช้ตัวควบคุมสัดส่วน</span><span data-lang-en>2.5.2 The closed loop with proportional control</span></h3>
       <p>
-        <span data-lang-th>คราวนี้ให้ตัวควบคุมคำนวณคำสั่งจากความคลาดเคลื่อน \( u = K_p e \) แทนค่าลงในสมการของกระบวนการ</span>
-        <span data-lang-en>Now let the controller compute its command from the error, \( u = K_p e \), and substitute into the process equation:</span>
+        <span data-lang-th>คราวนี้ให้ตัวควบคุมคำนวณคำสั่งจากความคลาดเคลื่อน \( u = K_p e \) แทนค่าลงในสมการของกระบวนการ ตลอดหัวข้อ 2.5 นี้สมมติว่าเซนเซอร์สมบูรณ์แบบ จึงมี \( \ypv = y \) และเขียนการคำนวณด้วย \( y \) ตัวเดียวได้ ส่วนราคาของข้อสมมตินี้จะได้เห็นในบทที่ 3</span>
+        <span data-lang-en>Now let the controller compute its command from the error, \( u = K_p e \), and substitute into the process equation. Throughout §2.5 the sensor is taken to be perfect, so \( \ypv = y \) and the algebra can be written in \( y \) alone; Chapter 3 is where that assumption is paid for.</span>
       </p>
 
       <div class="eq">
-        <div class="eq__body">$$ y \;=\; K K_p (r - y) + d $$</div>
+        <div class="eq__body">$$ y \;=\; K K_p (\ysp - y) + d $$</div>
         <div class="eq__num">(2.2)</div>
       </div>
 
       <p><span data-lang-th>จัดรูปโดยรวมพจน์ของ \( y \) ไว้ด้านเดียวกัน</span><span data-lang-en>Collecting the \( y \) terms on one side,</span></p>
 
       <div class="eq">
-        <div class="eq__body">$$ y \,(1 + K K_p) \;=\; K K_p\, r + d
+        <div class="eq__body">$$ y \,(1 + K K_p) \;=\; K K_p\, \ysp + d
           \qquad\Longrightarrow\qquad
-          y \;=\; \underbrace{\frac{K K_p}{1 + K K_p}}_{\text{ตาม } r \,/\, \text{tracking}} r
+          y \;=\; \underbrace{\frac{K K_p}{1 + K K_p}}_{\text{ตาม } \ysp \,/\, \text{tracking}} \ysp
                  \;+\; \underbrace{\frac{1}{1 + K K_p}}_{\text{ผลของ } d \,/\, \text{sensitivity}} d $$</div>
         <div class="eq__num">(2.3)</div>
       </div>
@@ -621,7 +621,7 @@
       </p>
 
       <div class="eq">
-        <div class="eq__body">$$ e_{\text{ss}} \;=\; r - y \;=\; \frac{r - d}{1 + K K_p} $$</div>
+        <div class="eq__body">$$ e_{\text{ss}} \;=\; \ysp - y \;=\; \frac{\ysp - d}{1 + K K_p} $$</div>
         <div class="eq__num">(2.4)</div>
       </div>
 
@@ -646,8 +646,8 @@
       <div class="callout callout--tip">
         <div class="callout__title"><i class="fa-solid fa-calculator"></i> <span data-lang-th>ตัวอย่างคำนวณ — โรงเรือนในแอนิเมชัน 2.2</span><span data-lang-en>Worked example — the greenhouse in Animation 2.2</span></div>
         <p>
-          <span data-lang-th>ให้ \( K = 1 \) °C ต่อหนึ่งหน่วยคำสั่ง, ต้องการ \( r = 30 \) °C เหนืออุณหภูมิฐาน และเกิดสิ่งรบกวน \( d = -6 \) °C เมื่อเมฆบังแดด</span>
-          <span data-lang-en>Take \( K = 1 \) °C per command unit, a setpoint \( r = 30 \) °C above the base temperature, and a disturbance \( d = -6 \) °C when a cloud passes.</span>
+          <span data-lang-th>ให้ \( K = 1 \) °C ต่อหนึ่งหน่วยคำสั่ง, ต้องการ \( \ysp = 30 \) °C เหนืออุณหภูมิฐาน และเกิดสิ่งรบกวน \( d = -6 \) °C เมื่อเมฆบังแดด</span>
+          <span data-lang-en>Take \( K = 1 \) °C per command unit, a setpoint \( \ysp = 30 \) °C above the base temperature, and a disturbance \( d = -6 \) °C when a cloud passes.</span>
         </p>
         <ul>
           <li><span data-lang-th>ระบบเปิด: \( e_{\text{ol}} = -d = 6 \) °C — อุณหภูมิตกไป 6 องศาเต็ม</span><span data-lang-en>Open loop: \( e_{\text{ol}} = -d = 6 \) °C — the full six-degree sag.</span></li>
@@ -698,8 +698,8 @@
           <thead>
             <tr>
               <th><span data-lang-th>ระบบ</span><span data-lang-en>System</span></th>
-              <th>SP (\( r \))</th>
-              <th>PV (\( y \))</th>
+              <th>SP (\( \ysp \))</th>
+              <th>PV (\( \ypv \))</th>
               <th>MV (\( u \))</th>
               <th><span data-lang-th>สิ่งรบกวนหลัก (\( d \))</span><span data-lang-en>Main disturbance (\( d \))</span></th>
               <th><span data-lang-th>ชนิด</span><span data-lang-en>Type</span></th>
@@ -809,12 +809,12 @@
             <circle id="f1-dot" cx="26" cy="74" r="8" class="dg-fill-gold dg-stroke-gold" stroke-width="2"/>
           </svg>
 
-          <span class="fig-label" id="f1-lr" style="left:2.2%;top:26%">\( r \)</span>
+          <span class="fig-label" id="f1-lr" style="left:2.2%;top:26%">\( \ysp \)</span>
           <span class="fig-label" id="f1-le" style="left:13.5%;top:26%">\( e \)</span>
           <span class="fig-label" id="f1-lu" style="left:35.0%;top:26%">\( u \)</span>
           <span class="fig-label" id="f1-ld" style="left:67.5%;top:10%">\( d \)</span>
           <span class="fig-label" id="f1-ly" style="left:85.5%;top:26%">\( y \)</span>
-          <span class="fig-label" id="f1-lm" style="left:30.0%;top:93%">\( y_m \)</span>
+          <span class="fig-label" id="f1-lm" style="left:30.0%;top:93%">\( \ypv \)</span>
         </div>
 
         <div class="anim__controls">
@@ -830,8 +830,8 @@
 
         <figcaption>
           <b><span data-lang-th>แอนิเมชัน 2.3</span><span data-lang-en>Animation 2.3</span></b>
-          <span data-lang-th> สัญญาณเปลี่ยนชื่อทุกครั้งที่ผ่านบล็อก: จาก \( r \) เป็น \( e \) ที่จุดเปรียบเทียบ เป็น \( u \) หลังตัวควบคุม เป็น \( y \) ที่ผลลัพธ์ และกลับมาเป็น \( y_m \) หลังผ่านเซนเซอร์ การเรียกชื่อให้ถูกคือครึ่งหนึ่งของการอ่านแผนภาพบล็อกได้</span>
-          <span data-lang-en> The signal is renamed every time it passes a block: \( r \) becomes \( e \) at the comparator, \( u \) after the controller, \( y \) at the output, and returns as \( y_m \) after the sensor. Getting these names right is half of being able to read a block diagram.</span>
+          <span data-lang-th> สัญญาณเปลี่ยนชื่อทุกครั้งที่ผ่านบล็อก: จาก \( \ysp \) เป็น \( e \) ที่จุดเปรียบเทียบ เป็น \( u \) หลังตัวควบคุม เป็น \( y \) ที่ผลลัพธ์ และกลับมาเป็น \( \ypv \) หลังผ่านเซนเซอร์ การเรียกชื่อให้ถูกคือครึ่งหนึ่งของการอ่านแผนภาพบล็อกได้</span>
+          <span data-lang-en> The signal is renamed every time it passes a block: \( \ysp \) becomes \( e \) at the comparator, \( u \) after the controller, \( y \) at the output, and returns as \( \ypv \) after the sensor. Getting these names right is half of being able to read a block diagram.</span>
         </figcaption>
       </figure>
     </section>
@@ -905,8 +905,8 @@
               <span data-lang-en>Place all eight of these in the right cell: (a) an incubator holding 37.8 °C; (b) a mango grading conveyor that sorts by weight; (c) a pump on a 06:00 daily timer; (d) a poultry-house fan whose speed rises with temperature; (e) a seeder dropping every 25 cm from a wheel encoder; (f) a fixed-rate spraying drone; (g) a nutrient mixer holding EC at 1.8 mS/cm; (h) a greenhouse door held open 30 s then closed.</span>
             </li>
             <li>
-              <span data-lang-th>สำหรับแต่ละระบบ ระบุ \( r \), \( y \), \( u \) และ \( d \) ให้ครบทั้งสี่ตัว ถ้าตัวใดไม่มี ให้เขียนว่า “ไม่มี” พร้อมอธิบายว่าเหตุใดจึงไม่มี</span>
-              <span data-lang-en>For each, name \( r \), \( y \), \( u \) and \( d \). If one does not exist, write “none” and explain why it does not.</span>
+              <span data-lang-th>สำหรับแต่ละระบบ ระบุ \( \ysp \), \( \ypv \), \( u \) และ \( d \) ให้ครบทั้งสี่ตัว ถ้าตัวใดไม่มี ให้เขียนว่า “ไม่มี” พร้อมอธิบายว่าเหตุใดจึงไม่มี</span>
+              <span data-lang-en>For each, name \( \ysp \), \( \ypv \), \( u \) and \( d \). If one does not exist, write “none” and explain why it does not.</span>
             </li>
             <li>
               <span data-lang-th>เลือกระบบเปิดหนึ่งระบบจากรายการ แล้วออกแบบว่าจะเปลี่ยนให้เป็นระบบปิดได้อย่างไร ต้องเพิ่มเซนเซอร์อะไร และจะได้ประโยชน์เชิงตัวเลขเท่าใดตามสมการ (2.4)</span>
@@ -918,7 +918,7 @@
           <h4><span data-lang-th>สิ่งที่ต้องส่ง</span><span data-lang-en>What to hand in</span></h4>
           <ul class="checklist">
             <li><span data-lang-th>ตาราง 2×2 ที่วางระบบครบทั้งแปดระบบ</span><span data-lang-en>The completed 2×2 grid with all eight systems placed.</span></li>
-            <li><span data-lang-th>ตารางตัวแปร \( r, y, u, d \) ของทั้งแปดระบบ</span><span data-lang-en>A table of \( r, y, u, d \) for all eight systems.</span></li>
+            <li><span data-lang-th>ตารางตัวแปร \( \ysp, \ypv, u, d \) ของทั้งแปดระบบ</span><span data-lang-en>A table of \( \ysp, \ypv, u, d \) for all eight systems.</span></li>
             <li><span data-lang-th>ข้อเสนอการแปลงระบบเปิดเป็นระบบปิดหนึ่งระบบ พร้อมตัวเลขประกอบ</span><span data-lang-en>One open-to-closed conversion proposal, with numbers.</span></li>
           </ul>
         </div>
@@ -943,7 +943,7 @@
       <div class="deflist">
         <div class="deflist__item">
           <div class="deflist__term">Setpoint / Process variable</div>
-          <div class="deflist__def"><span data-lang-th>ค่าที่ต้องการ \( r \) และค่าที่วัดได้จริง \( y \)</span><span data-lang-en>The target \( r \) and the measured value \( y \)</span></div>
+          <div class="deflist__def"><span data-lang-th>ค่าเป้าหมาย \( \ysp \) และค่าที่วัดได้ \( \ypv \)</span><span data-lang-en>The setpoint \( \ysp \) and the measured value \( \ypv \)</span></div>
         </div>
         <div class="deflist__item">
           <div class="deflist__term">Manipulated variable</div>

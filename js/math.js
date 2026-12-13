@@ -5,7 +5,7 @@
    missing, the CDN is used as a fallback.
 
    Write equations in plain LaTeX:
-       inline   \( e(t) = r(t) - y(t) \)
+       inline   \( e(t) = \ysp(t) - \ypv(t) \)
        display  <div class="math">$$ G(s) = \frac{K}{\tau s + 1} $$</div>
 
    Copyright (c) 2026 Jedsada Saijai.
@@ -23,6 +23,15 @@
       macros: {
         // Shorthands used throughout the course notes.
         deg: ['{}^{\\circ}', 0],
+        // Control-loop signals. The setpoint and the process variable are the
+        // same physical quantity in the same units, so they share the base
+        // letter y and differ only by subscript: that is what makes the error
+        // y_sp - y_pv a meaningful subtraction. y on its own stays the true
+        // process output; y_pv is what the sensor reports about it.
+        ysp: ['y_{\\mathrm{sp}}', 0],
+        ypv: ['y_{\\mathrm{pv}}', 0],
+        Ysp: ['Y_{\\mathrm{sp}}', 0],
+        Ypv: ['Y_{\\mathrm{pv}}', 0],
         T: ['{}^{#1}\\!\\mathbf{T}_{#2}', 2],   // \T{A}{B}  → homogeneous transform
         vect: ['\\mathbf{#1}', 1],
         dd: ['\\mathrm{d}', 0]

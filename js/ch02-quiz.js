@@ -271,15 +271,15 @@ AMRQuiz.mount('ch02-post', {
         en: 'Which sequence names the signals correctly around a closed loop, starting from the operator&rsquo;s setpoint?'
       },
       options: [
-        { th: '\\( \\ysp \\to \\ypv \\to e \\to u \\to y \\)', en: '\\( \\ysp \\to \\ypv \\to e \\to u \\to y \\)' },
-        { th: '\\( \\ysp \\to e \\to u \\to y \\to \\ypv \\)', en: '\\( \\ysp \\to e \\to u \\to y \\to \\ypv \\)' },
-        { th: '\\( \\ysp \\to u \\to e \\to \\ypv \\to y \\)', en: '\\( \\ysp \\to u \\to e \\to \\ypv \\to y \\)' },
-        { th: '\\( \\ysp \\to e \\to y \\to u \\to \\ypv \\)', en: '\\( \\ysp \\to e \\to y \\to u \\to \\ypv \\)' }
+        { th: '\\( \\ysp \\to \\ypv \\to e \\to u \\to q \\to y \\)', en: '\\( \\ysp \\to \\ypv \\to e \\to u \\to q \\to y \\)' },
+        { th: '\\( \\ysp \\to e \\to u \\to q \\to y \\to \\ypv \\)', en: '\\( \\ysp \\to e \\to u \\to q \\to y \\to \\ypv \\)' },
+        { th: '\\( \\ysp \\to u \\to q \\to e \\to \\ypv \\to y \\)', en: '\\( \\ysp \\to u \\to q \\to e \\to \\ypv \\to y \\)' },
+        { th: '\\( \\ysp \\to e \\to y \\to u \\to q \\to \\ypv \\)', en: '\\( \\ysp \\to e \\to y \\to u \\to q \\to \\ypv \\)' }
       ],
       answer: 1,
       explain: {
-        th: 'ค่าที่ต้องการเข้าจุดเปรียบเทียบได้ \\( e \\) ผ่านตัวควบคุมได้ \\( u \\) ผ่านแอคชูเอเตอร์และกระบวนการได้ \\( y \\) แล้วผ่านเซนเซอร์กลับมาเป็น \\( \\ypv \\) ตัวเลือก A สลับที่ \\( \\ypv \\) ไปอยู่ก่อน \\( e \\) ซึ่งเป็นลำดับของ <em>รอบก่อนหน้า</em> ไม่ใช่เส้นทางเดียวกัน',
-        en: 'The setpoint enters the comparator to give \\( e \\), the controller gives \\( u \\), the actuator and process give \\( y \\), and the sensor returns \\( \\ypv \\). Option A puts \\( \\ypv \\) before \\( e \\), which belongs to the <em>previous</em> trip around the loop, not this path.'
+        th: 'ค่าที่ต้องการเข้าจุดเปรียบเทียบได้ \\( e \\) ผ่านตัวควบคุมได้คำสั่ง \\( u \\) ผ่านแอคชูเอเตอร์ได้ \\( q \\) ผ่านกระบวนการได้ \\( y \\) แล้วผ่านเซนเซอร์กลับมาเป็น \\( \\ypv \\) ตัวเลือก A สลับที่ \\( \\ypv \\) ไปอยู่ก่อน \\( e \\) ซึ่งเป็นลำดับของ <em>รอบก่อนหน้า</em> ไม่ใช่เส้นทางเดียวกัน',
+        en: 'The setpoint enters the comparator to give \\( e \\), the controller gives the command \\( u \\), the actuator delivers \\( q \\), the process gives \\( y \\), and the sensor returns \\( \\ypv \\). Option A puts \\( \\ypv \\) before \\( e \\), which belongs to the <em>previous</em> trip around the loop, not this path.'
       }
     },
     {

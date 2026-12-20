@@ -19,6 +19,12 @@ document.addEventListener('DOMContentLoaded', function () {
       c.sum = c.el('#b6-sum');
       c.w1 = c.el('#b6-w1');
       c.w2 = c.el('#b6-w2');
+      // Labels for the wires that disappear as the diagram collapses; each
+      // one follows the opacity of the wire it names, or it would be left
+      // floating over a block that has swallowed its arrow.
+      c.lE = c.el('#b6-le');
+      c.lU = c.el('#b6-lu');
+      c.lM = c.el('#b6-lm');
       c.caption = c.el('#b6-caption');
       c.result = c.el('#b6-result');
 
@@ -63,6 +69,9 @@ document.addEventListener('DOMContentLoaded', function () {
       c.sum.setAttribute('opacity', s === 2 ? '0.25' : '1');
       c.w1.setAttribute('opacity', s === 2 ? '0.25' : '1');
       c.w2.setAttribute('opacity', s === 0 ? '1' : '0');
+      c.lE.style.opacity = (s === 2 ? '0.25' : '1');   // follows w1
+      c.lU.style.opacity = (s === 0 ? '1' : '0');      // follows w2
+      c.lM.style.opacity = (s === 2 ? '0.25' : '1');   // follows the sensor path
 
       var thai = !(window.AMR && window.AMR.getLang() === 'en');
       c.caption.textContent = thai ? c.stages[s].th : c.stages[s].en;

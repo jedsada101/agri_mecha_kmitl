@@ -294,9 +294,10 @@
         <span class="fig-label fig-label--bare" style="left:4.5%;top:38.5%">\( \ysp(t) \)</span>
         <span class="fig-label fig-label--bare" style="left:21.2%;top:31.5%">\( e(t) \)</span>
         <span class="fig-label fig-label--bare" style="left:43.0%;top:31.5%">\( u(t) \)</span>
+        <span class="fig-label fig-label--bare" style="left:64.8%;top:31.5%">\( q(t) \)</span>
         <span class="fig-label fig-label--bare" style="left:90.2%;top:31.5%">\( y(t) \)</span>
         <span class="fig-label fig-label--bare" style="left:74.5%;top:15.0%">\( d(t) \)</span>
-        <span class="fig-label fig-label--bare" style="left:56.0%;top:76.5%">\( \ypv(t) \)</span>
+        <span class="fig-label fig-label--bare" style="left:20.5%;top:70.0%">\( \ypv(t) \)</span>
       </div>
         <figcaption>
           <b><span data-lang-th>รูปที่ 1.2</span><span data-lang-en>Figure 1.2</span></b>
@@ -325,14 +326,26 @@
       </div>
 
       <p>
-        <span data-lang-th>คอนโทรลเลอร์ทำหน้าที่แปลงความคลาดเคลื่อนให้เป็นคำสั่ง ส่วนกระบวนการทางกายภาพตอบสนองต่อคำสั่งนั้นพร้อมกับถูกสิ่งรบกวนกระทำไปด้วย</span>
-        <span data-lang-en>The controller maps that error into a command, and the physical process responds to the command while disturbances act on it at the same time.</span>
+        <span data-lang-th>จากนั้นสัญญาณจะถูกส่งต่ออีกสามทอด และเปลี่ยนสภาพทุกครั้งที่ส่ง คอนโทรลเลอร์แปลงความคลาดเคลื่อนเป็น <strong>คำสั่ง</strong> แอคชูเอเตอร์แปลงคำสั่งนั้นเป็น <strong>ปริมาณทางกายภาพ</strong> แล้วกระบวนการจึงเปลี่ยนปริมาณนั้นเป็นผลลัพธ์ โดยมีสิ่งรบกวนกระทำอยู่พร้อมกัน ส่วนกระบวนการทางกายภาพตอบสนองต่อคำสั่งนั้นพร้อมกับถูกสิ่งรบกวนกระทำไปด้วย</span>
+        <span data-lang-en>From there the signal is handed on three times, and it changes its nature at every handover. The controller maps the error into a <strong>command</strong>; the actuator turns that command into a <strong>physical quantity</strong>; and the process turns that quantity into an output, while disturbances act on it at the same time.</span>
       </p>
 
       <div class="eq">
         <div class="eq__body">$$ u(t) \;=\; \mathcal{C}\big\{\, e(t) \,\big\}, \qquad
-                                 y(t) \;=\; \mathcal{P}\big\{\, u(t),\, d(t) \,\big\} $$</div>
+                                 q(t) \;=\; \mathcal{A}\big\{\, u(t) \,\big\}, \qquad
+                                 y(t) \;=\; \mathcal{P}\big\{\, q(t),\, d(t) \,\big\} $$</div>
         <div class="eq__num">(1.2)</div>
+      </div>
+
+      <div class="callout callout--note">
+        <p>
+          <span data-lang-th><strong>คำสั่ง \( u \) กับสิ่งที่ส่งเข้าจริง \( q \) ไม่ใช่สิ่งเดียวกัน</strong> คอนโทรลเลอร์ไม่ได้ปล่อยความร้อนออกมา มันเขียนตัวเลขลงเอาต์พุตแอนะล็อกของพีแอลซีเท่านั้น ส่วนหน่วยของมันเป็นเปอร์เซ็นต์หรือมิลลิแอมป์ ผู้ที่เปลี่ยนตัวเลขนั้นให้เป็นกิโลวัตต์หรือลิตรต่อนาทีคือแอคชูเอเตอร์ การแยกสองเส้นนี้สำคัญมากเวลาเครื่องเสีย เพราะคำถามแรกคือ “คำสั่งออกไปถูกหรือไม่” กับ “แอคชูเอเตอร์ทำตามคำสั่งหรือไม่” ซึ่งเป็นคนละอาการและคนละวิธีแก้</span>
+          <span data-lang-en><strong>The command \( u \) and the delivered quantity \( q \) are not the same thing.</strong> The controller does not emit heat; it writes a number to an analogue output. Its units are volts or milliamps. What converts that number into kilowatts or litres per minute is the actuator. Keeping the two apart matters on site, because the first question when a machine misbehaves is “did the right command go out?” and the second is “did the actuator obey it?” — different symptoms with different fixes.</span>
+        </p>
+        <p>
+          <span data-lang-th>ขากลับก็มีการเปลี่ยนอีกครั้ง กระบวนการให้ผลลัพธ์จริง \( y \) ออกมา แต่จุดเปรียบเทียบไม่เคยเห็น \( y \) เลย มันเห็นเฉพาะ \( \ypv \) ที่เซนเซอร์รายงานกลับมา สมการ (1.1) จึงเขียนด้วย \( \ypv \) ไม่ใช่ \( y \) ถ้าเซนเซอร์สมบูรณ์แบบทั้งสองค่าก็เท่ากัน แต่ถ้าไม่ วงรอบจะบังคับให้ \( \ypv \) ตรงเป้า ไม่ใช่ \( y \) บทที่ 3 ว่าด้วยเรื่องเซนเซอร์ ส่วนบทที่ 6 จะแสดงราคาของความต่างนี้เป็นตัวเลข</span>
+          <span data-lang-en>The return leg converts units too. The process yields a true output \( y \), but the comparator never sees \( y \): it sees only \( \ypv \), what the sensor reports. That is why equation (1.1) is written with \( \ypv \) and not \( y \). The two are equal only if the sensor is perfect; if it is not, the loop will drive \( \ypv \) onto target rather than \( y \). Chapter 3 covers sensors, and Chapter 6 puts a number on what that difference costs.</span>
+        </p>
       </div>
 
       <div class="where">
@@ -342,9 +355,10 @@
           <li>\( \ypv(t) \) — <span data-lang-th>ค่าที่วัดได้จริงจากเซนเซอร์ (process variable, PV)</span><span data-lang-en>the value the sensor reports, the process variable (PV)</span></li>
           <li>\( y(t) \) — <span data-lang-th>ผลลัพธ์จริงของกระบวนการ ซึ่งเราไม่เคยรู้โดยตรง รู้ได้ผ่านเซนเซอร์เท่านั้น</span><span data-lang-en>the true output of the process, which we never observe directly — only through the sensor</span></li>
           <li>\( e(t) \) — <span data-lang-th>ความคลาดเคลื่อน ณ เวลา \( t \)</span><span data-lang-en>the error at time \( t \)</span></li>
-          <li>\( u(t) \) — <span data-lang-th>สัญญาณควบคุมที่ส่งไปยังแอคชูเอเตอร์</span><span data-lang-en>the control signal sent to the actuator</span></li>
+          <li>\( u(t) \) — <span data-lang-th>คำสั่งที่คอนโทรลเลอร์ส่งไปยังแอคชูเอเตอร์ เป็นสัญญาณ ไม่ใช่พลังงาน (เช่น 0–100 % หรือ 4–20 mA)</span><span data-lang-en>the command the controller sends to the actuator &mdash; a signal, not energy (0&ndash;100 %, or 4&ndash;20 mA)</span></li>
+          <li>\( q(t) \) — <span data-lang-th>ปริมาณทางกายภาพที่แอคชูเอเตอร์ส่งเข้ากระบวนการจริง (เช่น kW ของความร้อน หรือ L/min ของน้ำ)</span><span data-lang-en>the physical quantity the actuator actually delivers into the process (kW of heat, L/min of water)</span></li>
           <li>\( d(t) \) — <span data-lang-th>สิ่งรบกวน เช่น แดด ลม ฝน หรือภาระโหลดที่เปลี่ยนไป</span><span data-lang-en>disturbances such as sun, wind, rain or changing load</span></li>
-          <li>\( \mathcal{C},\ \mathcal{P} \) — <span data-lang-th>ตัวดำเนินการของคอนโทรลเลอร์และของกระบวนการตามลำดับ</span><span data-lang-en>the controller and process operators respectively</span></li>
+          <li>\( \mathcal{C},\ \mathcal{A},\ \mathcal{P} \) — <span data-lang-th>ตัวดำเนินการของคอนโทรลเลอร์ แอคชูเอเตอร์ และกระบวนการ ตามลำดับ</span><span data-lang-en>the controller, actuator and process operators respectively</span></li>
         </ul>
       </div>
 
@@ -856,7 +870,7 @@
           <ol>
             <li><span data-lang-th>เลือกเครื่องจักรเกษตรอัตโนมัติมา 1 เครื่อง (เช่น โรงเรือนเมล่อนควบคุมอัตโนมัติ เครื่องคัดขนาดทุเรียน หรือโดรนพ่นสาร)</span><span data-lang-en>Pick one automated agricultural machine (an automated melon greenhouse, a durian size-grader, a spraying drone).</span></li>
             <li><span data-lang-th>เขียนแผนภาพบล็อกตามรูปที่ 1.2 ระบุให้ครบทั้ง 5 องค์ประกอบ พร้อมชื่ออุปกรณ์จริงและชนิดสัญญาณ</span><span data-lang-en>Draw the block diagram of Figure 1.2, naming all five blocks with real devices and signal types.</span></li>
-            <li><span data-lang-th>ระบุบนแผนภาพว่าอะไรคือ \( \ysp(t) \), \( \ypv(t) \) และ \( d(t) \) ของเครื่องนี้</span><span data-lang-en>Mark on the diagram what \( \ysp(t) \), \( \ypv(t) \) and \( d(t) \) are for this machine.</span></li>
+            <li><span data-lang-th>ระบุบนแผนภาพว่าอะไรคือ \( \ysp(t) \), \( \ypv(t) \), \( u(t) \), \( q(t) \) และ \( d(t) \) ของเครื่องนี้ พร้อมระบุหน่วยของ \( u \) กับ \( q \) ให้ชัดว่าต่างกันอย่างไร</span><span data-lang-en>Mark on the diagram what \( \ysp(t) \), \( \ypv(t) \), \( u(t) \), \( q(t) \) and \( d(t) \) are for this machine, giving the units of \( u \) and \( q \) so the difference between them is explicit.</span></li>
             <li><span data-lang-th>ระบุว่าเป็นหุ่นยนต์แบบติดตั้งกับที่ เคลื่อนที่ หรือแบบผสม พร้อมเหตุผล</span><span data-lang-en>State whether it is fixed, mobile or hybrid, with a reason.</span></li>
             <li><span data-lang-th>ระบุความท้าทายจากหัวข้อ 1.8 ที่กระทบเครื่องนี้มากที่สุด 2 ข้อ และเสนอแนวทางลดผลกระทบ</span><span data-lang-en>Identify the two challenges from §1.8 that hit it hardest, and propose a mitigation for each.</span></li>
             <li><span data-lang-th>นำเสนอ 3 นาทีต่อกลุ่ม</span><span data-lang-en>Present for three minutes per group.</span></li>

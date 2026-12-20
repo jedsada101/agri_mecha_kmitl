@@ -191,14 +191,15 @@ document.addEventListener('DOMContentLoaded', function () {
       c.sum = c.el('#f1-sum');
       c.labels = {
         r: c.el('#f1-lr'), e: c.el('#f1-le'), u: c.el('#f1-lu'),
-        d: c.el('#f1-ld'), y: c.el('#f1-ly'), m: c.el('#f1-lm')
+        q: c.el('#f1-lq'), d: c.el('#f1-ld'),
+        y: c.el('#f1-ly'), m: c.el('#f1-lm')
       };
       // fraction of the route at which each name takes over
       c.zones = [
         { upto: 0.07, name: 'r', block: -1 },
         { upto: 0.22, name: 'e', block: 0 },
         { upto: 0.42, name: 'u', block: 1 },
-        { upto: 0.62, name: 'u', block: 2 },
+        { upto: 0.62, name: 'q', block: 2 },   // past the actuator it is q, not u
         { upto: 0.80, name: 'y', block: -1 },
         { upto: 0.92, name: 'm', block: 3 },
         { upto: 1.01, name: 'm', block: -1 }

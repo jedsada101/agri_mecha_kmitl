@@ -55,15 +55,15 @@ AMRQuiz.mount('ch05-pre', {
         en: 'An analogue module maps 0–4,000 raw onto 0–100 %VWC. A reading of 2,600 means what moisture?'
       },
       options: [
+        { th: '56 %VWC โดยหักค่าศูนย์มีชีวิต 4 mA ออกจากค่าดิบก่อน แล้วจึงเทียบสัดส่วนกับพิสัยที่เหลือ', en: '56 %VWC, subtracting the 4 mA live zero from the count first, then scaling what is left' },
         { th: '65 %VWC จากการเทียบสัดส่วนระหว่างค่าดิบที่อ่านได้กับค่าดิบเต็มสเกลของโมดูล', en: '65 %VWC, by proportion between the count read and the module&rsquo;s full-scale count' },
-        { th: '52 %VWC จากการเทียบค่าดิบกับช่วงกลางของพิสัย แล้วปรับตามความชันของเส้นสเกล', en: '52 %VWC, comparing the count with mid-range and adjusting for the scaling slope' },
-        { th: '40 %VWC จากการหาส่วนต่างระหว่างค่าดิบเต็มสเกลกับค่าที่อ่านได้ แล้วเทียบสัดส่วน', en: '40 %VWC, taking the difference from full scale and scaling that proportionally' },
-        { th: '26 %VWC จากการหารค่าดิบด้วยจำนวนขั้นเต็มสเกลแล้วคูณด้วยพิสัยของเซนเซอร์', en: '26 %VWC, dividing the count by full scale and multiplying by the sensor range' }
+        { th: '64 %VWC โดยถือว่าโมดูลให้ค่าดิบเต็มสเกลแบบ 12 บิต คือ 0–4,095 ขั้น', en: '64 %VWC, taking the module&rsquo;s full scale as a full 12-bit 0–4,095 counts' },
+        { th: '35 %VWC จากการหาส่วนต่างระหว่างค่าดิบเต็มสเกลกับค่าที่อ่านได้ แล้วเทียบสัดส่วน', en: '35 %VWC, taking the difference from full scale and scaling that proportionally' }
       ],
-      answer: 0,
+      answer: 1,
       explain: {
-        th: 'ใช้สมการ (5.2): \\( 2600 \\times 100 / 4000 = 65 \\) %VWC ตัวเลือก D คือความผิดพลาดที่พบบ่อยจากการสลับที่ตัวหารกับตัวคูณ ส่วนตัวเลือก C คือการคิดกลับด้านทั้งหมด',
-        en: 'By equation (5.2): \\( 2600 \\times 100 / 4000 = 65 \\) %VWC. Option D is the common slip of swapping the multiplier and divisor, while D inverts the whole relation.'
+        th: 'ใช้สมการ (5.2): \\( 2600 \\times 100 / 4000 = 65 \\) %VWC ตัวเลือก A หักค่าศูนย์มีชีวิตออกซ้ำ ทั้งที่โมดูลแปลง 4 mA เป็นค่าดิบศูนย์ให้เรียบร้อยแล้ว ตัวเลือก C ใช้ค่าเต็มสเกลผิดไป 95 ขั้น ซึ่งเป็นการเดาจากจำนวนบิตแทนการเปิดสเปก ส่วนตัวเลือก D คิดกลับด้าน คือเอาส่วนที่ยังไม่ถึงเต็มสเกลมาตอบ',
+        en: 'By equation (5.2): \\( 2600 \\times 100 / 4000 = 65 \\) %VWC. Option A subtracts the live zero twice, when the module has already mapped 4 mA onto a raw zero. Option C is 95 counts out on full scale, guessing from the bit count instead of reading the specification. Option D inverts the relation, answering with how far the count is from full scale.'
       }
     },
     {

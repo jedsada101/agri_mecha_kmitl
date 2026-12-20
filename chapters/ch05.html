@@ -127,6 +127,7 @@
         <li><span data-lang-th>เดินสายเซนเซอร์แบบ PNP และ NPN เข้ากับอินพุตของ PLC ได้ถูกต้อง และวินิจฉัยอาการเมื่อต่อสลับกัน</span><span data-lang-en>Wire PNP and NPN sensors to PLC inputs correctly, and diagnose the symptoms when they are swapped.</span></li>
         <li><span data-lang-th>เลือกชนิดของเอาต์พุต (รีเลย์ ทรานซิสเตอร์ ไทรแอก) ให้เหมาะกับโหลดในงานเกษตร</span><span data-lang-en>Select an output type — relay, transistor or triac — to suit an agricultural load.</span></li>
         <li><span data-lang-th>อ่านและกำหนดแอดเดรสของ I/O และหน่วยความจำภายในตามรูปแบบของผู้ผลิตที่ใช้จริง</span><span data-lang-en>Read and assign I/O and internal memory addresses in a real vendor&rsquo;s notation.</span></li>
+        <li><span data-lang-th>เดินตามสัญญาณจากปริมาณจริงหน้างาน ผ่านทรานสมิตเตอร์ โมดูล และบล็อกสเกล จนถึงค่า \( \ypv \) ที่โปรแกรมใช้ตัดสินใจ พร้อมบอกได้ว่าแต่ละขั้นเปลี่ยนหน่วยอะไรเป็นอะไร</span><span data-lang-en>Trace the signal from the real quantity in the field, through the transmitter, the module and the scaling block, to the \( \ypv \) the program decides from, naming the units each stage converts.</span></li>
         <li><span data-lang-th>แปลงค่าดิบจากโมดูลอนาล็อกให้เป็นหน่วยทางวิศวกรรมด้วยสมการสเกลเชิงเส้น และเขียนเป็นคำสั่งใน PLC</span><span data-lang-en>Convert a raw analogue count into engineering units with a linear scaling equation, and implement it as PLC instructions.</span></li>
         <li><span data-lang-th>ออกแบบตรรกะที่ใช้รีจิสเตอร์ ตัวเปรียบเทียบ และคำสั่งคณิตศาสตร์ สำหรับงานควบคุมในฟาร์มจริง</span><span data-lang-en>Design logic using registers, comparators and arithmetic instructions for a real farm control task.</span></li>
       </ul>
@@ -563,8 +564,245 @@
         <span data-lang-en>An analogue module does not deliver degrees Celsius or mS/cm; it delivers a <em>raw count</em> representing where the signal sits in the ADC&rsquo;s range. Converting that back into engineering units is work every project with an analogue sensor must do.</span>
       </p>
 
+      <h3><span data-lang-th>5.5.1 เดินตามสัญญาณจากหน้างานถึงรีจิสเตอร์ แล้วกลับออกไป</span><span data-lang-en>5.5.1 Walking the signal from the field to the register, and back out</span></h3>
+
+      <p>
+        <span data-lang-th>สมการสเกลเป็นเพียงบล็อกเดียวในห่วงโซ่ที่ยาวกว่านั้นมาก ถ้ายังไม่เห็นห่วงโซ่ทั้งเส้น การสเกลก็เป็นแค่สูตรที่ท่องได้แต่ไม่รู้ว่าได้อะไรออกมา ปริมาณจริงในโรงเรือนต้องเดินผ่านทรานสมิตเตอร์ ผ่านสายคู่หนึ่ง ผ่าน ADC ในโมดูล แล้วจึงถึงบล็อกสเกล เปลี่ยนหน่วยสามครั้งก่อนจะกลายเป็นตัวเลขที่โปรแกรมเอาไปตัดสินใจได้ และตัวเลขปลายทางนั้นมีชื่อของมันอยู่แล้ว คือ \( \ypv \) ตัวเดียวกับที่ใช้มาตั้งแต่บทที่ 1</span>
+        <span data-lang-en>The scaling equation is one block in a much longer chain. Without the whole chain in view, scaling is a formula one can recite without knowing what comes out of it. The real quantity in the greenhouse has to travel through a transmitter, down a pair of wires, through the ADC in the module, and only then reach the scaling block &mdash; changing units three times before it becomes a number the program can decide from. That number at the end already has a name: \( \ypv \), the same one used since Chapter 1.</span>
+      </p>
+
+      <p>
+        <span data-lang-th>การรู้ชื่อนี้ไม่ใช่เรื่องพิธีการ เพราะมันบอกทันทีว่า PLC ไม่เคยเห็นอุณหภูมิจริง \( y \) เลยสักครั้งเดียว มันเห็นแต่ \( \ypv \) ซึ่งเป็นผลจากทรานสมิตเตอร์ สาย โมดูล และเลขปลายพิสัยสี่ตัวที่เราพิมพ์ลงในบล็อกสเกล ฉะนั้นอาการ “หน้าจอไม่ตรงกับเทอร์โมมิเตอร์” จึงเป็นคำถามว่าห่วงโซ่ขาดตอนที่บล็อกไหน ไม่ใช่คำถามเรื่องการจูนตัวควบคุม</span>
+        <span data-lang-en>Naming it is not ceremony: it says at once that the PLC never sees the true temperature \( y \) even once. It sees only \( \ypv \), which is the combined work of the transmitter, the wires, the module, and the four range numbers typed into the scaling block. So “the screen disagrees with the thermometer” is a question about which block in the chain is broken, not a question about controller tuning.</span>
+      </p>
+
+      <figure class="figure">
+        <div class="fig-stage">
+          <svg viewBox="0 0 880 420" role="img" aria-labelledby="fig52-title">
+            <title id="fig52-title">The full signal chain through a PLC, from the field quantity to the scaled process variable and back out to the actuator</title>
+            <defs>
+              <marker id="ar5c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" class="dg-arrow"/>
+              </marker>
+            </defs>
+
+            <!-- the PLC boundary: the terminal rail of Figure 5.1 -->
+            <rect x="12" y="58" width="468" height="318" rx="14" class="dg-stroke" stroke-width="2" stroke-dasharray="7 5" fill="none"/>
+            <text class="dg-text-b" x="468" y="80" text-anchor="end">PLC</text>
+
+            <!-- ============ command path (top row) ============ -->
+            <line x1="24" y1="126" x2="70" y2="126" class="dg-stroke" stroke-width="2" marker-end="url(#ar5c)"/>
+
+            <circle cx="92" cy="126" r="18" class="dg-fill-surface dg-stroke" stroke-width="2"/>
+            <text class="dg-text" x="92" y="133" text-anchor="middle">&#931;</text>
+            <text class="dg-text-sm" x="70" y="110">+</text>
+            <text class="dg-text-sm" x="84" y="166">&#8722;</text>
+
+            <line x1="110" y1="126" x2="136" y2="126" class="dg-stroke" stroke-width="2" marker-end="url(#ar5c)"/>
+
+            <rect x="140" y="94" width="130" height="64" rx="9" class="dg-fill-green dg-stroke-green" stroke-width="2"/>
+            <text class="dg-text" x="205" y="120" text-anchor="middle" data-lang-th>โปรแกรมแลดเดอร์</text>
+            <text class="dg-text" x="205" y="120" text-anchor="middle" data-lang-en>ladder program</text>
+            <text class="dg-text-sm" x="205" y="140" text-anchor="middle" data-lang-th>เปรียบเทียบและคำนวณ</text>
+            <text class="dg-text-sm" x="205" y="140" text-anchor="middle" data-lang-en>compare &amp; compute</text>
+
+            <line x1="270" y1="126" x2="322" y2="126" class="dg-stroke" stroke-width="2" marker-end="url(#ar5c)"/>
+
+            <rect x="326" y="94" width="130" height="64" rx="9" class="dg-fill-steel dg-stroke" stroke-width="2"/>
+            <text class="dg-text" x="391" y="120" text-anchor="middle" data-lang-th>โมดูลเอาต์พุต</text>
+            <text class="dg-text" x="391" y="120" text-anchor="middle" data-lang-en>output module</text>
+            <text class="dg-text-sm" x="391" y="140" text-anchor="middle" data-lang-th>รีเลย์ Y0 หรือ AO0</text>
+            <text class="dg-text-sm" x="391" y="140" text-anchor="middle" data-lang-en>relay Y0 or AO0</text>
+
+            <line x1="456" y1="126" x2="538" y2="126" class="dg-stroke" stroke-width="2" marker-end="url(#ar5c)"/>
+            <circle cx="480" cy="126" r="7" class="dg-fill-gold dg-stroke" stroke-width="2"/>
+            <text class="dg-text-sm" x="480" y="152" text-anchor="middle">Y0</text>
+
+            <rect x="540" y="94" width="130" height="64" rx="9" class="dg-fill-gold dg-stroke-gold" stroke-width="2"/>
+            <text class="dg-text" x="605" y="120" text-anchor="middle" data-lang-th>แอคชูเอเตอร์</text>
+            <text class="dg-text" x="605" y="120" text-anchor="middle" data-lang-en>actuator</text>
+            <text class="dg-text-sm" x="605" y="140" text-anchor="middle" data-lang-th>คอนแทกเตอร์ + พัดลม</text>
+            <text class="dg-text-sm" x="605" y="140" text-anchor="middle" data-lang-en>contactor + fan</text>
+
+            <line x1="670" y1="126" x2="698" y2="126" class="dg-stroke" stroke-width="2" marker-end="url(#ar5c)"/>
+
+            <rect x="700" y="94" width="148" height="64" rx="9" class="dg-fill-soft dg-stroke" stroke-width="2"/>
+            <text class="dg-text" x="774" y="120" text-anchor="middle" data-lang-th>กระบวนการ</text>
+            <text class="dg-text" x="774" y="120" text-anchor="middle" data-lang-en>process</text>
+            <text class="dg-text-sm" x="774" y="140" text-anchor="middle" data-lang-th>อากาศในโรงเรือน</text>
+            <text class="dg-text-sm" x="774" y="140" text-anchor="middle" data-lang-en>greenhouse air</text>
+
+            <line x1="774" y1="48" x2="774" y2="90" class="dg-stroke" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ar5c)"/>
+
+            <!-- ============ measurement path (bottom row) ============ -->
+            <line x1="774" y1="158" x2="774" y2="282" class="dg-stroke" stroke-width="2" marker-end="url(#ar5c)"/>
+
+            <rect x="700" y="286" width="148" height="64" rx="9" class="dg-fill-sky dg-stroke" stroke-width="2"/>
+            <text class="dg-text" x="774" y="312" text-anchor="middle" data-lang-th>เซนเซอร์</text>
+            <text class="dg-text" x="774" y="312" text-anchor="middle" data-lang-en>sensor</text>
+            <text class="dg-text-sm" x="774" y="332" text-anchor="middle" data-lang-th>+ ทรานสมิตเตอร์ 4&ndash;20 mA</text>
+            <text class="dg-text-sm" x="774" y="332" text-anchor="middle" data-lang-en>+ 4&ndash;20 mA transmitter</text>
+
+            <line x1="700" y1="318" x2="460" y2="318" class="dg-stroke" stroke-width="2" marker-end="url(#ar5c)"/>
+            <circle cx="480" cy="318" r="7" class="dg-fill-sky dg-stroke" stroke-width="2"/>
+            <text class="dg-text-sm" x="480" y="344" text-anchor="middle">AI0</text>
+
+            <rect x="326" y="286" width="130" height="64" rx="9" class="dg-fill-sky dg-stroke" stroke-width="2"/>
+            <text class="dg-text" x="391" y="312" text-anchor="middle" data-lang-th>โมดูลอนาล็อก</text>
+            <text class="dg-text" x="391" y="312" text-anchor="middle" data-lang-en>analogue input</text>
+            <text class="dg-text-sm" x="391" y="332" text-anchor="middle" data-lang-th>อินพุต (ADC)</text>
+            <text class="dg-text-sm" x="391" y="332" text-anchor="middle" data-lang-en>module (ADC)</text>
+
+            <line x1="326" y1="318" x2="274" y2="318" class="dg-stroke" stroke-width="2" marker-end="url(#ar5c)"/>
+
+            <rect x="140" y="286" width="130" height="64" rx="9" class="dg-fill-green dg-stroke-green" stroke-width="2"/>
+            <text class="dg-text" x="205" y="312" text-anchor="middle" data-lang-th>บล็อกสเกล</text>
+            <text class="dg-text" x="205" y="312" text-anchor="middle" data-lang-en>scaling block</text>
+            <text class="dg-text-sm" x="205" y="332" text-anchor="middle" data-lang-th>สมการ (5.2)</text>
+            <text class="dg-text-sm" x="205" y="332" text-anchor="middle" data-lang-en>equation (5.2)</text>
+
+            <path d="M 140 318 L 92 318 L 92 148" class="dg-stroke" stroke-width="2" fill="none" marker-end="url(#ar5c)"/>
+
+            <!-- what makes a PLC different from the diagrams of chapters 2 and 6 -->
+            <text class="dg-text-sm" x="300" y="230" text-anchor="middle" data-lang-th>ทุกบล็อกในกรอบนี้ทำงานหนึ่งครั้งต่อหนึ่งรอบสแกน</text>
+            <text class="dg-text-sm" x="300" y="230" text-anchor="middle" data-lang-en>every block inside this frame runs once per scan</text>
+          </svg>
+
+          <span class="fig-label fig-label--bare" style="left:4.5%;top:25.7%">\( \ysp \)</span>
+          <span class="fig-label fig-label--bare" style="left:14.0%;top:25.2%">\( e \)</span>
+          <span class="fig-label fig-label--bare" style="left:33.6%;top:25.2%">\( u \)</span>
+          <span class="fig-label fig-label--muted" style="left:58.0%;top:25.2%">\( u \)</span>
+          <span class="fig-label fig-label--bare" style="left:77.7%;top:25.2%">\( q \)</span>
+          <span class="fig-label fig-label--bare" style="left:90.9%;top:15.7%">\( d \)</span>
+          <span class="fig-label fig-label--bare" style="left:90.9%;top:52.4%">\( y \)</span>
+          <span class="fig-label fig-label--bare" style="left:68.2%;top:71.4%">\( I \)</span>
+          <span class="fig-label fig-label--bare" style="left:34.1%;top:71.0%">\( x_{\text{raw}} \)</span>
+          <span class="fig-label fig-label--bare" style="left:7.5%;top:54.8%">\( \ypv \)</span>
+        </div>
+        <figcaption>
+          <b><span data-lang-th>รูปที่ 5.2</span><span data-lang-en>Figure 5.2</span></b>
+          <span data-lang-th> ห่วงโซ่สัญญาณทั้งเส้นที่เดินผ่าน PLC กรอบเส้นประคือขอบเขตของ PLC ซึ่งก็คือรางเทอร์มินัลแถวล่างของรูปที่ 5.1 ลูกศรที่ตัดผ่านเส้นประคือสายที่ต้องเดินจริงและมีแอดเดรสกำกับไว้ (Y0, AI0) สังเกตว่า \( u \) ปรากฏสองครั้ง เพราะโมดูลเอาต์พุตเปลี่ยน <em>รูป</em> ของคำสั่งจากตัวเลขเป็นแรงดัน แต่ไม่ได้เปลี่ยนค่าของมัน และเพราะทุกบล็อกในกรอบทำงานรอบละครั้ง \( \ypv \) จึงเป็นภาพนิ่งของ \( y \) ที่ถ่ายไว้ตอนต้นรอบสแกน ไม่ใช่ค่าปัจจุบัน</span>
+          <span data-lang-en> The whole signal chain as it passes through a PLC. The dashed frame is the PLC&rsquo;s boundary &mdash; the terminal rail along the bottom of Figure 5.1 &mdash; and the arrows crossing it are real wires with addresses on them (Y0, AI0). Note that \( u \) appears twice: the output module changes the command&rsquo;s <em>form</em> from a number into a voltage without changing its value. And because every block inside the frame runs once per scan, \( \ypv \) is a snapshot of \( y \) taken at the start of the scan, not its present value.</span>
+        </figcaption>
+      </figure>
+
+      <p>
+        <span data-lang-th>อ่านรูปที่ 5.2 ได้สองทาง แถวบนคือขาสั่งงาน ซึ่งสิ่งที่ออกจากโปรแกรมเป็นเพียงบิตหรือตัวเลข \( u \) ในรีจิสเตอร์เอาต์พุต แล้วจึงกลายเป็นปริมาณจริง \( q \) ที่แอคชูเอเตอร์ แถวล่างคือขาวัด ซึ่งปริมาณจริง \( y \) ถูกแปลงกลับมาเป็นตัวเลขทีละขั้นจนได้ \( \ypv \) โมดูลทั้งสองฝั่งทำหน้าที่อย่างเดียวกันคือ <em>เปลี่ยนรูปของสัญญาณ ไม่ใช่เปลี่ยนความหมาย</em> นี่คือเหตุผลที่แผนภาพในบทที่ 2 ไม่มีโมดูลอยู่เลย บทนั้นสมมติว่าโมดูลสมบูรณ์แบบ ส่วนบทนี้คืองานที่ทำให้ข้อสมมตินั้นเป็นจริง</span>
+        <span data-lang-en>Figure 5.2 reads two ways. The top row is the command path, where what leaves the program is only a bit or a number \( u \) in an output register, and becomes a physical quantity \( q \) at the actuator. The bottom row is the measurement path, where the real quantity \( y \) is converted back into a number one stage at a time until it is \( \ypv \). The two modules do the same job on opposite sides: they <em>change the signal&rsquo;s form, not its meaning</em>. That is why no module appears in the diagrams of Chapter 2 &mdash; that chapter assumes them perfect, and this chapter is the work of making that assumption true.</span>
+      </p>
+
+      <p>
+        <span data-lang-th>ตารางต่อไปนี้คือรูปที่ 5.2 เขียนเป็นแถว อ่านคู่กับตารางในหัวข้อ 2.5.1 จะเห็นว่าเป็นวงรอบเดียวกัน เพียงแต่สามแถวล่างคือการกางบล็อก “เซนเซอร์” ของบทที่ 2 ออกมาให้เห็นข้างใน และ \( \ysp \) ในแถวแรกไม่ได้ลอยมาจากไหน มันคือค่าที่เก็บอยู่ในรีจิสเตอร์ชนิด retentive ตามหัวข้อ 5.4 เพื่อให้ค่าตั้งไม่หายเมื่อไฟดับ</span>
+        <span data-lang-en>The table below is Figure 5.2 written as rows. Read it beside the table in &sect;2.5.1 and it is plainly the same loop; the bottom three rows simply open up Chapter 2&rsquo;s single &ldquo;sensor&rdquo; block. And \( \ysp \) in the first row comes from somewhere concrete: it lives in a retentive register, as &sect;5.4 requires, so the setpoint survives a power cut.</span>
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th><span data-lang-th>บล็อก</span><span data-lang-en>Block</span></th>
+              <th><span data-lang-th>รับเข้า</span><span data-lang-en>Takes in</span></th>
+              <th><span data-lang-th>ความสัมพันธ์</span><span data-lang-en>Relation</span></th>
+              <th><span data-lang-th>ส่งออก</span><span data-lang-en>Puts out</span></th>
+              <th><span data-lang-th>หน่วยตัวอย่าง</span><span data-lang-en>Example units</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span data-lang-th>จุดเปรียบเทียบ</span><span data-lang-en>Comparator</span></td>
+              <td>\( \ysp \) <span data-lang-th>(จาก D100)</span><span data-lang-en>(from D100)</span>, \( \ypv \)</td>
+              <td>\( e = \ysp - \ypv \)</td>
+              <td>\( e \)</td>
+              <td><span data-lang-th>°C ลบ °C ได้ °C</span><span data-lang-en>°C minus °C gives °C</span></td>
+            </tr>
+            <tr>
+              <td><span data-lang-th>โปรแกรมแลดเดอร์</span><span data-lang-en>Ladder program</span></td>
+              <td>\( e \)</td>
+              <td><span data-lang-th>ตามตรรกะที่เขียน</span><span data-lang-en>whatever the logic says</span></td>
+              <td>\( u \)</td>
+              <td><span data-lang-th>°C เข้า, บิตหรือ 0&ndash;4,000 ออก</span><span data-lang-en>°C in, a bit or 0&ndash;4,000 out</span></td>
+            </tr>
+            <tr>
+              <td><span data-lang-th>โมดูลเอาต์พุต</span><span data-lang-en>Output module</span></td>
+              <td>\( u \)</td>
+              <td><span data-lang-th>เปลี่ยนรูป ไม่เปลี่ยนค่า</span><span data-lang-en>changes form, not value</span></td>
+              <td>\( u \)</td>
+              <td><span data-lang-th>ตัวเลขเข้า, 24 V หรือ mA ออก</span><span data-lang-en>a number in, 24 V or mA out</span></td>
+            </tr>
+            <tr>
+              <td><span data-lang-th>แอคชูเอเตอร์</span><span data-lang-en>Actuator</span></td>
+              <td>\( u \)</td>
+              <td>\( q = K_{\text{act}}\, u \)</td>
+              <td>\( q \)</td>
+              <td><span data-lang-th>24 V เข้า, kW ออก</span><span data-lang-en>24 V in, kW out</span></td>
+            </tr>
+            <tr>
+              <td><span data-lang-th>กระบวนการ</span><span data-lang-en>Process</span></td>
+              <td>\( q,\ d \)</td>
+              <td>\( y = K_{\text{proc}}\, q + d \)</td>
+              <td>\( y \)</td>
+              <td><span data-lang-th>kW เข้า, °C ออก</span><span data-lang-en>kW in, °C out</span></td>
+            </tr>
+            <tr>
+              <td><span data-lang-th>ทรานสมิตเตอร์</span><span data-lang-en>Transmitter</span></td>
+              <td>\( y \)</td>
+              <td>\( I = 4 + 16\,\dfrac{y - y_{\min}}{y_{\max} - y_{\min}} \)</td>
+              <td>\( I \)</td>
+              <td><span data-lang-th>°C เข้า, mA ออก</span><span data-lang-en>°C in, mA out</span></td>
+            </tr>
+            <tr>
+              <td><span data-lang-th>โมดูลอนาล็อกอินพุต</span><span data-lang-en>Analogue input module</span></td>
+              <td>\( I \)</td>
+              <td>\( x_{\text{raw}} = x_{\min} + \big( x_{\max} - x_{\min} \big) \dfrac{I - 4}{16} \)</td>
+              <td>\( x_{\text{raw}} \)</td>
+              <td><span data-lang-th>mA เข้า, ค่านับออก</span><span data-lang-en>mA in, counts out</span></td>
+            </tr>
+            <tr>
+              <td><span data-lang-th>บล็อกสเกล</span><span data-lang-en>Scaling block</span></td>
+              <td>\( x_{\text{raw}} \)</td>
+              <td><span data-lang-th>สมการ (5.2) ข้างล่าง</span><span data-lang-en>equation (5.2) below</span></td>
+              <td>\( \ypv \)</td>
+              <td><span data-lang-th>ค่านับเข้า, °C ออก</span><span data-lang-en>counts in, °C out</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        <span data-lang-th>สามแถวล่างคือสิ่งที่บทที่ 2 ยุบไว้เป็นอัตราขยายตัวเดียวชื่อ \( K_{\text{sen}} \) และบทที่ 6 เรียกว่า \( H(s) \) เมื่อกางออกมาจะเห็นว่ามันคือผลคูณของอัตราขยายสามตัวที่คนละคนเป็นผู้กำหนด</span>
+        <span data-lang-en>Those bottom three rows are what Chapter 2 folded into the single gain \( K_{\text{sen}} \), and what Chapter 6 calls \( H(s) \). Opened up, it is the product of three gains, each fixed by a different person.</span>
+      </p>
+
+      <div class="math">$$ K_{\text{tx}} = \frac{16\ \text{mA}}{y_{\max} - y_{\min}}, \qquad
+                           K_{\text{adc}} = \frac{x_{\max} - x_{\min}}{16\ \text{mA}}, \qquad
+                           K_{\text{scale}} = \frac{y_{\max} - y_{\min}}{x_{\max} - x_{\min}} $$</div>
+
+      <div class="math">$$ K_{\text{sen}} \;=\; K_{\text{tx}}\, K_{\text{adc}}\, K_{\text{scale}} \;=\; 1 $$</div>
+
+      <p>
+        <span data-lang-th>ผู้ผลิตทรานสมิตเตอร์กำหนด \( K_{\text{tx}} \) ผู้ผลิตโมดูลกำหนด \( K_{\text{adc}} \) ส่วน \( K_{\text{scale}} \) คือสิ่งเดียวที่เราพิมพ์เอง ผลคูณจะเท่ากับหนึ่งพอดี <em>ก็ต่อเมื่อ</em> เลขปลายพิสัยที่พิมพ์ลงไปตรงกับพิสัยจริงของทรานสมิตเตอร์ นี่คือเหตุผลทั้งหมดที่ต้องเปิดคู่มือก่อนพิมพ์ตัวเลข</span>
+        <span data-lang-en>The transmitter&rsquo;s maker fixes \( K_{\text{tx}} \), the module&rsquo;s maker fixes \( K_{\text{adc}} \), and \( K_{\text{scale}} \) is the only one we type ourselves. The product is exactly one <em>only if</em> the range numbers typed in match the transmitter&rsquo;s real range. That is the whole reason for opening the manual before typing.</span>
+      </p>
+
+      <div class="callout callout--warn">
+        <div class="callout__title"><i class="fa-solid fa-ruler"></i> <span data-lang-th>เลขสี่ตัวในบล็อกสเกลคือการสอบเทียบของทั้งระบบ</span><span data-lang-en>Four numbers in the scaling block are the whole system&rsquo;s calibration</span></div>
+        <p>
+          <span data-lang-th>สมมติทรานสมิตเตอร์กินช่วง 0&ndash;50 °C แต่คนเขียนโปรแกรมพิมพ์ \( y_{\max} = 60 \) ลงไป ทุกอย่างยังทำงานได้ตามปกติ ไม่มีอะไรแจ้งเตือน แต่ \( K_{\text{sen}} = 60/50 = 1.2 \) อุณหภูมิจริง 25 °C จะให้ 12 mA ให้ค่าดิบ 2,000 และหน้าจออ่านได้ 30 °C คือสูงเกินไป 20 % ตลอดกาล</span>
+          <span data-lang-en>Say the transmitter spans 0&ndash;50 °C but the programmer types \( y_{\max} = 60 \). Everything still runs and nothing raises an alarm, but \( K_{\text{sen}} = 60/50 = 1.2 \). A true 25 °C gives 12 mA, gives a raw 2,000, and the screen reads 30 °C &mdash; 20 % high, permanently.</span>
+        </p>
+        <p class="mb-0">
+          <span data-lang-th>ที่ร้ายกว่านั้นคือเมื่อนำไปปิดวงรอบ บทที่ 6 แสดงไว้แล้วว่าวงรอบไล่ตาม \( \ypv \) ไม่ใช่ \( y \) ฉะนั้นวงรอบจะทำงานได้สำเร็จตามหน้าที่ของมันทุกประการ คือกด \( \ypv \) ให้เท่ากับค่าตั้ง 30 °C พอดี ขณะที่อุณหภูมิจริงนิ่งอยู่ที่ \( \ysp / 1.2 = 25 \) °C หน้าจอจึงสวยงาม พืชจึงเย็นเกินไป และไม่มีการจูน \( K_p \) ค่าใดแก้ได้ บทที่ 6 บอกว่าการสอบเทียบสำคัญกว่าการจูน บทที่ 5 คือที่ที่ตัวเลขสอบเทียบนั้นถูกพิมพ์ลงไปจริง ๆ</span>
+          <span data-lang-en>Worse, once the loop is closed: Chapter 6 showed that a loop chases \( \ypv \), not \( y \). So the loop succeeds at exactly its job &mdash; it drives \( \ypv \) onto the 30 °C setpoint &mdash; while the real temperature sits at \( \ysp / 1.2 = 25 \) °C. The screen looks perfect, the crop is too cold, and no value of \( K_p \) fixes it. Chapter 6 said calibration beats tuning; Chapter 5 is where the calibration numbers actually get typed in.</span>
+        </p>
+      </div>
+
+      <p>
+        <span data-lang-th>บล็อกสุดท้ายของขาวัด คือบล็อกสเกล ใช้ความสัมพันธ์เชิงเส้นสองจุดต่อไปนี้ ซึ่งต้องเขียนลงใน PLC หนึ่งชุดต่อเซนเซอร์อนาล็อกหนึ่งตัว</span>
+        <span data-lang-en>The last block on the measurement path, the scaling block, is the two-point linear relation below &mdash; one copy of it in the PLC for every analogue sensor.</span>
+      </p>
+
       <div class="eq">
-        <div class="eq__body">$$ y \;=\; y_{\min} \;+\; \left( x_{\text{raw}} - x_{\min} \right)
+        <div class="eq__body">$$ \ypv \;=\; y_{\min} \;+\; \left( x_{\text{raw}} - x_{\min} \right)
                               \frac{\,y_{\max} - y_{\min}\,}{\,x_{\max} - x_{\min}\,} $$</div>
         <div class="eq__num">(5.2)</div>
       </div>
@@ -572,13 +810,14 @@
       <div class="where">
         <span data-lang-th><strong>โดยที่</strong></span><span data-lang-en><strong>where</strong></span>
         <ul>
+          <li>\( \ypv \) — <span data-lang-th>ค่าที่โปรแกรมนำไปตัดสินใจ ซึ่งคือค่าวัดตัวเดียวกับที่ใช้ตั้งแต่บทที่ 1 ไม่ใช่ปริมาณจริง \( y \)</span><span data-lang-en>the value the program decides from &mdash; the same process variable used since Chapter 1, not the true quantity \( y \)</span></li>
           <li>\( x_{\text{raw}} \) — <span data-lang-th>ค่าดิบที่อ่านได้จากโมดูล</span><span data-lang-en>the raw count read from the module</span></li>
           <li>\( x_{\min}, x_{\max} \) — <span data-lang-th>ค่าดิบที่ปลายล่างและปลายบนของพิสัย เช่น 0 ถึง 27,648 ของ Siemens หรือ 0 ถึง 4,000 ของ Delta</span><span data-lang-en>the raw counts at each end of the range, say 0–27,648 on Siemens or 0–4,000 on Delta</span></li>
-          <li>\( y_{\min}, y_{\max} \) — <span data-lang-th>ค่าทางวิศวกรรมที่ปลายทั้งสองของพิสัยเซนเซอร์</span><span data-lang-en>the engineering values at the two ends of the sensor&rsquo;s range</span></li>
+          <li>\( y_{\min}, y_{\max} \) — <span data-lang-th>ค่าทางวิศวกรรมที่ปลายทั้งสองของพิสัยทรานสมิตเตอร์ สองค่านี้คือการสอบเทียบของทั้งห่วงโซ่ พิมพ์ผิดเมื่อใดก็คลาดเคลื่อนถาวรเมื่อนั้น</span><span data-lang-en>the engineering values at the two ends of the <em>transmitter&rsquo;s</em> range; these two numbers are the calibration of the whole chain, and a typo in either is a permanent error</span></li>
         </ul>
       </div>
 
-      <h3><span data-lang-th>5.5.1 กับดักการหารจำนวนเต็ม</span><span data-lang-en>5.5.1 The integer-division trap</span></h3>
+      <h3><span data-lang-th>5.5.2 กับดักการหารจำนวนเต็ม</span><span data-lang-en>5.5.2 The integer-division trap</span></h3>
 
       <p>
         <span data-lang-th>คำสั่งคณิตศาสตร์ของ PLC ส่วนใหญ่ทำงานกับจำนวนเต็ม การหารจะ <em>ตัดเศษทิ้ง</em> ไม่ใช่ปัดเศษ ลำดับของการคูณและหารจึงเปลี่ยนคำตอบได้อย่างมาก</span>
@@ -592,7 +831,7 @@
           <span data-lang-en>A 4–20 mA transmitter spans 0–50 °C into a module reading 0–4,000 raw. At one moment the raw value is 1,640. Find the temperature, and write it as an instruction order safe from truncation.</span>
         </p>
         <div class="eq">
-          <div class="eq__body">$$ y \;=\; 0 + 1640 \times \frac{50 - 0}{4000 - 0} \;=\; \frac{1640 \times 50}{4000} \;=\; 20.5\ ^\circ\text{C} $$</div>
+          <div class="eq__body">$$ \ypv \;=\; 0 + 1640 \times \frac{50 - 0}{4000 - 0} \;=\; \frac{1640 \times 50}{4000} \;=\; 20.5\ ^\circ\text{C} $$</div>
           <div class="eq__num">(5.3)</div>
         </div>
         <p>
@@ -672,7 +911,10 @@
             <text class="dg-text-sm" id="s8-bad2" x="599" y="264" text-anchor="middle">MUL D21 500 → D12</text>
           </svg>
 
-          <span class="fig-label fig-label--muted" style="left:50.0%;top:12%">\( x_{\text{raw}} \)</span>
+          <span class="fig-label fig-label--muted" style="left:11.5%;top:12%">\( y \)</span>
+          <span class="fig-label fig-label--muted" style="left:33.6%;top:12%">\( I \)</span>
+          <span class="fig-label fig-label--muted" style="left:55.7%;top:12%">\( x_{\text{raw}} \)</span>
+          <span class="fig-label fig-label--muted" style="left:79.5%;top:12%">\( \ypv \)</span>
         </div>
 
         <div class="anim__controls">
@@ -688,8 +930,8 @@
 
         <figcaption>
           <b><span data-lang-th>แอนิเมชัน 5.2</span><span data-lang-en>Animation 5.2</span></b>
-          <span data-lang-th> เลื่อนอุณหภูมิจริงแล้วดูค่าวิ่งไปตามห่วงโซ่: องศา → มิลลิแอมป์ → ค่าดิบ → ค่าที่สเกลแล้ว กล่องล่างซ้ายคือลำดับคำสั่งที่ถูกต้อง ส่วนกล่องล่างขวาคือลำดับที่หารก่อน สังเกตว่าผลลัพธ์ของฝั่งขวาเป็นศูนย์เกือบตลอดช่วง และกระโดดเป็นขั้นหยาบ ๆ เมื่ออุณหภูมิสูงพอ นี่คือกับดักการตัดเศษของจำนวนเต็มที่สมการ (5.3) เตือนไว้</span>
-          <span data-lang-en> Move the true temperature and watch the value travel the chain: degrees → milliamps → raw count → scaled value. The lower-left box is the correct instruction order; the lower-right divides first. Notice that the right-hand result is zero over most of the range and then jumps in coarse steps once the temperature is high enough — the integer truncation trap that equation (5.3) warns about.</span>
+          <span data-lang-th> เลื่อนอุณหภูมิจริงแล้วดูค่าวิ่งไปตามห่วงโซ่แถวล่างของรูปที่ 5.2 ทีละขั้น คือ \( y \to I \to x_{\text{raw}} \to \ypv \) หรือ องศา → มิลลิแอมป์ → ค่าดิบ → ค่าที่สเกลแล้ว กล่องล่างซ้ายคือลำดับคำสั่งที่ถูกต้อง ส่วนกล่องล่างขวาคือลำดับที่หารก่อน สังเกตว่าผลลัพธ์ของฝั่งขวาเป็นศูนย์เกือบตลอดช่วง และกระโดดเป็นขั้นหยาบ ๆ เมื่ออุณหภูมิสูงพอ นี่คือกับดักการตัดเศษของจำนวนเต็มที่สมการ (5.3) เตือนไว้</span>
+          <span data-lang-en> Move the true temperature and watch the value travel the bottom row of Figure 5.2 one stage at a time, \( y \to I \to x_{\text{raw}} \to \ypv \): degrees → milliamps → raw count → scaled value. The lower-left box is the correct instruction order; the lower-right divides first. Notice that the right-hand result is zero over most of the range and then jumps in coarse steps once the temperature is high enough — the integer truncation trap that equation (5.3) warns about.</span>
         </figcaption>
       </figure>
 
@@ -707,8 +949,13 @@
       <h2><span data-lang-th>5.6 การเปรียบเทียบและการตัดสินใจจากค่าตัวเลข</span><span data-lang-en>5.6 Comparison, and deciding from a number</span></h2>
 
       <p>
-        <span data-lang-th>เมื่อมีค่าที่สเกลแล้วในรีจิสเตอร์ ขั้นถัดไปคือเอาไปตัดสินใจ คำสั่งเปรียบเทียบจะคืนค่าเป็นบิต ซึ่งนำไปใช้เป็นหน้าสัมผัสในแลดเดอร์ได้ตามปกติ</span>
-        <span data-lang-en>With a scaled value in a register, the next step is to decide from it. Comparison instructions return a bit, which is then used as an ordinary ladder contact.</span>
+        <span data-lang-th>เมื่อมี \( \ypv \) อยู่ในรีจิสเตอร์แล้ว ขั้นถัดไปคือเอาไปตัดสินใจ คำสั่งเปรียบเทียบจะคืนค่าเป็นบิต ซึ่งนำไปใช้เป็นหน้าสัมผัสในแลดเดอร์ได้ตามปกติ และบิตนั้นก็คือ \( u \) ในรูปที่ 5.2 นั่นเอง หัวข้อนี้จึงเป็นตัวควบคุมตัวแรกที่เราเขียนเองได้จริง เพียงแต่เป็นตัวควบคุมที่หยาบที่สุดเท่าที่จะหยาบได้</span>
+        <span data-lang-en>With \( \ypv \) in a register, the next step is to decide from it. Comparison instructions return a bit, which is then used as an ordinary ladder contact &mdash; and that bit is exactly the \( u \) of Figure 5.2. So this section is the first controller we can actually write, albeit the crudest one there is.</span>
+      </p>
+
+      <p>
+        <span data-lang-th>ข้อสังเกตที่คุ้มแก่การจำ คำสั่ง <code>&gt;</code> ไม่ได้บอกว่า \( e = \ysp - \ypv \) มีค่าเท่าใด มันบอกเพียง <em>เครื่องหมาย</em> ของ \( e \) เท่านั้น ข้อมูลเรื่องขนาดของความคลาดเคลื่อนถูกทิ้งไปทั้งหมดในบรรทัดเดียว นั่นคือเหตุผลที่การควบคุมแบบเปิด–ปิดแกว่งเสมอและไม่มีวันนิ่ง ตามที่หัวข้อ 7.2 จะวิเคราะห์เชิงปริมาณ ส่วนการเอา <em>ขนาด</em> ของ \( e \) กลับมาใช้คือจุดเริ่มต้นของตัวควบคุม P ในหัวข้อ 7.3</span>
+        <span data-lang-en>One observation worth keeping: a <code>&gt;</code> instruction does not tell us how large \( e = \ysp - \ypv \) is. It reports only the <em>sign</em> of \( e \); the whole magnitude of the error is discarded in that one rung. That is why on&ndash;off control always cycles and never settles, as &sect;7.2 works out quantitatively, and putting the <em>magnitude</em> of \( e \) back to work is where the P controller of &sect;7.3 begins.</span>
       </p>
 
       <div class="table-wrap">
@@ -741,6 +988,10 @@
                                 T_{\text{on}} - T_{\text{off}} = \Delta_{\text{db}} > 0 $$</div>
           <div class="eq__num">(5.4)</div>
         </div>
+        <p>
+          <span data-lang-th>และ \( T \) ที่นำมาเปรียบเทียบคือ \( \ypv \) ไม่ใช่อุณหภูมิจริง สัญญาณรบกวนบนขาวัดเพียงไม่กี่ส่วนสิบองศาก็ทำให้กระพริบได้เหมือนกัน ทั้งที่อุณหภูมิจริงนิ่งสนิท อาการกระพริบจึงมีสองต้นเหตุและมีสองวิธีแก้ที่ต่างกัน คือกรองสัญญาณตามบทที่ 3 ถ้าต้นเหตุคือสัญญาณรบกวน และใส่แถบตายถ้าต้นเหตุคือกระบวนการตอบกลับมาเร็ว ใส่แถบตายกว้าง ๆ เพื่อกลบสัญญาณรบกวนคือการแก้ผิดจุด เพราะต้องแลกด้วยการแกว่งของอุณหภูมิจริงโดยไม่จำเป็น</span>
+          <span data-lang-en>And the \( T \) being compared is \( \ypv \), not the real temperature. A few tenths of a degree of noise on the measurement path makes the output chatter just as well, while the real temperature sits perfectly still. Chatter therefore has two causes and two different fixes: filter the signal, as in Chapter 3, if the cause is noise; widen the deadband if the cause is a process that answers back quickly. Widening the deadband to smother noise is the wrong fix, since it pays for quiet with a real temperature swing that was never needed.</span>
+        </p>
         <p class="mb-0">
           <span data-lang-th>เช่น เปิดที่ 32 °C และปิดที่ 30 °C ได้แถบตาย 2 °C ซึ่งนี่คือการ <em>จงใจใส่ฮิสเทอรีซิส</em> ตามที่กล่าวไว้ในบทที่ 3 และจะวิเคราะห์เชิงปริมาณในบทที่ 7</span>
           <span data-lang-en>Start at 32 °C and stop at 30 °C gives a 2 °C deadband — the <em>deliberate hysteresis</em> mentioned in Chapter 3, analysed quantitatively in Chapter 7.</span>
@@ -853,6 +1104,7 @@
           <ul class="checklist">
             <li><span data-lang-th>ลำดับการตรวจสอบ 4–6 ขั้น เรียงจากสาเหตุที่น่าจะเป็นมากที่สุด พร้อมเหตุผลของลำดับ</span><span data-lang-en>A checking order of four to six steps, most likely cause first, with the reasoning for that order.</span></li>
             <li><span data-lang-th>สิ่งที่ต้องวัดในแต่ละขั้น และค่าที่คาดว่าจะเห็นถ้าสมมติฐานนั้นถูก</span><span data-lang-en>What to measure at each step, and the reading expected if that hypothesis is right.</span></li>
+            <li><span data-lang-th>ชี้บนรูปที่ 5.2 ว่าอาการของกลุ่มตัวเองเกิดขึ้นที่บล็อกใด และสัญญาณตัวแรกในห่วงโซ่ที่ผิดคือตัวไหน</span><span data-lang-en>A mark on Figure 5.2 showing which block your group&rsquo;s symptom lives in, and which signal in the chain is the first one to be wrong.</span></li>
             <li><span data-lang-th>ข้อเสนอการแก้ไขถาวร ไม่ใช่เพียงทำให้กลับมาใช้งานได้</span><span data-lang-en>A permanent fix, not merely a way to get it running again.</span></li>
           </ul>
         </div>
@@ -872,6 +1124,7 @@
         <li><span data-lang-th>ชื่อสัญลักษณ์ที่ดีบอก <em>สถานะของบิต</em> ไม่ใช่ชื่ออุปกรณ์ เช่น <code>ES_OK</code> ไม่ใช่ <code>E_STOP</code></span><span data-lang-en>A good symbol states the <em>bit&rsquo;s condition</em>, not the device: <code>ES_OK</code>, not <code>E_STOP</code>.</span></li>
         <li><span data-lang-th>รีจิสเตอร์ 16 บิตล้นที่ 32,767 โดยไม่มีสัญญาณเตือน ค่าสะสมจึงต้องใช้ 32 บิต</span><span data-lang-en>A 16-bit register overflows silently at 32,767, so accumulated totals need 32 bits.</span></li>
         <li><span data-lang-th>ค่าตั้งและยอดสะสมควรเป็น retentive แต่สถานะขั้นของลำดับต้องไม่เป็น เพื่อให้เริ่มใหม่อย่างปลอดภัยเสมอ</span><span data-lang-en>Setpoints and totals should be retentive; a sequence&rsquo;s step must not be, so restarts are always safe.</span></li>
+        <li><span data-lang-th>อัตราขยายของขาวัดคือผลคูณของทรานสมิตเตอร์ โมดูล และบล็อกสเกล ซึ่งต้องได้หนึ่งพอดี ถ้าไม่ใช่ หน้าจอจะตรงกับค่าตั้งขณะที่ปริมาณจริงไม่ตรง และไม่มีการจูนใดแก้ได้</span><span data-lang-en>The measurement path&rsquo;s gain is the transmitter times the module times the scaling block, and must come to exactly one. If it does not, the screen agrees with the setpoint while the real quantity does not, and no amount of tuning will fix it.</span></li>
         <li><span data-lang-th>การสเกลใช้สมการ (5.2) และต้อง <strong>คูณก่อนหาร</strong> เสมอ เพราะการหารจำนวนเต็มตัดเศษทิ้ง</span><span data-lang-en>Scaling follows equation (5.2) and must always <strong>multiply before dividing</strong>, since integer division truncates.</span></li>
         <li><span data-lang-th>การเปรียบเทียบด้วยเกณฑ์เดียวทั้งเปิดและปิดทำให้เอาต์พุตกระพริบ ต้องใส่แถบตายตามสมการ (5.4)</span><span data-lang-en>One threshold for both on and off makes an output chatter; add the deadband of equation (5.4).</span></li>
       </ul>
@@ -897,6 +1150,14 @@
         <div class="deflist__item">
           <div class="deflist__term">Scaling</div>
           <div class="deflist__def"><span data-lang-th>การแปลงค่าดิบจาก ADC เป็นหน่วยทางวิศวกรรมด้วยความสัมพันธ์เชิงเส้นสองจุด</span><span data-lang-en>Converting a raw ADC count into engineering units through a two-point linear relation</span></div>
+        </div>
+        <div class="deflist__item">
+          <div class="deflist__term">Raw count \( x_{\text{raw}} \)</div>
+          <div class="deflist__def"><span data-lang-th>ตัวเลขที่ ADC ส่งออกมา บอกเพียงตำแหน่งของสัญญาณในพิสัยของโมดูล ยังไม่มีหน่วยทางวิศวกรรมติดมาด้วย</span><span data-lang-en>The number the ADC puts out: it says only where the signal sits in the module&rsquo;s range, and carries no engineering unit yet</span></div>
+        </div>
+        <div class="deflist__item">
+          <div class="deflist__term">Process variable \( \ypv \)</div>
+          <div class="deflist__def"><span data-lang-th>ค่าที่สเกลแล้วในรีจิสเตอร์ ซึ่งเป็นสิ่งเดียวที่โปรแกรมรู้เกี่ยวกับโลกภายนอก ไม่ใช่ปริมาณจริง \( y \)</span><span data-lang-en>The scaled value in the register &mdash; the only thing the program knows about the outside world, and not the true quantity \( y \)</span></div>
         </div>
         <div class="deflist__item">
           <div class="deflist__term">Deadband</div>

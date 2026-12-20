@@ -130,8 +130,11 @@ document.addEventListener('DOMContentLoaded', function () {
       c.bad2.textContent = 'MUL ' + Math.floor(raw / c.RAW_FS) + ' 500 → ' + bad;
 
       var thai = !(window.AMR && window.AMR.getLang() === 'en');
-      c.say(thai ? 'ถูกต้อง' : 'correct', c.fmt(good / 10, 1) + ' °C');
-      c.say(thai ? 'หารก่อน' : 'divide-first', c.fmt(bad / 10, 1) + ' °C');
+      /* The readout names the value, not just the instruction order: what the
+         chain delivers is y_pv, the number the rest of the program decides
+         from. Plain text here, since the readout carries no LaTeX. */
+      c.say(thai ? 'y_pv คูณก่อน' : 'y_pv multiply-first', c.fmt(good / 10, 1) + ' °C');
+      c.say(thai ? 'y_pv หารก่อน' : 'y_pv divide-first', c.fmt(bad / 10, 1) + ' °C');
       c.say(thai ? 'คลาดเคลื่อน' : 'error', c.fmt(Math.abs(good - bad) / 10, 1) + ' °C');
     }
   });

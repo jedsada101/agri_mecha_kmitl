@@ -445,10 +445,14 @@
             <path d="M 300 281 L 80 281 L 80 241" class="dg-stroke" stroke-width="2" fill="none" marker-end="url(#ar2)"/>
           </svg>
           <span class="fig-label fig-label--bare" style="left:3.0%;top:21.5%">\( \ysp \)</span>
+          <span class="fig-label fig-label--bare" style="left:28.4%;top:21.3%">\( u \)</span>
+          <span class="fig-label fig-label--bare" style="left:49.8%;top:21.3%">\( q \)</span>
           <span class="fig-label fig-label--bare" style="left:60.5%;top:17.0%">\( d \)</span>
           <span class="fig-label fig-label--bare" style="left:74.0%;top:21.5%">\( y \)</span>
           <span class="fig-label fig-label--bare" style="left:3.0%;top:70.0%">\( \ysp \)</span>
           <span class="fig-label fig-label--bare" style="left:12.8%;top:65.5%">\( e \)</span>
+          <span class="fig-label fig-label--bare" style="left:31.2%;top:70.0%">\( u \)</span>
+          <span class="fig-label fig-label--bare" style="left:50.0%;top:70.0%">\( q \)</span>
           <span class="fig-label fig-label--bare" style="left:60.0%;top:55.0%">\( d \)</span>
           <span class="fig-label fig-label--bare" style="left:74.0%;top:70.0%">\( y \)</span>
           <span class="fig-label fig-label--bare" style="left:29.5%;top:93.5%">\( \ypv \)</span>
@@ -574,14 +578,207 @@
       <h2><span data-lang-th>2.5 สมการของวงรอบปิด</span><span data-lang-en>2.5 The closed-loop equations</span></h2>
 
       <p>
-        <span data-lang-th>คำอธิบายด้วยคำพูดว่า “ระบบปิดทนต่อสิ่งรบกวนได้ดีกว่า” จะมีน้ำหนักก็ต่อเมื่อเราพิสูจน์ได้ด้วยสมการ ต่อไปนี้เป็นการวิเคราะห์อย่างง่ายที่ใช้ได้ทันทีกับระบบในแอนิเมชัน 2.2</span>
-        <span data-lang-en>Saying “closed loops reject disturbances better” only carries weight once we can show it. Here is the short analysis, and it applies directly to the system in Animation 2.2.</span>
+        <span data-lang-th>คำอธิบายด้วยคำพูดว่า “ระบบปิดทนต่อสิ่งรบกวนได้ดีกว่า” จะมีน้ำหนักก็ต่อเมื่อเราพิสูจน์ได้ด้วยสมการ แต่ก่อนจะเขียนสมการได้ ต้องตอบให้ได้ก่อนว่าในวงรอบมีสัญญาณกี่เส้น แต่ละเส้นออกจากบล็อกไหนไปเข้าบล็อกไหน และมีหน่วยเป็นอะไร หัวข้อนี้จึงเดินตามสัญญาณทีละเส้นให้ครบก่อน แล้วค่อยแทนค่าลงในสมการ ทุกอย่างในหัวข้อนี้ใช้ได้ทันทีกับระบบในแอนิเมชัน 2.2</span>
+        <span data-lang-en>Saying “closed loops reject disturbances better” only carries weight once we can show it. But before any algebra we have to answer how many signals the loop actually carries, which block each one leaves and which it enters, and what units it is in. So this section walks the signals first and substitutes afterwards. Everything here applies directly to the system in Animation 2.2.</span>
       </p>
 
-      <h3><span data-lang-th>2.5.1 ระบบเปิด</span><span data-lang-en>2.5.1 The open loop</span></h3>
+      <h3><span data-lang-th>2.5.1 เดินตามสัญญาณให้ครบวงรอบ</span><span data-lang-en>2.5.1 Walking the signals around the loop</span></h3>
+
       <p>
-        <span data-lang-th>ให้กระบวนการมีอัตราขยายสถานะคงตัว \( K \) และให้สิ่งรบกวนบวกเข้าที่ผลลัพธ์โดยตรง ระบบเปิดสั่งค่าคงที่ \( u = u_0 \) ที่คำนวณไว้ตอนสอบเทียบ ดังนั้น</span>
-        <span data-lang-en>Let the process have steady-state gain \( K \) and let the disturbance add directly at the output. An open loop issues a fixed command \( u = u_0 \) computed during calibration, so</span>
+        <span data-lang-th>ความเข้าใจผิดที่พบบ่อยที่สุดคือการมองวงรอบเป็นลูกศรเส้นเดียวว่า “ตัวควบคุมสั่งกระบวนการ” ความจริงแล้วระหว่างทางสัญญาณเปลี่ยนหน่วยอย่างน้อยสองครั้ง ตัวควบคุมไม่ได้ปล่อยความร้อนออกมา มันปล่อยออกมาแค่ <strong>คำสั่ง</strong> \( u \) ซึ่งเป็นตัวเลขหรือสัญญาณไฟฟ้า เช่น 0–100 % หรือ 4–20 mA ผู้ที่แปลงคำสั่งนั้นให้เป็นปริมาณทางกายภาพคือ <strong>แอคชูเอเตอร์</strong> ได้ออกมาเป็น \( q \) เช่น กิโลวัตต์ของความร้อนหรือลิตรต่อนาทีของน้ำ แล้ว <strong>กระบวนการ</strong> จึงเปลี่ยน \( q \) ต่อไปเป็นผลลัพธ์ \( y \) อีกทอดหนึ่ง</span>
+        <span data-lang-en>The commonest misreading is to picture the loop as a single arrow labelled “controller drives process”. In truth the signal changes units at least twice on the way. The controller does not emit heat; it emits a <strong>command</strong> \( u \), a number or an electrical signal such as 0–100 % or 4–20 mA. What converts that command into a physical quantity is the <strong>actuator</strong>, whose output \( q \) is in kilowatts of heat or litres per minute of water. Only then does the <strong>process</strong> turn \( q \) into the output \( y \).</span>
+      </p>
+
+      <p>
+        <span data-lang-th>การแยกลูกศรสองเส้นนี้ออกจากกันไม่ใช่เรื่องพิธีการ เพราะเวลาเครื่องจริงทำงานผิดพลาด คำถามแรกที่ต้องตอบคือ “คำสั่งที่ส่งออกไปถูกต้องหรือไม่” กับ “แอคชูเอเตอร์ทำตามคำสั่งนั้นจริงหรือไม่” ทั้งสองเป็นคนละอาการและคนละวิธีแก้ ถ้าในแผนภาพมีลูกศรเส้นเดียว เราจะไม่มีที่ให้ชี้ว่าปัญหาอยู่ตรงไหน</span>
+        <span data-lang-en>Keeping those two arrows apart is not ceremony. When a real machine misbehaves the first two questions are “was the command correct?” and “did the actuator actually obey it?” — different symptoms with different fixes. With a single arrow on the diagram there is nowhere to point.</span>
+      </p>
+
+      <figure class="figure">
+        <div class="fig-stage">
+          <svg viewBox="0 0 880 340" role="img" aria-labelledby="fig22-title">
+            <title id="fig22-title">Every signal and every gain around the open loop and the closed loop</title>
+            <defs>
+              <marker id="ar22" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" class="dg-arrow"/>
+              </marker>
+            </defs>
+
+            <!-- ============ open loop ============ -->
+            <text class="dg-text-b" x="26" y="34" data-lang-th>ระบบเปิด — ไม่มีข่าวจากผลลัพธ์กลับมาเลย</text>
+            <text class="dg-text-b" x="26" y="34" data-lang-en>Open loop — no news of the output ever comes back</text>
+
+            <line x1="24" y1="90" x2="72" y2="90" class="dg-stroke" stroke-width="2" marker-end="url(#ar22)"/>
+
+            <rect x="74" y="60" width="136" height="60" rx="9" class="dg-fill-green dg-stroke-green" stroke-width="2"/>
+            <text class="dg-text" x="142" y="84" text-anchor="middle" data-lang-th>ตัวควบคุม</text>
+            <text class="dg-text" x="142" y="84" text-anchor="middle" data-lang-en>Controller</text>
+            <text class="dg-text-sm" x="142" y="104" text-anchor="middle" data-lang-th>(ตารางสอบเทียบ)</text>
+            <text class="dg-text-sm" x="142" y="104" text-anchor="middle" data-lang-en>(calibration table)</text>
+
+            <line x1="210" y1="90" x2="262" y2="90" class="dg-stroke" stroke-width="2" marker-end="url(#ar22)"/>
+
+            <rect x="264" y="60" width="120" height="60" rx="9" class="dg-fill-gold dg-stroke-gold" stroke-width="2"/>
+            <text class="dg-text" x="324" y="84" text-anchor="middle" data-lang-th>แอคชูเอเตอร์</text>
+            <text class="dg-text" x="324" y="84" text-anchor="middle" data-lang-en>Actuator</text>
+
+            <line x1="384" y1="90" x2="436" y2="90" class="dg-stroke" stroke-width="2" marker-end="url(#ar22)"/>
+
+            <rect x="438" y="60" width="120" height="60" rx="9" class="dg-fill-soft dg-stroke" stroke-width="2"/>
+            <text class="dg-text" x="498" y="84" text-anchor="middle" data-lang-th>กระบวนการ</text>
+            <text class="dg-text" x="498" y="84" text-anchor="middle" data-lang-en>Process</text>
+
+            <line x1="558" y1="90" x2="648" y2="90" class="dg-stroke" stroke-width="2" marker-end="url(#ar22)"/>
+            <line x1="498" y1="26" x2="498" y2="56" class="dg-stroke" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ar22)"/>
+
+            <text class="dg-text-sm" x="664" y="118" data-lang-th>ไม่มีเส้นป้อนกลับ</text>
+            <text class="dg-text-sm" x="664" y="118" data-lang-en>no feedback path</text>
+
+            <!-- ============ closed loop ============ -->
+            <text class="dg-text-b" x="26" y="190" data-lang-th>ระบบปิด — เซนเซอร์ส่งข่าวกลับมาทุกรอบการสแกน</text>
+            <text class="dg-text-b" x="26" y="190" data-lang-en>Closed loop — the sensor reports back every scan</text>
+
+            <line x1="24" y1="248" x2="56" y2="248" class="dg-stroke" stroke-width="2" marker-end="url(#ar22)"/>
+
+            <circle cx="76" cy="248" r="17" class="dg-fill-surface dg-stroke" stroke-width="2"/>
+            <text class="dg-text" x="76" y="253" text-anchor="middle">Σ</text>
+            <text class="dg-text-sm" x="54" y="232">+</text>
+            <text class="dg-text-sm" x="68" y="286">−</text>
+
+            <line x1="93" y1="248" x2="126" y2="248" class="dg-stroke" stroke-width="2" marker-end="url(#ar22)"/>
+
+            <rect x="128" y="218" width="112" height="60" rx="9" class="dg-fill-green dg-stroke-green" stroke-width="2"/>
+            <text class="dg-text" x="184" y="242" text-anchor="middle" data-lang-th>ตัวควบคุม</text>
+            <text class="dg-text" x="184" y="242" text-anchor="middle" data-lang-en>Controller</text>
+
+            <line x1="240" y1="248" x2="282" y2="248" class="dg-stroke" stroke-width="2" marker-end="url(#ar22)"/>
+
+            <rect x="284" y="218" width="112" height="60" rx="9" class="dg-fill-gold dg-stroke-gold" stroke-width="2"/>
+            <text class="dg-text" x="340" y="242" text-anchor="middle" data-lang-th>แอคชูเอเตอร์</text>
+            <text class="dg-text" x="340" y="242" text-anchor="middle" data-lang-en>Actuator</text>
+
+            <line x1="396" y1="248" x2="438" y2="248" class="dg-stroke" stroke-width="2" marker-end="url(#ar22)"/>
+
+            <rect x="440" y="218" width="120" height="60" rx="9" class="dg-fill-soft dg-stroke" stroke-width="2"/>
+            <text class="dg-text" x="500" y="242" text-anchor="middle" data-lang-th>กระบวนการ</text>
+            <text class="dg-text" x="500" y="242" text-anchor="middle" data-lang-en>Process</text>
+
+            <line x1="560" y1="248" x2="648" y2="248" class="dg-stroke" stroke-width="2" marker-end="url(#ar22)"/>
+            <line x1="500" y1="184" x2="500" y2="214" class="dg-stroke" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ar22)"/>
+
+            <rect x="296" y="296" width="150" height="28" rx="8" class="dg-fill-sky dg-stroke" stroke-width="2"/>
+            <text class="dg-text-sm" x="371" y="314" text-anchor="middle" data-lang-th>เซนเซอร์ (สมมติว่าสมบูรณ์แบบ)</text>
+            <text class="dg-text-sm" x="371" y="314" text-anchor="middle" data-lang-en>Sensor (assumed perfect)</text>
+
+            <path d="M 620 248 L 620 310 L 448 310" class="dg-stroke" stroke-width="2" fill="none" marker-end="url(#ar22)"/>
+            <path d="M 296 310 L 76 310 L 76 267" class="dg-stroke" stroke-width="2" fill="none" marker-end="url(#ar22)"/>
+          </svg>
+
+          <!-- open loop: signals -->
+          <span class="fig-label fig-label--bare" style="left:2.7%;top:21.8%">\( \ysp \)</span>
+          <span class="fig-label fig-label--bare" style="left:26.8%;top:21.8%">\( u_0 \)</span>
+          <span class="fig-label fig-label--bare" style="left:46.6%;top:21.8%">\( q \)</span>
+          <span class="fig-label fig-label--bare" style="left:68.2%;top:21.8%">\( y \)</span>
+          <span class="fig-label fig-label--bare" style="left:56.6%;top:5.3%">\( d \)</span>
+          <!-- open loop: gains -->
+          <span class="fig-label fig-label--bare" style="left:36.8%;top:30.6%">\( K_{\text{act}} \)</span>
+          <span class="fig-label fig-label--bare" style="left:56.6%;top:30.6%">\( K_{\text{proc}} \)</span>
+
+          <!-- closed loop: signals -->
+          <span class="fig-label fig-label--bare" style="left:2.7%;top:68.2%">\( \ysp \)</span>
+          <span class="fig-label fig-label--bare" style="left:12.5%;top:68.2%">\( e \)</span>
+          <span class="fig-label fig-label--bare" style="left:29.7%;top:68.2%">\( u \)</span>
+          <span class="fig-label fig-label--bare" style="left:47.4%;top:68.2%">\( q \)</span>
+          <span class="fig-label fig-label--bare" style="left:68.2%;top:68.2%">\( y \)</span>
+          <span class="fig-label fig-label--bare" style="left:56.8%;top:50.6%">\( d \)</span>
+          <span class="fig-label fig-label--bare" style="left:21.6%;top:91.2%">\( \ypv \)</span>
+          <!-- closed loop: gains -->
+          <span class="fig-label fig-label--bare" style="left:20.9%;top:77.1%">\( K_p \)</span>
+          <span class="fig-label fig-label--bare" style="left:38.6%;top:77.1%">\( K_{\text{act}} \)</span>
+          <span class="fig-label fig-label--bare" style="left:56.8%;top:77.1%">\( K_{\text{proc}} \)</span>
+        </div>
+        <figcaption>
+          <b><span data-lang-th>รูปที่ 2.2</span><span data-lang-en>Figure 2.2</span></b>
+          <span data-lang-th> วงรอบเดียวกับรูปที่ 2.1 แต่ติดป้ายครบทุกเส้นและทุกอัตราขยาย สังเกตว่าคำสั่ง \( u \) กับปริมาณที่ส่งเข้ากระบวนการจริง \( q \) เป็นคนละเส้นและคนละหน่วย และขากลับของระบบปิดก็เป็นอีกเส้นหนึ่งคือ \( \ypv \) ที่ออกจากเซนเซอร์ ไม่ใช่ \( y \) ที่ออกจากกระบวนการ ตลอดหัวข้อ 2.5 สมมติว่าเซนเซอร์สมบูรณ์แบบ จึงมี \( \ypv = y \) พอดี</span>
+          <span data-lang-en> The same loop as Figure 2.1, now with every arrow and every gain named. Note that the command \( u \) and the quantity actually delivered to the process \( q \) are different arrows in different units, and that the return leg of the closed loop is a third signal, \( \ypv \), leaving the <em>sensor</em> — not \( y \), which leaves the process. Throughout §2.5 the sensor is assumed perfect, so \( \ypv = y \) exactly.</span>
+        </figcaption>
+      </figure>
+
+      <p>
+        <span data-lang-th>ขากลับก็มีการแปลงหน่วยเช่นกัน กระบวนการให้ผลลัพธ์จริงออกมาเป็น \( y \) แต่จุดเปรียบเทียบไม่เคยเห็น \( y \) โดยตรง มันเห็นเฉพาะสิ่งที่เซนเซอร์รายงานกลับมา คือ \( \ypv \) ในบทนี้เราสมมติว่าเซนเซอร์สมบูรณ์แบบ จึงให้ \( K_{\text{sen}} = 1 \) และ \( \ypv = y \) พอดี แต่ข้อสมมตินี้มีราคาที่ต้องจ่าย เพราะเซนเซอร์จริงมีออฟเซ็ต มีสัญญาณรบกวน และตอบสนองช้ากว่ากระบวนการเสมอ ซึ่งเป็นเนื้อหาของบทที่ 3 ทั้งบท</span>
+        <span data-lang-en>The return leg converts units too. The process yields a true output \( y \), but the comparator never sees \( y \) directly — it sees only what the sensor reports, \( \ypv \). In this chapter the sensor is taken to be perfect, so \( K_{\text{sen}} = 1 \) and \( \ypv = y \) exactly. That assumption is not free: real sensors carry an offset, carry noise, and always respond more slowly than the process. Chapter 3 is about paying that bill.</span>
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th><span data-lang-th>บล็อก</span><span data-lang-en>Block</span></th>
+              <th><span data-lang-th>รับเข้า</span><span data-lang-en>Takes in</span></th>
+              <th><span data-lang-th>ความสัมพันธ์</span><span data-lang-en>Relation</span></th>
+              <th><span data-lang-th>ส่งออก</span><span data-lang-en>Puts out</span></th>
+              <th><span data-lang-th>หน่วยตัวอย่าง (โรงเรือน)</span><span data-lang-en>Example units (greenhouse)</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span data-lang-th>จุดเปรียบเทียบ</span><span data-lang-en>Comparator</span></td>
+              <td>\( \ysp,\ \ypv \)</td>
+              <td>\( e = \ysp - \ypv \)</td>
+              <td>\( e \)</td>
+              <td><span data-lang-th>°C ลบ °C ได้ °C</span><span data-lang-en>°C minus °C gives °C</span></td>
+            </tr>
+            <tr>
+              <td><span data-lang-th>ตัวควบคุม</span><span data-lang-en>Controller</span></td>
+              <td>\( e \)</td>
+              <td>\( u = K_p\, e \)</td>
+              <td>\( u \)</td>
+              <td><span data-lang-th>°C เข้า, % ออก</span><span data-lang-en>°C in, % out</span></td>
+            </tr>
+            <tr>
+              <td><span data-lang-th>แอคชูเอเตอร์</span><span data-lang-en>Actuator</span></td>
+              <td>\( u \)</td>
+              <td>\( q = K_{\text{act}}\, u \)</td>
+              <td>\( q \)</td>
+              <td><span data-lang-th>% เข้า, kW ออก</span><span data-lang-en>% in, kW out</span></td>
+            </tr>
+            <tr>
+              <td><span data-lang-th>กระบวนการ</span><span data-lang-en>Process</span></td>
+              <td>\( q,\ d \)</td>
+              <td>\( y = K_{\text{proc}}\, q + d \)</td>
+              <td>\( y \)</td>
+              <td><span data-lang-th>kW เข้า, °C ออก</span><span data-lang-en>kW in, °C out</span></td>
+            </tr>
+            <tr>
+              <td><span data-lang-th>เซนเซอร์</span><span data-lang-en>Sensor</span></td>
+              <td>\( y \)</td>
+              <td>\( \ypv = K_{\text{sen}}\, y \)</td>
+              <td>\( \ypv \)</td>
+              <td><span data-lang-th>°C เข้า, °C ออก (\( K_{\text{sen}} = 1 \))</span><span data-lang-en>°C in, °C out (\( K_{\text{sen}} = 1 \))</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        <span data-lang-th>แอคชูเอเตอร์กับกระบวนการอยู่ติดกันและไม่มีสัญญาณอื่นแทรกระหว่างกลาง จึงยุบรวมเป็นอัตราขยายเดียวได้ และนี่คือ \( K \) ที่จะใช้ตลอดหัวข้อนี้</span>
+        <span data-lang-en>The actuator and the process sit back to back with nothing entering in between, so they collapse into a single gain — and that is the \( K \) used for the rest of this section:</span>
+      </p>
+
+      <div class="math">$$ y \;=\; K_{\text{proc}}\big( K_{\text{act}}\, u \big) + d \;=\; \underbrace{K_{\text{act}} K_{\text{proc}}}_{\textstyle K}\; u \;+\; d $$</div>
+
+      <div class="callout callout--note">
+        <p>
+          <span data-lang-th><strong>อ่าน \( K \) ให้ถูก</strong> \( K \) ในสมการ (2.1) ถึง (2.4) ไม่ใช่อัตราขยายของกระบวนการอย่างเดียว แต่เป็นอัตราขยายรวมของ “แอคชูเอเตอร์คูณกระบวนการ” หน่วยของมันคือหน่วยของผลลัพธ์ต่อหนึ่งหน่วยคำสั่ง เช่น °C ต่อ 1 % ของกำลังฮีตเตอร์ ผลที่ตามมาในทางปฏิบัติคือ ถ้าเปลี่ยนฮีตเตอร์เป็นรุ่นที่แรงขึ้นสองเท่า \( K \) จะเพิ่มเป็นสองเท่าทันทีทั้งที่โรงเรือนยังเป็นหลังเดิม และอัตราขยายวงรอบ \( K K_p \) ก็เพิ่มตามไปด้วย ตัวควบคุมที่เคยจูนไว้ดีจึงอาจเริ่มแกว่ง</span>
+          <span data-lang-en><strong>Read \( K \) correctly.</strong> The \( K \) in equations (2.1) to (2.4) is not the process gain alone; it is actuator × process. Its units are output units per unit of command — °C per 1 % of heater power, say. The practical consequence: fit a heater twice as powerful and \( K \) doubles even though the greenhouse is unchanged, the loop gain \( K K_p \) doubles with it, and a controller that was well tuned may start to oscillate.</span>
+        </p>
+      </div>
+
+      <h3><span data-lang-th>2.5.2 ระบบเปิด</span><span data-lang-en>2.5.2 The open loop</span></h3>
+
+      <p>
+        <span data-lang-th>ระบบเปิดไม่มีเส้นป้อนกลับ ตัวควบคุมจึงไม่มีทางรู้ว่าผลลัพธ์เป็นเท่าไร มันคำนวณคำสั่งจากค่าเป้าหมายกับตารางสอบเทียบที่ทำไว้ล่วงหน้าเท่านั้น ได้ค่าคงที่ \( u = u_0 \) คำสั่งนี้ผ่านแอคชูเอเตอร์กลายเป็น \( q = K_{\text{act}} u_0 \) แล้วกระบวนการเปลี่ยน \( q \) เป็นผลลัพธ์ โดยมีสิ่งรบกวนบวกเข้าที่ผลลัพธ์โดยตรง รวมกันได้</span>
+        <span data-lang-en>An open loop has no feedback path, so the controller has no way of knowing what the output is. It computes its command from the setpoint and a calibration table prepared in advance, giving a fixed \( u = u_0 \). That command passes through the actuator as \( q = K_{\text{act}} u_0 \), and the process turns \( q \) into the output, with the disturbance adding directly at the output:</span>
       </p>
 
       <div class="eq">
@@ -590,14 +787,15 @@
       </div>
 
       <p>
-        <span data-lang-th>ผลคือ <strong>ความคลาดเคลื่อนเท่ากับขนาดของสิ่งรบกวนทั้งก้อน</strong> ไม่มีอะไรมาช่วยลดทอน และไม่ขึ้นกับว่าเราออกแบบตัวควบคุมดีแค่ไหน</span>
-        <span data-lang-en>The error is therefore <strong>the full size of the disturbance</strong>. Nothing attenuates it, and no amount of clever controller design helps.</span>
+        <span data-lang-th>ผลคือ <strong>ความคลาดเคลื่อนเท่ากับขนาดของสิ่งรบกวนทั้งก้อน</strong> ไม่มีอะไรมาช่วยลดทอน และไม่ขึ้นกับว่าเราออกแบบตัวควบคุมดีแค่ไหน จุดที่ควรสังเกตคือ \( u_0 \) ไม่ขยับเลยไม่ว่า \( d \) จะใหญ่แค่ไหน เพราะไม่มีเส้นใดนำข่าวเรื่อง \( d \) กลับมาถึงตัวควบคุม สิ่งที่หายไปจึงไม่ใช่ความฉลาดของตัวควบคุม แต่เป็น <em>ข้อมูล</em></span>
+        <span data-lang-en>The error is therefore <strong>the full size of the disturbance</strong>. Nothing attenuates it, and no amount of clever controller design helps. Note that \( u_0 \) never moves however large \( d \) grows, because no line carries news of \( d \) back to the controller. What is missing is not controller cleverness but <em>information</em>.</span>
       </p>
 
-      <h3><span data-lang-th>2.5.2 ระบบปิดที่ใช้ตัวควบคุมสัดส่วน</span><span data-lang-en>2.5.2 The closed loop with proportional control</span></h3>
+      <h3><span data-lang-th>2.5.3 ระบบปิดที่ใช้ตัวควบคุมสัดส่วน</span><span data-lang-en>2.5.3 The closed loop with proportional control</span></h3>
+
       <p>
-        <span data-lang-th>คราวนี้ให้ตัวควบคุมคำนวณคำสั่งจากความคลาดเคลื่อน \( u = K_p e \) แทนค่าลงในสมการของกระบวนการ ตลอดหัวข้อ 2.5 นี้สมมติว่าเซนเซอร์สมบูรณ์แบบ จึงมี \( \ypv = y \) และเขียนการคำนวณด้วย \( y \) ตัวเดียวได้ ส่วนราคาของข้อสมมตินี้จะได้เห็นในบทที่ 3</span>
-        <span data-lang-en>Now let the controller compute its command from the error, \( u = K_p e \), and substitute into the process equation. Throughout §2.5 the sensor is taken to be perfect, so \( \ypv = y \) and the algebra can be written in \( y \) alone; Chapter 3 is where that assumption is paid for.</span>
+        <span data-lang-th>คราวนี้ต่อเส้นป้อนกลับเข้าไป เซนเซอร์วัดผลลัพธ์แล้วรายงาน \( \ypv \) กลับมาที่จุดเปรียบเทียบ จุดเปรียบเทียบลบกันได้ \( e = \ysp - \ypv \) ตัวควบคุมสัดส่วนคูณความคลาดเคลื่อนด้วยอัตราขยายได้คำสั่ง \( u = K_p e \) แล้วคำสั่งนั้นก็เดินต่อไปตามโซ่เดิมคือ แอคชูเอเตอร์ แล้วกระบวนการ จนกลับมาเป็นผลลัพธ์อีกครั้ง เมื่อสมมติว่าเซนเซอร์สมบูรณ์แบบ (\( \ypv = y \)) และยุบแอคชูเอเตอร์กับกระบวนการเข้าเป็น \( K \) ตามที่ทำไว้ข้างต้น โซ่ทั้งเส้นก็เขียนรวมเป็นสมการเดียวได้</span>
+        <span data-lang-en>Now connect the feedback path. The sensor measures the output and reports \( \ypv \) back to the comparator, which subtracts to give \( e = \ysp - \ypv \). The proportional controller multiplies the error by its gain to give the command \( u = K_p e \), and that command walks the same chain again — actuator, then process — to become the output once more. With the sensor assumed perfect (\( \ypv = y \)) and the actuator and process collapsed into \( K \) as above, the whole chain closes into one equation:</span>
       </p>
 
       <div class="eq">
@@ -605,7 +803,10 @@
         <div class="eq__num">(2.2)</div>
       </div>
 
-      <p><span data-lang-th>จัดรูปโดยรวมพจน์ของ \( y \) ไว้ด้านเดียวกัน</span><span data-lang-en>Collecting the \( y \) terms on one side,</span></p>
+      <p>
+        <span data-lang-th>สมการ (2.2) คือจุดที่ “วงรอบ” กลายเป็นคณิตศาสตร์จริง ๆ สังเกตว่า \( y \) ปรากฏทั้งสองข้างของเครื่องหมายเท่ากับ นั่นคือความหมายของคำว่าป้อนกลับ ผลลัพธ์มีส่วนกำหนดคำสั่งที่จะไปสร้างผลลัพธ์ตัวมันเองในรอบถัดไป จัดรูปโดยรวมพจน์ของ \( y \) ไว้ด้านเดียวกัน</span>
+        <span data-lang-en>Equation (2.2) is where “a loop” becomes actual mathematics: \( y \) appears on both sides of the equals sign. That is what feedback means — the output helps set the command that will produce the output. Collecting the \( y \) terms on one side,</span>
+      </p>
 
       <div class="eq">
         <div class="eq__body">$$ y \,(1 + K K_p) \;=\; K K_p\, \ysp + d
@@ -628,7 +829,12 @@
       <div class="where">
         <span data-lang-th><strong>โดยที่</strong></span><span data-lang-en><strong>where</strong></span>
         <ul>
-          <li>\( K \) — <span data-lang-th>อัตราขยายสถานะคงตัวของกระบวนการ (เช่น °C ต่อหนึ่งหน่วยกำลังฮีตเตอร์)</span><span data-lang-en>steady-state process gain, e.g. °C per unit of heater command</span></li>
+          <li>\( u \) — <span data-lang-th>คำสั่งที่ออกจากตัวควบคุมไปยังแอคชูเอเตอร์ เป็นสัญญาณ ไม่ใช่พลังงาน (เช่น 0–100 % หรือ 4–20 mA)</span><span data-lang-en>the command leaving the controller for the actuator — a signal, not energy (0–100 %, or 4–20 mA)</span></li>
+          <li>\( q \) — <span data-lang-th>ปริมาณทางกายภาพที่แอคชูเอเตอร์ส่งเข้ากระบวนการจริง (เช่น kW ของความร้อน หรือ L/min ของน้ำ)</span><span data-lang-en>the physical quantity the actuator actually delivers into the process (kW of heat, L/min of water)</span></li>
+          <li>\( K_{\text{act}} \) — <span data-lang-th>อัตราขยายของแอคชูเอเตอร์ หน่วยของ \( q \) ต่อหนึ่งหน่วยของ \( u \)</span><span data-lang-en>actuator gain, in units of \( q \) per unit of \( u \)</span></li>
+          <li>\( K_{\text{proc}} \) — <span data-lang-th>อัตราขยายของกระบวนการ หน่วยของ \( y \) ต่อหนึ่งหน่วยของ \( q \)</span><span data-lang-en>process gain, in units of \( y \) per unit of \( q \)</span></li>
+          <li>\( K = K_{\text{act}} K_{\text{proc}} \) — <span data-lang-th>อัตราขยายสถานะคงตัวรวมจากคำสั่งถึงผลลัพธ์ (เช่น °C ต่อหนึ่งหน่วยคำสั่งฮีตเตอร์)</span><span data-lang-en>the combined steady-state gain from command to output, e.g. °C per unit of heater command</span></li>
+          <li>\( K_{\text{sen}} \) — <span data-lang-th>อัตราขยายของเซนเซอร์ ในบทนี้ให้เท่ากับ 1 จึงได้ \( \ypv = y \)</span><span data-lang-en>sensor gain, set to 1 in this chapter, so \( \ypv = y \)</span></li>
           <li>\( K_p \) — <span data-lang-th>อัตราขยายของตัวควบคุมสัดส่วน</span><span data-lang-en>proportional controller gain</span></li>
           <li>\( K K_p \) — <span data-lang-th><strong>อัตราขยายวงรอบ (loop gain)</strong> ปริมาณที่สำคัญที่สุดในสมการนี้</span><span data-lang-en>the <strong>loop gain</strong> — the single most important quantity here</span></li>
           <li>\( \dfrac{1}{1+KK_p} \) — <span data-lang-th>ฟังก์ชันความไว (sensitivity) บอกว่าสิ่งรบกวนเหลือรอดมาถึงผลลัพธ์กี่ส่วน</span><span data-lang-en>the sensitivity function: the fraction of the disturbance that survives to the output</span></li>

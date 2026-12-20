@@ -122,6 +122,7 @@
         <span data-lang-en>After completing this chapter, students will be able to:</span>
       </p>
       <ul class="objectives">
+        <li><span data-lang-th>แยกบล็อกออกจากสัญญาณในแผนภาพได้ ตั้งชื่อสัญญาณทุกเส้นในโดเมน \( s \) และอธิบายได้ว่าเซนเซอร์ที่ผิดส่งผลต่อความแม่นของวงรอบอย่างไร</span><span data-lang-en>Tell a block from a signal in a diagram, name every signal in the \( s \) domain, and explain what a miscalibrated sensor does to the accuracy of the loop</span></li>
         <li><span data-lang-th>ยุบแผนภาพบล็อกที่มีการต่ออนุกรม ขนาน และวงรอบป้อนกลับ ให้เหลือฟังก์ชันถ่ายโอนเดียว</span><span data-lang-en>Reduce a block diagram with series, parallel and feedback paths to a single transfer function.</span></li>
         <li><span data-lang-th>สร้างแบบจำลองอันดับหนึ่งของระบบเกษตรจากสมดุลพลังงานหรือสมดุลมวล</span><span data-lang-en>Build a first-order model of an agricultural system from an energy or mass balance.</span></li>
         <li><span data-lang-th>ระบุค่าคงที่เวลาและอัตราขยายจากสมการเชิงอนุพันธ์ และทำนายผลตอบสนองต่ออินพุตขั้นบันได</span><span data-lang-en>Extract the time constant and gain from a differential equation and predict the step response.</span></li>
@@ -185,6 +186,163 @@
     <!-- ---------------------------------------------------- 6.2 --------- -->
     <section id="blocks">
       <h2><span data-lang-th>6.2 พีชคณิตของแผนภาพบล็อก</span><span data-lang-en>6.2 The algebra of block diagrams</span></h2>
+
+      <h3><span data-lang-th>6.2.1 ตั้งชื่อสัญญาณให้ครบก่อน แล้วค่อยยุบ</span><span data-lang-en>6.2.1 Name every signal first, then reduce</span></h3>
+
+      <p>
+        <span data-lang-th>ก่อนจะยุบแผนภาพได้ ต้องแยกให้ออกก่อนว่าอะไรคือ <strong>บล็อก</strong> และอะไรคือ <strong>สัญญาณ</strong> กฎง่าย ๆ คือ กล่องคือการคูณ ลูกศรคือสิ่งที่ถูกคูณ \( G(s) \) จึงไม่ใช่สัญญาณ และ \( Y(s) \) ก็ไม่ใช่บล็อก นักศึกษาที่สลับสองอย่างนี้จะเขียน \( \Ysp \) ลงในกล่องหรือเขียน \( C \) ลงบนลูกศร แล้วพีชคณิตทั้งหมดจะผิดตั้งแต่บรรทัดแรก</span>
+        <span data-lang-en>Before a diagram can be reduced, <strong>block</strong> and <strong>signal</strong> must be told apart. The rule is short: a box is a multiplication, an arrow is the thing being multiplied. So \( G(s) \) is never a signal and \( Y(s) \) is never a block. Students who swap the two end up writing \( \Ysp \) inside a box or \( C \) on an arrow, and the algebra is wrong from the first line.</span>
+      </p>
+
+      <p>
+        <span data-lang-th>ตัวอักษรทุกตัวบนลูกศรเป็นตัวพิมพ์ใหญ่ เพราะเป็นร่างแปลงลาปลาซของสัญญาณในโดเมนเวลาที่เรารู้จักมาแล้วจากบทที่ 2 คือ \( \Ysp(s) \) มาจาก \( \ysp(t) \), \( E(s) \) มาจาก \( e(t) \) และต่อไปเรื่อย ๆ ครบทั้งวงรอบ</span>
+        <span data-lang-en>Every letter on an arrow is a capital, because it is the Laplace transform of the time-domain signal already met in Chapter 2: \( \Ysp(s) \) from \( \ysp(t) \), \( E(s) \) from \( e(t) \), and so on all the way round.</span>
+      </p>
+
+      <figure class="figure">
+        <div class="fig-stage">
+          <svg viewBox="0 0 880 300" role="img" aria-labelledby="fig61-title">
+            <title id="fig61-title">A control loop in the Laplace domain, with every signal and every transfer function named</title>
+            <defs>
+              <marker id="ar6f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" class="dg-arrow"/>
+              </marker>
+            </defs>
+
+            <line x1="20" y1="130" x2="56" y2="130" class="dg-stroke" stroke-width="2" marker-end="url(#ar6f)"/>
+            <circle cx="76" cy="130" r="17" class="dg-fill-surface dg-stroke" stroke-width="2"/>
+            <text class="dg-text" x="76" y="135" text-anchor="middle">Σ</text>
+            <text class="dg-text-sm" x="54" y="114">+</text>
+            <text class="dg-text-sm" x="68" y="168">−</text>
+            <line x1="93" y1="130" x2="136" y2="130" class="dg-stroke" stroke-width="2" marker-end="url(#ar6f)"/>
+
+            <rect x="138" y="104" width="110" height="52" rx="9" class="dg-fill-green dg-stroke-green" stroke-width="2"/>
+            <text class="dg-text" x="193" y="124" text-anchor="middle" data-lang-th>ตัวควบคุม</text>
+            <text class="dg-text" x="193" y="124" text-anchor="middle" data-lang-en>Controller</text>
+
+            <line x1="248" y1="130" x2="292" y2="130" class="dg-stroke" stroke-width="2" marker-end="url(#ar6f)"/>
+
+            <!-- the dashed box is what gets written as a single G(s) -->
+            <rect x="288" y="90" width="300" height="86" rx="12" class="dg-stroke" stroke-width="2" stroke-dasharray="7 5"/>
+
+            <rect x="294" y="104" width="118" height="52" rx="9" class="dg-fill-gold dg-stroke-gold" stroke-width="2"/>
+            <text class="dg-text" x="353" y="124" text-anchor="middle" data-lang-th>แอคชูเอเตอร์</text>
+            <text class="dg-text" x="353" y="124" text-anchor="middle" data-lang-en>Actuator</text>
+
+            <line x1="412" y1="130" x2="456" y2="130" class="dg-stroke" stroke-width="2" marker-end="url(#ar6f)"/>
+
+            <rect x="458" y="104" width="124" height="52" rx="9" class="dg-fill-soft dg-stroke" stroke-width="2"/>
+            <text class="dg-text" x="520" y="124" text-anchor="middle" data-lang-th>กระบวนการ</text>
+            <text class="dg-text" x="520" y="124" text-anchor="middle" data-lang-en>Process</text>
+
+            <line x1="520" y1="56" x2="520" y2="100" class="dg-stroke" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ar6f)"/>
+            <line x1="582" y1="130" x2="760" y2="130" class="dg-stroke" stroke-width="2" marker-end="url(#ar6f)"/>
+
+            <rect x="380" y="224" width="130" height="46" rx="9" class="dg-fill-sky dg-stroke" stroke-width="2"/>
+            <text class="dg-text" x="445" y="241" text-anchor="middle" data-lang-th>เซนเซอร์</text>
+            <text class="dg-text" x="445" y="241" text-anchor="middle" data-lang-en>Sensor</text>
+
+            <path d="M 700 130 L 700 247 L 512 247" class="dg-stroke" stroke-width="2" fill="none" marker-end="url(#ar6f)"/>
+            <path d="M 380 247 L 76 247 L 76 149" class="dg-stroke" stroke-width="2" fill="none" marker-end="url(#ar6f)"/>
+          </svg>
+
+          <span class="fig-label fig-label--bare" style="left:2.3%;top:38.0%">\( \Ysp(s) \)</span>
+          <span class="fig-label fig-label--bare" style="left:13.0%;top:38.0%">\( E(s) \)</span>
+          <span class="fig-label fig-label--bare" style="left:30.7%;top:38.0%">\( U(s) \)</span>
+          <span class="fig-label fig-label--bare" style="left:49.3%;top:38.0%">\( Q(s) \)</span>
+          <span class="fig-label fig-label--bare" style="left:75.0%;top:38.0%">\( Y(s) \)</span>
+          <span class="fig-label fig-label--bare" style="left:59.1%;top:16.0%">\( D(s) \)</span>
+          <span class="fig-label fig-label--bare" style="left:27.3%;top:77.3%">\( \Ypv(s) \)</span>
+
+          <span class="fig-label fig-label--bare" style="left:21.9%;top:48.0%">\( C(s) \)</span>
+          <span class="fig-label fig-label--bare" style="left:40.1%;top:48.0%">\( G_{\text{act}}(s) \)</span>
+          <span class="fig-label fig-label--bare" style="left:59.1%;top:48.0%">\( G_{\text{proc}}(s) \)</span>
+          <span class="fig-label fig-label--bare" style="left:50.6%;top:86.3%">\( H(s) \)</span>
+          <span class="fig-label fig-label--muted" style="left:49.8%;top:63.3%">\( G(s) = G_{\text{act}}(s)\,G_{\text{proc}}(s) \)</span>
+        </div>
+        <figcaption>
+          <b><span data-lang-th>รูปที่ 6.1</span><span data-lang-en>Figure 6.1</span></b>
+          <span data-lang-th> วงรอบเดียวกับรูปที่ 2.2 แต่เขียนในโดเมน \( s \) กล่องคือฟังก์ชันถ่ายโอน ลูกศรคือสัญญาณ กรอบเส้นประคือสิ่งที่เรามักเขียนย่อเป็น \( G(s) \) ก้อนเดียว ยุบได้เพราะแอคชูเอเตอร์กับกระบวนการต่ออนุกรมและไม่มีสัญญาณอื่นแทรกระหว่างกลาง ซึ่งก็คือกฎข้อแรกในสมการ (6.1)</span>
+          <span data-lang-en> The same loop as Figure 2.2, written in the \( s \) domain. Boxes are transfer functions, arrows are signals, and the dashed frame is what usually gets abbreviated to a single \( G(s) \) — legitimate because the actuator and the process are in series with nothing entering between them, which is the first rule of equation (6.1).</span>
+        </figcaption>
+      </figure>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th><span data-lang-th>บล็อก</span><span data-lang-en>Block</span></th>
+              <th><span data-lang-th>รับเข้า</span><span data-lang-en>Takes in</span></th>
+              <th><span data-lang-th>ความสัมพันธ์</span><span data-lang-en>Relation</span></th>
+              <th><span data-lang-th>ส่งออก</span><span data-lang-en>Puts out</span></th>
+              <th><span data-lang-th>คู่ในโดเมนเวลา (บทที่ 2)</span><span data-lang-en>Time-domain twin (Chapter 2)</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span data-lang-th>จุดเปรียบเทียบ</span><span data-lang-en>Comparator</span></td>
+              <td>\( \Ysp,\ \Ypv \)</td>
+              <td>\( E = \Ysp - \Ypv \)</td>
+              <td>\( E \)</td>
+              <td>\( e = \ysp - \ypv \)</td>
+            </tr>
+            <tr>
+              <td><span data-lang-th>ตัวควบคุม</span><span data-lang-en>Controller</span></td>
+              <td>\( E \)</td>
+              <td>\( U = C(s)\, E \)</td>
+              <td>\( U \)</td>
+              <td>\( u = K_p e \)</td>
+            </tr>
+            <tr>
+              <td><span data-lang-th>แอคชูเอเตอร์</span><span data-lang-en>Actuator</span></td>
+              <td>\( U \)</td>
+              <td>\( Q = G_{\text{act}}(s)\, U \)</td>
+              <td>\( Q \)</td>
+              <td>\( q = K_{\text{act}} u \)</td>
+            </tr>
+            <tr>
+              <td><span data-lang-th>กระบวนการ</span><span data-lang-en>Process</span></td>
+              <td>\( Q,\ D \)</td>
+              <td>\( Y = G_{\text{proc}}(s)\, Q + D \)</td>
+              <td>\( Y \)</td>
+              <td>\( \tau\,\dd y/\dd t + y = K q + d \)</td>
+            </tr>
+            <tr>
+              <td><span data-lang-th>เซนเซอร์</span><span data-lang-en>Sensor</span></td>
+              <td>\( Y \)</td>
+              <td>\( \Ypv = H(s)\, Y \)</td>
+              <td>\( \Ypv \)</td>
+              <td>\( \ypv = K_{\text{sen}}\, y \)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        <span data-lang-th>คอลัมน์ขวาสุดเป็นคู่ในโดเมนเวลาของแถวเดียวกัน ความต่างมีเพียงข้อเดียวคือในโดเมน \( s \) ทุกบล็อกเป็น <em>การคูณ</em> แม้บล็อกนั้นจะเป็นอนุพันธ์หรืออินทิกรัลในโดเมนเวลาก็ตาม นี่คือสาเหตุทั้งหมดที่เรายอมลำบากแปลงไปโดเมน \( s \) ตั้งแต่ต้น</span>
+        <span data-lang-en>The right-hand column is the time-domain twin of the same row. The single difference is that in the \( s \) domain every block is a <em>multiplication</em>, even one that differentiates or integrates in time. That is the entire reason for the trouble of transforming in the first place.</span>
+      </p>
+
+      <div class="callout callout--warn">
+        <div class="callout__title"><i class="fa-solid fa-triangle-exclamation"></i> <span data-lang-th>วงรอบไล่ตาม \( \Ypv \) ไม่ใช่ \( Y \)</span><span data-lang-en>The loop chases \( \Ypv \), not \( Y \)</span></div>
+        <p>
+          <span data-lang-th>จุดเปรียบเทียบเห็นแค่ \( \Ypv \) ดังนั้นสิ่งที่วงรอบบังคับให้เท่ากับเป้าหมายคือ \( \Ypv \) ไม่ใช่ผลลัพธ์จริง \( Y \) ลองเพิ่มอัตราขยายให้ \( CG \) ใหญ่มาก ๆ แล้วดูสองอัตราส่วนนี้</span>
+          <span data-lang-en>The comparator sees only \( \Ypv \), so what the loop forces onto the target is \( \Ypv \) — not the true output \( Y \). Push the gain until \( CG \) is very large and compare the two ratios:</span>
+        </p>
+        <div class="math">$$ \frac{Y}{\Ysp} \;=\; \frac{CG}{1 + CGH} \;\longrightarrow\; \frac{1}{H},
+          \qquad\qquad \frac{\Ypv}{\Ysp} \;=\; \frac{CGH}{1 + CGH} \;\longrightarrow\; 1
+          \qquad (CG \gg 1) $$</div>
+        <p>
+          <span data-lang-th>ถ้าเซนเซอร์อ่านสูงไป 2 % นั่นคือ \( H = 1.02 \) อุณหภูมิจริงจะนิ่งที่ \( \Ysp/1.02 \) คือต่ำกว่าเป้าหมายราว 2 % <strong>ตลอดไป</strong> ไม่ว่าจะเพิ่ม \( K_p \) อีกเท่าไรก็ไม่หาย เพราะวงรอบทำงานถูกต้องตามที่มันเห็นทุกประการ ขณะเดียวกันหน้าจอที่แสดง PV จะอ่านได้เท่ากับ SP แทบพอดี ความผิดพลาดจึงมองไม่เห็นจากห้องควบคุมเลย ต้องเอาเทอร์มอมิเตอร์มาตรฐานไปวัดเทียบในโรงเรือนเท่านั้นจึงจะเจอ</span>
+          <span data-lang-en>If the sensor reads 2 % high — that is \( H = 1.02 \) — the real temperature settles at \( \Ysp/1.02 \), about 2 % below target, <strong>permanently</strong>, and no amount of extra \( K_p \) removes it, because the loop is behaving perfectly by what it can see. Meanwhile the PV on the screen reads as good as exactly the setpoint, so the fault is invisible from the control room. Only a reference thermometer taken into the greenhouse will find it.</span>
+        </p>
+        <p>
+          <span data-lang-th>นี่คือผลตอบแทนของการแยก \( y \) ออกจาก \( \ypv \) ตั้งแต่บทที่ 1 และเป็นเหตุผลว่าทำไม <strong>การสอบเทียบเซนเซอร์จึงสำคัญกว่าการปรับจูน</strong> เซนเซอร์ที่ผิดพลาดเป็นขอบเขตบนของความแม่นยำที่วงรอบจะทำได้ ไม่มีตัวควบคุมใดเก่งเกินกว่าข้อมูลที่มันได้รับ</span>
+          <span data-lang-en>This is the payoff for separating \( y \) from \( \ypv \) back in Chapter 1, and the reason <strong>calibration beats tuning</strong>: the sensor sets a ceiling on the accuracy the loop can reach. No controller is better than the data it is given.</span>
+        </p>
+      </div>
+
+      <h3><span data-lang-th>6.2.2 กฎสามข้อสำหรับยุบแผนภาพ</span><span data-lang-en>6.2.2 The three rules for reducing a diagram</span></h3>
 
       <p>
         <span data-lang-th>แผนภาพบล็อกไม่ใช่เพียงภาพประกอบ แต่เป็นสมการที่วาดออกมา ทุกบล็อกคือการคูณด้วยฟังก์ชันถ่ายโอน และเราย้ายไปมาได้ด้วยกฎสามข้อ</span>

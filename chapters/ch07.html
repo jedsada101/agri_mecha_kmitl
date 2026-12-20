@@ -98,13 +98,14 @@
     <ol>
       <li><a href="#objectives"><span data-lang-th>วัตถุประสงค์การเรียนรู้</span><span data-lang-en>Learning objectives</span></a></li>
       <li><a href="#pretest"><span data-lang-th>แบบทดสอบก่อนเรียน</span><span data-lang-en>Pre-test</span></a></li>
-      <li><a href="#onoff"><span data-lang-th>7.1 การควบคุมแบบ ON–OFF</span><span data-lang-en>7.1 ON–OFF control</span></a></li>
-      <li><a href="#p"><span data-lang-th>7.2 เทอม P และออฟเซต</span><span data-lang-en>7.2 The P term and offset</span></a></li>
-      <li><a href="#i"><span data-lang-th>7.3 เทอม I และวินด์อัป</span><span data-lang-en>7.3 The I term and windup</span></a></li>
-      <li><a href="#d"><span data-lang-th>7.4 เทอม D และสัญญาณรบกวน</span><span data-lang-en>7.4 The D term and noise</span></a></li>
-      <li><a href="#pid"><span data-lang-th>7.5 PID รวมกัน</span><span data-lang-en>7.5 PID assembled</span></a></li>
-      <li><a href="#tuning"><span data-lang-th>7.6 การปรับจูน</span><span data-lang-en>7.6 Tuning</span></a></li>
-      <li><a href="#activity"><span data-lang-th>7.7 กิจกรรมในชั้นเรียน</span><span data-lang-en>7.7 In-class activity</span></a></li>
+      <li><a href="#loop"><span data-lang-th>7.1 สัญญาณในวงรอบ</span><span data-lang-en>7.1 Signals in the loop</span></a></li>
+      <li><a href="#onoff"><span data-lang-th>7.2 การควบคุมแบบ ON–OFF</span><span data-lang-en>7.2 ON–OFF control</span></a></li>
+      <li><a href="#p"><span data-lang-th>7.3 เทอม P และออฟเซต</span><span data-lang-en>7.3 The P term and offset</span></a></li>
+      <li><a href="#i"><span data-lang-th>7.4 เทอม I และวินด์อัป</span><span data-lang-en>7.4 The I term and windup</span></a></li>
+      <li><a href="#d"><span data-lang-th>7.5 เทอม D และสัญญาณรบกวน</span><span data-lang-en>7.5 The D term and noise</span></a></li>
+      <li><a href="#pid"><span data-lang-th>7.6 PID รวมกัน</span><span data-lang-en>7.6 PID assembled</span></a></li>
+      <li><a href="#tuning"><span data-lang-th>7.7 การปรับจูน</span><span data-lang-en>7.7 Tuning</span></a></li>
+      <li><a href="#activity"><span data-lang-th>7.8 กิจกรรมในชั้นเรียน</span><span data-lang-en>7.8 In-class activity</span></a></li>
       <li><a href="#summary"><span data-lang-th>สรุปและคำศัพท์สำคัญ</span><span data-lang-en>Summary &amp; key terms</span></a></li>
       <li><a href="#posttest"><span data-lang-th>แบบทดสอบหลังเรียน</span><span data-lang-en>Post-test</span></a></li>
       <li><a href="#references"><span data-lang-th>รายการอ้างอิง</span><span data-lang-en>References</span></a></li>
@@ -122,6 +123,7 @@
         <span data-lang-en>After completing this chapter, students will be able to:</span>
       </p>
       <ul class="objectives">
+        <li><span data-lang-th>ไล่ชื่อสัญญาณทุกเส้นรอบวงรอบควบคุมได้ แยกคำสั่งของตัวควบคุมออกจากปริมาณที่แอคชูเอเตอร์ส่งออกจริง และระบุได้ว่าอาการที่เห็นเกิดจากบล็อกใด</span><span data-lang-en>Trace every signal around a control loop, tell the controller’s command apart from what the actuator actually delivers, and say which block a given symptom comes from</span></li>
         <li><span data-lang-th>เลือกใช้การควบคุมแบบ ON–OFF หรือแบบต่อเนื่องให้เหมาะกับงาน และตั้งแถบตายอย่างมีเหตุผล</span><span data-lang-en>Choose between ON–OFF and continuous control for a task, and set the deadband with a reason.</span></li>
         <li><span data-lang-th>อธิบายที่มาของออฟเซตในตัวควบคุมสัดส่วน และคำนวณขนาดของมันจากอัตราขยายวงรอบ</span><span data-lang-en>Explain where proportional offset comes from and compute its size from the loop gain.</span></li>
         <li><span data-lang-th>อธิบายหน้าที่ของเทอมอินทิกรัล และระบุสภาวะที่ทำให้เกิดวินด์อัปพร้อมวิธีป้องกัน</span><span data-lang-en>State what the integral term does, identify the conditions that cause windup, and prevent it.</span></li>
@@ -142,8 +144,203 @@
     </section>
 
     <!-- ---------------------------------------------------- 7.1 --------- -->
+    <section id="loop">
+      <h2><span data-lang-th>7.1 สัญญาณในวงรอบควบคุมแบบต่อเนื่อง</span><span data-lang-en>7.1 The signals in a continuous control loop</span></h2>
+
+      <p>
+        <span data-lang-th>บทที่ 2 บอกว่าวงรอบป้อนกลับทำงานอย่างไร บทที่ 6 บอกว่ากระบวนการตอบสนองอย่างไร บทนี้เปิดกล่องที่เหลืออยู่กล่องเดียว คือ <strong>ตัวควบคุม</strong> ออกดูข้างใน แต่ก่อนจะเปิด ต้องตกลงให้ชัดก่อนว่าอะไรเข้าและอะไรออกจากกล่องนั้น เพราะคำว่า “เอาต์พุตของตัวควบคุม” เป็นต้นเหตุของความสับสนมากที่สุดในวิชานี้</span>
+        <span data-lang-en>Chapter 2 showed how a feedback loop works, Chapter 6 how a process responds. This chapter opens the one box left closed, the <strong>controller</strong>. Before opening it, we need to settle exactly what goes in and what comes out, because the phrase “controller output” causes more confusion than anything else in this subject.</span>
+      </p>
+
+      <p>
+        <span data-lang-th>ตัวควบคุมรับเข้ามาเพียงตัวเลขเดียว คือความคลาดเคลื่อน \( e = \ysp - \ypv \) และส่งออกไปเพียงตัวเลขเดียว คือ \( u \) ซึ่งเป็น <strong>คำสั่ง</strong> ไม่ใช่พลังงาน ในพีแอลซีจริง \( u \) คือค่าที่เขียนลงเอาต์พุตแอนะล็อก เช่น 0–100 % หรือ 4–20 mA ผู้ที่เปลี่ยนคำสั่งนั้นให้เป็นความร้อนหรือน้ำจริง ๆ คือ <strong>แอคชูเอเตอร์</strong> ได้ออกมาเป็น \( q \) แล้ว <strong>กระบวนการ</strong> จึงเปลี่ยน \( q \) ต่อเป็นผลลัพธ์ \( y \) ส่วนขากลับ จุดเปรียบเทียบไม่เคยเห็น \( y \) เลย มันเห็นเฉพาะ \( \ypv \) ที่ <strong>เซนเซอร์</strong> รายงานกลับมา</span>
+        <span data-lang-en>The controller takes in exactly one number, the error \( e = \ysp - \ypv \), and puts out exactly one number, \( u \) — a <strong>command</strong>, not energy. In a real PLC, \( u \) is what gets written to an analogue output: 0–100 %, or 4–20 mA. What turns that command into actual heat or water is the <strong>actuator</strong>, whose output is \( q \); the <strong>process</strong> then turns \( q \) into the output \( y \). On the return leg the comparator never sees \( y \) at all. It sees only \( \ypv \), what the <strong>sensor</strong> reports.</span>
+      </p>
+
+      <figure class="figure">
+        <div class="fig-stage">
+          <svg viewBox="0 0 880 370" role="img" aria-labelledby="fig71-title">
+            <title id="fig71-title">A PID loop with the controller opened to show its three parallel terms, and every signal named</title>
+            <defs>
+              <marker id="ar71" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" class="dg-arrow"/>
+              </marker>
+            </defs>
+
+            <!-- setpoint into the comparator -->
+            <line x1="20" y1="180" x2="56" y2="180" class="dg-stroke" stroke-width="2" marker-end="url(#ar71)"/>
+            <circle cx="76" cy="180" r="17" class="dg-fill-surface dg-stroke" stroke-width="2"/>
+            <text class="dg-text" x="76" y="185" text-anchor="middle">Σ</text>
+            <text class="dg-text-sm" x="54" y="164">+</text>
+            <text class="dg-text-sm" x="68" y="218">−</text>
+            <line x1="93" y1="180" x2="148" y2="180" class="dg-stroke" stroke-width="2"/>
+
+            <!-- the controller, opened up -->
+            <rect x="128" y="62" width="290" height="252" rx="12" class="dg-stroke" stroke-width="2" stroke-dasharray="7 5"/>
+            <text class="dg-text-b" x="273" y="84" text-anchor="middle" data-lang-th>ตัวควบคุม PID (รูปขนาน)</text>
+            <text class="dg-text-b" x="273" y="84" text-anchor="middle" data-lang-en>PID controller (parallel form)</text>
+
+            <path d="M 150 120 L 150 240" class="dg-stroke" stroke-width="2" fill="none"/>
+            <line x1="150" y1="120" x2="184" y2="120" class="dg-stroke" stroke-width="2" marker-end="url(#ar71)"/>
+            <line x1="150" y1="180" x2="184" y2="180" class="dg-stroke" stroke-width="2" marker-end="url(#ar71)"/>
+            <line x1="150" y1="240" x2="184" y2="240" class="dg-stroke" stroke-width="2" marker-end="url(#ar71)"/>
+
+            <rect x="186" y="99" width="120" height="42" rx="8" class="dg-fill-green dg-stroke-green" stroke-width="2"/>
+            <text class="dg-text" x="246" y="125" text-anchor="middle" data-lang-th>P — สัดส่วน</text>
+            <text class="dg-text" x="246" y="125" text-anchor="middle" data-lang-en>P — proportional</text>
+
+            <rect x="186" y="159" width="120" height="42" rx="8" class="dg-fill-green dg-stroke-green" stroke-width="2"/>
+            <text class="dg-text" x="246" y="185" text-anchor="middle" data-lang-th>I — อินทิกรัล</text>
+            <text class="dg-text" x="246" y="185" text-anchor="middle" data-lang-en>I — integral</text>
+
+            <rect x="186" y="219" width="120" height="42" rx="8" class="dg-fill-green dg-stroke-green" stroke-width="2"/>
+            <text class="dg-text" x="246" y="245" text-anchor="middle" data-lang-th>D — อนุพันธ์</text>
+            <text class="dg-text" x="246" y="245" text-anchor="middle" data-lang-en>D — derivative</text>
+
+            <line x1="306" y1="120" x2="348" y2="120" class="dg-stroke" stroke-width="2" marker-end="url(#ar71)"/>
+            <line x1="306" y1="180" x2="348" y2="180" class="dg-stroke" stroke-width="2" marker-end="url(#ar71)"/>
+            <line x1="306" y1="240" x2="348" y2="240" class="dg-stroke" stroke-width="2" marker-end="url(#ar71)"/>
+            <path d="M 350 120 L 350 240" class="dg-stroke" stroke-width="2" fill="none"/>
+            <line x1="350" y1="180" x2="373" y2="180" class="dg-stroke" stroke-width="2" marker-end="url(#ar71)"/>
+
+            <circle cx="392" cy="180" r="17" class="dg-fill-surface dg-stroke" stroke-width="2"/>
+            <text class="dg-text" x="392" y="185" text-anchor="middle">Σ</text>
+            <line x1="392" y1="292" x2="392" y2="199" class="dg-stroke" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ar71)"/>
+
+            <!-- command out to the actuator -->
+            <line x1="409" y1="180" x2="452" y2="180" class="dg-stroke" stroke-width="2" marker-end="url(#ar71)"/>
+
+            <rect x="454" y="154" width="118" height="52" rx="9" class="dg-fill-gold dg-stroke-gold" stroke-width="2"/>
+            <text class="dg-text" x="513" y="174" text-anchor="middle" data-lang-th>แอคชูเอเตอร์</text>
+            <text class="dg-text" x="513" y="174" text-anchor="middle" data-lang-en>Actuator</text>
+            <text class="dg-text-sm" x="513" y="194" text-anchor="middle" data-lang-th>(มีขีดจำกัดบน–ล่าง)</text>
+            <text class="dg-text-sm" x="513" y="194" text-anchor="middle" data-lang-en>(has upper and lower limits)</text>
+
+            <line x1="572" y1="180" x2="616" y2="180" class="dg-stroke" stroke-width="2" marker-end="url(#ar71)"/>
+
+            <rect x="618" y="154" width="118" height="52" rx="9" class="dg-fill-soft dg-stroke" stroke-width="2"/>
+            <text class="dg-text" x="677" y="185" text-anchor="middle" data-lang-th>กระบวนการ</text>
+            <text class="dg-text" x="677" y="185" text-anchor="middle" data-lang-en>Process</text>
+
+            <line x1="736" y1="180" x2="800" y2="180" class="dg-stroke" stroke-width="2" marker-end="url(#ar71)"/>
+            <line x1="677" y1="118" x2="677" y2="150" class="dg-stroke" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ar71)"/>
+
+            <!-- the return leg -->
+            <rect x="470" y="330" width="170" height="30" rx="8" class="dg-fill-sky dg-stroke" stroke-width="2"/>
+            <text class="dg-text-sm" x="555" y="349" text-anchor="middle" data-lang-th>เซนเซอร์ (หน่วง + สัญญาณรบกวน)</text>
+            <text class="dg-text-sm" x="555" y="349" text-anchor="middle" data-lang-en>Sensor (lag + noise)</text>
+            <path d="M 772 180 L 772 345 L 642 345" class="dg-stroke" stroke-width="2" fill="none" marker-end="url(#ar71)"/>
+            <path d="M 470 345 L 76 345 L 76 199" class="dg-stroke" stroke-width="2" fill="none" marker-end="url(#ar71)"/>
+          </svg>
+
+          <span class="fig-label fig-label--bare" style="left:2.3%;top:44.3%">\( \ysp \)</span>
+          <span class="fig-label fig-label--bare" style="left:13.4%;top:44.3%">\( e \)</span>
+          <span class="fig-label fig-label--bare" style="left:37.2%;top:28.6%">\( u_P \)</span>
+          <span class="fig-label fig-label--bare" style="left:37.2%;top:44.9%">\( u_I \)</span>
+          <span class="fig-label fig-label--bare" style="left:37.2%;top:61.1%">\( u_D \)</span>
+          <span class="fig-label fig-label--bare" style="left:44.5%;top:81.6%">\( u_{\text{bias}} \)</span>
+          <span class="fig-label fig-label--bare" style="left:48.9%;top:44.3%">\( u \)</span>
+          <span class="fig-label fig-label--bare" style="left:67.5%;top:44.3%">\( q \)</span>
+          <span class="fig-label fig-label--bare" style="left:87.3%;top:44.3%">\( y \)</span>
+          <span class="fig-label fig-label--bare" style="left:76.9%;top:28.1%">\( d \)</span>
+          <span class="fig-label fig-label--bare" style="left:30.9%;top:89.2%">\( \ypv \)</span>
+        </div>
+        <figcaption>
+          <b><span data-lang-th>รูปที่ 7.1</span><span data-lang-en>Figure 7.1</span></b>
+          <span data-lang-th> วงรอบเดียวกับรูปที่ 2.2 แต่เปิดกล่องตัวควบคุมออกให้เห็นเส้นทางขนานสามเส้น ซึ่งก็คือรูปขนานในสมการ (7.12) นั่นเอง แต่ละเส้นมองความคลาดเคลื่อนตัวเดียวกันคนละแง่ แล้วบวกกันที่ปลายทางเป็นคำสั่งเดียว \( u \) หัวข้อ 7.3 ถึง 7.5 จะเปิดทีละเส้น สังเกตว่าเทอม D ในสมการ (7.10) ไม่ได้รับ \( e \) แต่รับ \( \ypv \) โดยตรง จึงเป็นเหตุผลว่าทำไมสัญญาณรบกวนจากเซนเซอร์จึงไปโผล่ที่เทอมนั้นก่อนเพื่อนเสมอ</span>
+          <span data-lang-en> The same loop as Figure 2.2, with the controller box opened to show its three parallel paths — which is exactly the parallel form of equation (7.12). Each path reads the same error differently, and they are summed at the far end into a single command \( u \). Sections 7.3 to 7.5 open one path at a time. Note that the D term of equation (7.10) is not fed \( e \) but \( \ypv \) directly, which is why sensor noise always surfaces there first.</span>
+        </figcaption>
+      </figure>
+
+      <p>
+        <span data-lang-th>เขียนเป็นสมการสั้น ๆ ได้ว่า เส้นทางสามเส้นบวกกับค่าฐานกลายเป็นคำสั่ง แล้วคำสั่งผ่านแอคชูเอเตอร์กลายเป็นปริมาณจริง</span>
+        <span data-lang-en>Written out, the three paths plus the bias become the command, and the command passes through the actuator to become the delivered quantity:</span>
+      </p>
+
+      <div class="math">$$ u(t) \;=\; u_P(t) + u_I(t) + u_D(t) + u_{\text{bias}},
+        \qquad q(t) \;=\; \operatorname{sat}\!\big( K_{\text{act}}\, u(t) \big) $$</div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th><span data-lang-th>บล็อก</span><span data-lang-en>Block</span></th>
+              <th><span data-lang-th>รับเข้า</span><span data-lang-en>Takes in</span></th>
+              <th><span data-lang-th>ความสัมพันธ์</span><span data-lang-en>Relation</span></th>
+              <th><span data-lang-th>ส่งออก</span><span data-lang-en>Puts out</span></th>
+              <th><span data-lang-th>หน่วยในตัวอย่าง 7.1</span><span data-lang-en>Units in example 7.1</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span data-lang-th>จุดเปรียบเทียบ</span><span data-lang-en>Comparator</span></td>
+              <td>\( \ysp,\ \ypv \)</td>
+              <td>\( e = \ysp - \ypv \)</td>
+              <td>\( e \)</td>
+              <td><span data-lang-th>°C ลบ °C ได้ °C</span><span data-lang-en>°C minus °C gives °C</span></td>
+            </tr>
+            <tr>
+              <td><span data-lang-th>ตัวควบคุม</span><span data-lang-en>Controller</span></td>
+              <td>\( e \)</td>
+              <td>\( u = u_P + u_I + u_D + u_{\text{bias}} \)</td>
+              <td>\( u \)</td>
+              <td><span data-lang-th>°C เข้า, kW ออก (\( K_p = 0.5 \) kW/°C)</span><span data-lang-en>°C in, kW out (\( K_p = 0.5 \) kW/°C)</span></td>
+            </tr>
+            <tr>
+              <td><span data-lang-th>แอคชูเอเตอร์</span><span data-lang-en>Actuator</span></td>
+              <td>\( u \)</td>
+              <td>\( q = \operatorname{sat}(K_{\text{act}} u) \)</td>
+              <td>\( q \)</td>
+              <td><span data-lang-th>kW เข้า, kW ออก — \( K_{\text{act}} = 1 \) แต่ถูกตัดที่ 0 และ \( q_{\max} \)</span><span data-lang-en>kW in, kW out — \( K_{\text{act}} = 1 \), but clipped at 0 and \( q_{\max} \)</span></td>
+            </tr>
+            <tr>
+              <td><span data-lang-th>กระบวนการ</span><span data-lang-en>Process</span></td>
+              <td>\( q,\ d \)</td>
+              <td>\( \tau\,\dd y/\dd t + y = K q + d \)</td>
+              <td>\( y \)</td>
+              <td><span data-lang-th>kW เข้า, °C ออก (\( K = 6.0 \) °C/kW)</span><span data-lang-en>kW in, °C out (\( K = 6.0 \) °C/kW)</span></td>
+            </tr>
+            <tr>
+              <td><span data-lang-th>เซนเซอร์</span><span data-lang-en>Sensor</span></td>
+              <td>\( y \)</td>
+              <td>\( \ypv \approx y \) <span data-lang-th>(มีหน่วงและสัญญาณรบกวน)</span><span data-lang-en>(with lag and noise)</span></td>
+              <td>\( \ypv \)</td>
+              <td><span data-lang-th>°C เข้า, °C ออก</span><span data-lang-en>°C in, °C out</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        <span data-lang-th>ในบทนี้เราตั้งสเกลเอาต์พุตของตัวควบคุมให้เป็นหน่วยเดียวกับที่แอคชูเอเตอร์ส่งออก คือกิโลวัตต์ ดังนั้น \( K_{\text{act}} = 1 \) และ \( q = u \) เป็นตัวเลขเดียวกัน นี่คือเหตุผลที่ตัวอย่าง 7.1 เขียน \( K_p \) เป็น kW/°C และเขียน \( K \) เป็น °C/kW แล้วคูณกันได้อัตราขยายวงรอบที่ไม่มีหน่วย การยุบแบบนี้เป็นเรื่องปกติในตำรา และทำให้สมการสะอาดขึ้นมาก</span>
+        <span data-lang-en>In this chapter the controller output is scaled in the actuator’s own units, kilowatts, so \( K_{\text{act}} = 1 \) and \( q = u \) numerically. That is why example 7.1 writes \( K_p \) in kW/°C and \( K \) in °C/kW, whose product is a dimensionless loop gain. Folding the actuator in like this is standard practice and keeps the algebra clean.</span>
+      </p>
+
+      <div class="callout callout--warn">
+        <div class="callout__title"><i class="fa-solid fa-triangle-exclamation"></i> <span data-lang-th>การยุบนี้พังเมื่อไร</span><span data-lang-en>When that folding breaks</span></div>
+        <p>
+          <span data-lang-th>\( q = u \) ใช้ได้เฉพาะตอนที่แอคชูเอเตอร์ยัง <strong>อยู่ในพิสัย</strong> ของมันเท่านั้น เมื่อวาล์วเปิดสุดหรือฮีตเตอร์เต็มกำลังแล้ว \( q \) หยุดตาม \( u \) ทันที ตัวควบคุมยังเพิ่ม \( u \) ต่อไปได้เรื่อย ๆ โดยไม่มีอะไรเกิดขึ้นที่กระบวนการเลย นั่นคือจุดกำเนิดของ <strong>วินด์อัป</strong> ในหัวข้อ 7.4 และเป็นเหตุผลว่าทำไมบล็อกแอคชูเอเตอร์ถึงต้องวาดแยกออกมา ถ้ายุบรวมไปกับกระบวนการตั้งแต่ต้น จะไม่มีที่ให้อธิบายว่าวินด์อัปเกิดขึ้นตรงไหน</span>
+          <span data-lang-en>\( q = u \) holds only while the actuator stays <strong>inside its range</strong>. Once the valve is wide open or the heater is at full power, \( q \) stops following \( u \): the controller can keep raising \( u \) indefinitely and nothing further happens in the process. That is where <strong>windup</strong> comes from in §7.4, and it is why the actuator deserves its own block. Fold it into the process from the start and there is nowhere left to explain where windup happens.</span>
+        </p>
+      </div>
+
+      <div class="callout callout--tip">
+        <div class="callout__title"><i class="fa-solid fa-stethoscope"></i> <span data-lang-th>ใช้รูปที่ 7.1 วินิจฉัยหน้างาน</span><span data-lang-en>Using Figure 7.1 to diagnose on site</span></div>
+        <p>
+          <span data-lang-th>เมื่อวงรอบจริงไม่เข้าเป้า ให้ไล่ทีละเส้นแทนการเดา เพราะแต่ละเส้นชี้ไปที่ช่างคนละคน</span>
+          <span data-lang-en>When a real loop will not settle on target, walk the arrows instead of guessing — each one points at a different person to call.</span>
+        </p>
+        <ul>
+          <li><span data-lang-th><strong>\( u \) ขยับถูกต้องแต่ \( y \) ไม่ขยับ</strong> — ปัญหาอยู่ที่แอคชูเอเตอร์ วาล์วติด ฮีตเตอร์ขาด หรือชนขีดจำกัดอยู่</span><span data-lang-en><strong>\( u \) moves correctly but \( y \) does not</strong> — the actuator: a stuck valve, a failed heater, or a limit already reached.</span></li>
+          <li><span data-lang-th><strong>\( y \) ถูกต้องแต่ \( \ypv \) ผิด</strong> — ปัญหาอยู่ที่เซนเซอร์หรือการสเกลสัญญาณ ไม่ใช่การจูน และการเพิ่ม \( K_p \) มีแต่จะทำให้แย่ลง</span><span data-lang-en><strong>\( y \) is right but \( \ypv \) is wrong</strong> — the sensor or its scaling, not the tuning; raising \( K_p \) can only make it worse.</span></li>
+          <li><span data-lang-th><strong>\( e \) ถูกต้องแต่ \( u \) มีพฤติกรรมแปลก</strong> — ปัญหาอยู่ในกล่องตัวควบคุม คือค่าจูนหรือรูปแบบสมการที่เลือกใช้ ซึ่งเป็นเนื้อหาที่เหลือของบทนี้</span><span data-lang-en><strong>\( e \) is right but \( u \) behaves oddly</strong> — inside the controller box: the tuning constants or the form in use, which is the rest of this chapter.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------- 7.2 --------- -->
     <section id="onoff">
-      <h2><span data-lang-th>7.1 การควบคุมแบบ ON–OFF</span><span data-lang-en>7.1 ON–OFF control</span></h2>
+      <h2><span data-lang-th>7.2 การควบคุมแบบ ON–OFF</span><span data-lang-en>7.2 ON–OFF control</span></h2>
 
       <p>
         <span data-lang-th>ตัวควบคุมที่พบมากที่สุดในฟาร์มไทยไม่ใช่ PID แต่คือ ON–OFF เพราะแอคชูเอเตอร์ส่วนใหญ่ เช่น ปั๊ม คอมเพรสเซอร์ และโซลินอยด์วาล์ว มีเพียงสองสถานะอยู่แล้ว การสั่งค่ากลาง ๆ จึงเป็นไปไม่ได้ในทางกายภาพ</span>
@@ -164,7 +361,7 @@
         <span data-lang-en>The third line is the essence: inside the deadband the controller <em>does nothing</em> and holds its last state. This is the deliberate hysteresis introduced in Chapter 3.</span>
       </p>
 
-      <h3><span data-lang-th>7.1.1 ทำไมการแกว่งจึงกว้างกว่าแถบตายเสมอ</span><span data-lang-en>7.1.1 Why the swing always exceeds the deadband</span></h3>
+      <h3><span data-lang-th>7.2.1 ทำไมการแกว่งจึงกว้างกว่าแถบตายเสมอ</span><span data-lang-en>7.2.1 Why the swing always exceeds the deadband</span></h3>
 
       <p>
         <span data-lang-th>นักศึกษามักคาดว่าถ้าตั้งแถบตายไว้ 2 °C อุณหภูมิจะแกว่งอยู่ในช่วง 2 °C พอดี แต่ในระบบจริงจะแกว่งกว้างกว่านั้นเสมอ เพราะเมื่อตัวควบคุมสั่งตัดฮีตเตอร์ ความร้อนที่ค้างอยู่ในตัวฮีตเตอร์และอากาศยังเดินทางต่อไปอีกระยะหนึ่ง นั่นคือผลของความหน่วงเวลา \( \theta \) ที่เรียนในบทที่ 6</span>
@@ -236,7 +433,7 @@
 
     <!-- ---------------------------------------------------- 7.2 --------- -->
     <section id="p">
-      <h2><span data-lang-th>7.2 เทอม P และออฟเซตที่ตามมา</span><span data-lang-en>7.2 The P term, and the offset that comes with it</span></h2>
+      <h2><span data-lang-th>7.3 เทอม P และออฟเซตที่ตามมา</span><span data-lang-en>7.3 The P term, and the offset that comes with it</span></h2>
 
       <p>
         <span data-lang-th>เมื่อแอคชูเอเตอร์ปรับค่าได้ต่อเนื่อง เช่น อินเวอร์เตอร์ของพัดลมหรือวาล์วสัดส่วน เราก็สั่งงานให้ <em>แปรตามขนาดของความคลาดเคลื่อน</em> ได้ ซึ่งคือตัวควบคุมสัดส่วน</span>
@@ -293,7 +490,7 @@
 
     <!-- ---------------------------------------------------- 7.3 --------- -->
     <section id="i">
-      <h2><span data-lang-th>7.3 เทอมอินทิกรัล และกับดักวินด์อัป</span><span data-lang-en>7.3 The integral term, and the windup trap</span></h2>
+      <h2><span data-lang-th>7.4 เทอมอินทิกรัล และกับดักวินด์อัป</span><span data-lang-en>7.4 The integral term, and the windup trap</span></h2>
 
       <p>
         <span data-lang-th>เทอมอินทิกรัลแก้ปัญหาออฟเซตด้วยความคิดที่เรียบง่ายมาก: ถ้ายังมีความคลาดเคลื่อนเหลืออยู่ ให้ <em>สะสม</em> มันไว้แล้วเพิ่มเอาต์พุตขึ้นเรื่อย ๆ จนกว่าความคลาดเคลื่อนจะหมดไป เมื่อหมดแล้วค่าที่สะสมไว้จะค้างอยู่ ทำให้เอาต์พุตยังสูงพอชดเชยสิ่งรบกวนต่อไปได้แม้ความคลาดเคลื่อนเป็นศูนย์</span>
@@ -333,7 +530,7 @@
 
     <!-- ---------------------------------------------------- 7.4 --------- -->
     <section id="d">
-      <h2><span data-lang-th>7.4 เทอมอนุพันธ์ และราคาที่ต้องจ่าย</span><span data-lang-en>7.4 The derivative term, and what it costs</span></h2>
+      <h2><span data-lang-th>7.5 เทอมอนุพันธ์ และราคาที่ต้องจ่าย</span><span data-lang-en>7.5 The derivative term, and what it costs</span></h2>
 
       <p>
         <span data-lang-th>เทอม P มองที่ความคลาดเคลื่อน <em>ปัจจุบัน</em> เทอม I มองที่ <em>อดีต</em> ส่วนเทอม D พยายามมองไป <em>ข้างหน้า</em> โดยดูที่อัตราการเปลี่ยนแปลง ถ้าค่ากำลังวิ่งเข้าหาเป้าหมายอย่างรวดเร็ว เทอมนี้จะเริ่มถอนคันเร่งไว้ก่อนที่จะเลยเป้า</span>
@@ -385,7 +582,7 @@
 
     <!-- ---------------------------------------------------- 7.5 --------- -->
     <section id="pid">
-      <h2><span data-lang-th>7.5 PID รวมกัน และรูปแบบที่ต้องแยกให้ออก</span><span data-lang-en>7.5 PID assembled, and the two forms to tell apart</span></h2>
+      <h2><span data-lang-th>7.6 PID รวมกัน และรูปแบบที่ต้องแยกให้ออก</span><span data-lang-en>7.6 PID assembled, and the two forms to tell apart</span></h2>
 
       <p>
         <span data-lang-th>รวมสามเทอมเข้าด้วยกันได้สมการ PID ในรูปมาตรฐาน ซึ่งเป็นรูปที่ตัวควบคุมอุตสาหกรรมส่วนใหญ่ใช้</span>
@@ -469,14 +666,14 @@
 
     <!-- ---------------------------------------------------- 7.6 --------- -->
     <section id="tuning">
-      <h2><span data-lang-th>7.6 การปรับจูน</span><span data-lang-en>7.6 Tuning</span></h2>
+      <h2><span data-lang-th>7.7 การปรับจูน</span><span data-lang-en>7.7 Tuning</span></h2>
 
       <p>
         <span data-lang-th>การปรับจูนคือการหาค่า \( K_p, T_i, T_d \) ที่ทำให้ระบบตอบสนองดีพอโดยไม่แกว่ง วิธีที่สอนกันทั่วโลกและยังใช้ได้จริงคือกฎของ Ziegler และ Nichols ซึ่งมีสองแบบ แบบแรกใช้ข้อมูลจากการทดสอบขั้นบันไดที่อธิบายไว้แล้วในบทที่ 6</span>
         <span data-lang-en>Tuning means finding \( K_p, T_i \) and \( T_d \) that give an acceptable response without hunting. The rules taught everywhere, and still genuinely useful, are those of Ziegler and Nichols. There are two; the first uses the step-test data already described in Chapter 6.</span>
       </p>
 
-      <h3><span data-lang-th>7.6.1 วิธีที่หนึ่ง — จากเส้นโค้งการตอบสนอง</span><span data-lang-en>7.6.1 Method one — from the reaction curve</span></h3>
+      <h3><span data-lang-th>7.7.1 วิธีที่หนึ่ง — จากเส้นโค้งการตอบสนอง</span><span data-lang-en>7.7.1 Method one — from the reaction curve</span></h3>
 
       <p>
         <span data-lang-th>ใช้ \( K, \tau, \theta \) ที่หาได้จากแบบจำลอง FOPDT ในสมการ (6.12) แทนลงในตารางได้เลย ข้อดีคือทดสอบเพียงครั้งเดียวและไม่ต้องทำให้ระบบแกว่ง</span>
@@ -519,7 +716,7 @@
         </p>
       </div>
 
-      <h3><span data-lang-th>7.6.2 วิธีที่สอง — จากอัตราขยายวิกฤต</span><span data-lang-en>7.6.2 Method two — from the ultimate gain</span></h3>
+      <h3><span data-lang-th>7.7.2 วิธีที่สอง — จากอัตราขยายวิกฤต</span><span data-lang-en>7.7.2 Method two — from the ultimate gain</span></h3>
 
       <p>
         <span data-lang-th>วิธีนี้ทำกับระบบที่กำลังเดินอยู่โดยตรง คือค่อย ๆ เพิ่ม \( K_p \) ของตัวควบคุมสัดส่วนล้วนจนระบบแกว่งด้วยแอมพลิจูดคงที่ ค่าอัตราขยาย ณ จุดนั้นเรียกว่า \( K_u \) และคาบของการแกว่งเรียกว่า \( P_u \)</span>
@@ -592,7 +789,7 @@
 
     <!-- ---------------------------------------------------- 7.7 --------- -->
     <section id="activity">
-      <h2><span data-lang-th>7.7 กิจกรรมในชั้นเรียน</span><span data-lang-en>7.7 In-class activity</span></h2>
+      <h2><span data-lang-th>7.8 กิจกรรมในชั้นเรียน</span><span data-lang-en>7.8 In-class activity</span></h2>
 
       <div class="lab lab--activity">
         <div class="lab__head">
@@ -693,7 +890,7 @@
       <h2><span data-lang-th>รายการอ้างอิง</span><span data-lang-en>References</span></h2>
       <ol class="refs">
         <li>Åström, K. J., &amp; Hägglund, T. (2006). <em>Advanced PID Control</em>. ISA — The Instrumentation, Systems and Automation Society. <span data-lang-th>— ตำราอ้างอิงหลักเรื่อง PID วินด์อัป และการปรับจูน</span><span data-lang-en>— the standard reference on PID, windup and tuning.</span></li>
-        <li>Ziegler, J. G., &amp; Nichols, N. B. (1942). Optimum settings for automatic controllers. <em>Transactions of the ASME, 64</em>(11), 759–768. <span data-lang-th>— บทความต้นฉบับของกฎที่ใช้ในหัวข้อ 7.6</span><span data-lang-en>— the original paper behind the rules of §7.6.</span></li>
+        <li>Ziegler, J. G., &amp; Nichols, N. B. (1942). Optimum settings for automatic controllers. <em>Transactions of the ASME, 64</em>(11), 759–768. <span data-lang-th>— บทความต้นฉบับของกฎที่ใช้ในหัวข้อ 7.7</span><span data-lang-en>— the original paper behind the rules of §7.7.</span></li>
         <li>Seborg, D. E., Edgar, T. F., Mellichamp, D. A., &amp; Doyle, F. J. (2016). <em>Process Dynamics and Control</em> (4th ed.). Wiley.</li>
         <li>Ogata, K. (2010). <em>Modern Control Engineering</em> (5th ed.). Prentice Hall.</li>
         <li>Nise, N. S. (2019). <em>Control Systems Engineering</em> (8th ed.). Wiley.</li>

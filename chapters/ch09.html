@@ -130,6 +130,7 @@
         <li><span data-lang-th>แก้จลนศาสตร์ย้อนกลับของแขนสองลิงก์ในรูปปิด และอธิบายที่มาของคำตอบหลายชุด</span><span data-lang-en>Solve the inverse kinematics of a two-link arm in closed form and explain why several solutions exist.</span></li>
         <li><span data-lang-th>ใช้จาโคเบียนระบุจุดเอกฐาน และอธิบายว่าทำไมความเร็วข้อต่อจึงพุ่งสูงใกล้จุดนั้น</span><span data-lang-en>Use the Jacobian to locate singularities and explain why joint speeds blow up near one.</span></li>
         <li><span data-lang-th>อธิบายหลักการของหุ่นยนต์ขนานแบบเดลต้า และบอกว่าเหตุใดจลนศาสตร์ย้อนกลับจึงง่ายกว่าไปข้างหน้า</span><span data-lang-en>Explain how a parallel delta robot works and why its inverse kinematics is easier than its forward.</span></li>
+        <li><span data-lang-th>เปลี่ยนการเทียบหุ่นยนต์อนุกรมกับหุ่นยนต์ขนานจากคำคุณศัพท์ให้เป็นตัวเลข โดยคำนวณเวลารอบจากความเร่ง และความคลาดเคลื่อนที่ปลายจากการบวกแบบสะสมเทียบกับแบบเฉลี่ย</span><span data-lang-en>Turn the serial-versus-parallel comparison from adjectives into numbers, computing the cycle time from the acceleration and the tip error from accumulated against averaged addition.</span></li>
         <li><span data-lang-th>สร้างสถานีจำลองใน RoboDK ตรวจการชนและจุดเอกฐาน แล้วส่งออกโปรแกรมไปยังหุ่นยนต์จริง</span><span data-lang-en>Build a RoboDK station, check for collisions and singularities, and post a program to a real robot.</span></li>
       </ul>
     </section>
@@ -283,6 +284,14 @@
       <div class="eq">
         <div class="eq__body">$$ \T{A}{B} \;=\; \begin{bmatrix} {}^{A}\mathbf{R}_{B} & {}^{A}\vect{d}_{B} \\[2pt] \mathbf{0}^{\mathsf{T}} & 1 \end{bmatrix} \;=\; \begin{bmatrix} r_{11} & r_{12} & r_{13} & d_x \\ r_{21} & r_{22} & r_{23} & d_y \\ r_{31} & r_{32} & r_{33} & d_z \\ 0 & 0 & 0 & 1 \end{bmatrix} $$</div>
         <div class="eq__num">(9.5)</div>
+      </div>
+
+      <div class="callout callout--warn">
+        <div class="callout__title"><i class="fa-solid fa-triangle-exclamation"></i> <span data-lang-th>ตัว d ในบทนี้มีสองความหมาย และไม่ใช่ d ของบทอื่นเลย</span><span data-lang-en>d has two meanings here, and neither is the d of the other chapters</span></div>
+        <p class="mb-0">
+          <span data-lang-th>ในสมการ (9.4) และ (9.5) ตัว \( \vect{d} \) แบบเวกเตอร์คือการเลื่อนตำแหน่งทั้งก้อน มีสามองค์ประกอบคือ \( d_x, d_y, d_z \) ส่วนใน §9.3 จะพบ \( d_i \) ซึ่งเป็นค่าสเกลาร์ตัวเดียว คือระยะเลื่อนตามแกน \( Z \) ของพารามิเตอร์ DH ไม่ใช่เวกเตอร์ และไม่ใช่องค์ประกอบใดของ \( \vect{d} \) โดยตรง นอกจากนี้ \( d \) ตัวเปล่าในบทที่ 1, 2, 5, 6, 7 และ 10 หมายถึง <em>สิ่งรบกวน</em> ซึ่งไม่ปรากฏในบทนี้เลยสักที่ ทั้งสามแบบเป็นสัญลักษณ์มาตรฐานของคนละสาขาย่อย วิชานี้จึงไม่เปลี่ยนชื่อให้ เพราะตำราจลนศาสตร์ทุกเล่มที่อ้างอิงไว้ท้ายบทเขียนแบบนี้หมด ให้ดูที่รูปแบบแทน ถ้าเป็นเวกเตอร์หนา มันคือการเลื่อนทั้งก้อน ถ้ามีดัชนีข้อต่อห้อยอยู่ มันคือพารามิเตอร์ DH และถ้าเป็นตัวเปล่าไม่มีอะไรเลย แปลว่าคุณไม่ได้อยู่ในบทนี้</span>
+          <span data-lang-en>In equations (9.4) and (9.5) the vector \( \vect{d} \) is a whole translation, with three components \( d_x, d_y, d_z \). In §9.3 you will meet \( d_i \), a single scalar: the offset along the \( Z \) axis in the DH parameters, neither a vector nor directly any one component of \( \vect{d} \). And a bare \( d \) in Chapters 1, 2, 5, 6, 7 and 10 means a <em>disturbance</em>, which does not appear anywhere in this chapter. All three are standard in their own subfields, so this course renames none of them — every kinematics text cited at the end of the chapter writes them this way. Go by form instead: a bold vector is a whole translation, a joint index subscript marks a DH parameter, and a bare \( d \) with nothing attached means you are not in this chapter.</span>
+        </p>
       </div>
 
       <p>
@@ -1016,6 +1025,45 @@
         </div>
       </div>
 
+      <h3><span data-lang-th>9.6.2 สองแถวในตารางนั้นเป็นตัวเลขได้ ด้วยเครื่องมือที่มีอยู่แล้ว</span><span data-lang-en>9.6.2 Two rows of that table become numbers with tools already to hand</span></h3>
+
+      <p>
+        <span data-lang-th>ตารางข้างบนเทียบด้วยคำว่า “มาก” “น้อย” “ง่าย” “ยาก” ซึ่งพอสำหรับจำ แต่ไม่พอสำหรับเลือกซื้อ สองแถวในนั้นคำนวณได้ทันทีด้วยสิ่งที่บทที่ 8 ให้ไว้แล้ว และทั้งคู่เป็นแถวที่ตัดสินงานจริงด้วย</span>
+        <span data-lang-en>The table above compares with the words large, small, easy and hard, which is enough to remember but not enough to buy from. Two of its rows can be worked out at once with what Chapter 8 already supplied — and they are the two rows that decide a real job.</span>
+      </p>
+
+      <p>
+        <span data-lang-th><strong>แถวมวลที่เคลื่อนที่ กลายเป็นเวลารอบ</strong> §8.4.3 แสดงไว้แล้วว่าการเคลื่อนที่ระยะสั้นถูกกำหนดด้วยความเร่ง ไม่ใช่ความเร็วสูงสุด ใช้สมการ (8.14) กับการหยิบวางระยะ 300 mm เดียวกับที่ §8.4.3 ยกมา โดยให้เดลต้าเร่งได้ \( a = 100 \) m/s² ราวสิบเท่าความโน้มถ่วง เพราะมอเตอร์ทั้งสามอยู่บนฐาน ส่วน SCARA ที่ต้องแบกมอเตอร์ไปกับแขนเร่งได้ \( a = 15 \) m/s²</span>
+        <span data-lang-en><strong>The mass-in-motion row becomes a cycle time.</strong> §8.4.3 already showed that a short move is governed by acceleration rather than top speed. Apply equation (8.14) to the same 300 mm pick-and-place move §8.4.3 used, giving the delta \( a = 100 \) m/s², about ten times gravity, because all three motors sit on the base, against \( a = 15 \) m/s² for a SCARA that must carry its motors along the arm.</span>
+      </p>
+
+      <div class="math">$$ t_{\text{delta}} = 2\sqrt{0.300/100} = 0.110\ \text{s},
+            \qquad t_{\text{SCARA}} = 2\sqrt{0.300/15} = 0.283\ \text{s},
+            \qquad \frac{t_{\text{SCARA}}}{t_{\text{delta}}} = 2.58 $$</div>
+
+      <p>
+        <span data-lang-th>ทั้งสองกรณีอยู่ในกรณีสามเหลี่ยมจริงตามสมการ (8.14) เพราะจะเข้ากรณีสี่เหลี่ยมคางหมูได้ต้องวิ่งเร็วเกิน 5.5 m/s และ 2.1 m/s ตามลำดับ ซึ่งไม่มีเครื่องไหนทำบนระยะ 300 mm อัตราส่วน 2.58 เท่าจึงคือคำว่า “มวลน้อย” ในรูปของตัวเลข ขอให้สังเกตว่านี่เป็นขีดจำกัดเชิงอุดมคติ เพราะยังไม่ได้บวกเวลาที่ปลายแขนสั่นเข้าที่ เวลาที่สุญญากาศจับและปล่อย และเวลาที่กล้องตัดสินใจ อัตราหยิบจริงในสายผลิตจึงต่ำกว่านี้เสมอ แต่ <em>อัตราส่วน</em> ระหว่างสองโครงสร้างยังคงอยู่</span>
+        <span data-lang-en>Both really are in the triangular branch of equation (8.14), since reaching the trapezoidal branch would need 5.5 m/s and 2.1 m/s respectively, which neither machine does over 300 mm. The factor of 2.58 is what “little mass in motion” amounts to as a number. Note that this is an ideal bound: it has not counted the arm settling, the vacuum gripping and releasing, or the camera deciding, so the pick rate of a real line is always lower — though the <em>ratio</em> between the two structures survives.</span>
+      </p>
+
+      <p>
+        <span data-lang-th><strong>แถวความแข็งเกร็ง กลายเป็นงบความคลาดเคลื่อน</strong> คำว่า “ความคลาดเคลื่อนสะสมตามโซ่” กับ “เฉลี่ยกันระหว่างสามเส้น” คือการแยกพจน์เชิงระบบออกจากพจน์สุ่มใน §8.4.4 พอดี สมมติทุกลิงก์ของทั้งสองเครื่องถูกทำผิดจากแบบไป \( e = 0.10 \) mm เท่ากัน แขนอนุกรมสองลิงก์ต่อกันเป็นสายเดียว ความคลาดเคลื่อนจึงบวกกันตรง ๆ เป็น \( 2e = 0.20 \) mm ส่วนแพลตฟอร์มของเดลต้าถูกยึดด้วยสามโซ่พร้อมกัน แต่ละโซ่ดึงไปคนละทาง ถ้าความผิดของสามโซ่เป็นอิสระต่อกัน ตำแหน่งที่ได้คือค่าเฉลี่ย จึงเหลือราว \( e/\sqrt{3} = 0.058 \) mm คือดีกว่ากัน 3.5 เท่า</span>
+        <span data-lang-en><strong>The stiffness row becomes an error budget.</strong> “Errors accumulate along the chain” against “errors average over the three chains” is precisely the systematic-versus-random split of §8.4.4. Suppose every link of both machines is made \( e = 0.10 \) mm away from its drawing. The serial arm&rsquo;s two links lie in one chain, so the errors add directly to \( 2e = 0.20 \) mm. A delta&rsquo;s platform is held by three chains at once, each pulling a different way; if their errors are independent, the platform takes the average and roughly \( e/\sqrt{3} = 0.058 \) mm remains — 3.5 times better.</span>
+      </p>
+
+      <div class="callout callout--warn">
+        <div class="callout__title"><i class="fa-solid fa-triangle-exclamation"></i> <span data-lang-th>การเฉลี่ยกันเกิดขึ้นก็ต่อเมื่อความผิดเป็นอิสระต่อกัน</span><span data-lang-en>The averaging happens only while the errors are independent</span></div>
+        <p class="mb-0">
+          <span data-lang-th>ตัวเลข \( e/\sqrt{3} \) ตั้งอยู่บนข้อสมมติที่ §8.4.4 เน้นไว้ว่าสำคัญ คือความผิดของสามโซ่ต้องเป็นค่า <em>สุ่ม</em> ที่ไม่เกี่ยวกัน ถ้าทั้งสามโซ่ถูกกลึงบนเครื่องเดียวกันด้วยการตั้งเครื่องชุดเดียวกัน ความผิดจะเอนไปทางเดียวกันทั้งสามเส้น กลายเป็นพจน์เชิงระบบที่ไม่เฉลี่ยกันเลย แพลตฟอร์มจะเพี้ยนไปเต็ม \( e = 0.10 \) mm ไม่ใช่ 0.058 mm ความแข็งเกร็งของโครงสร้างขนานจึงไม่ใช่คุณสมบัติที่ได้มาฟรีจากรูปทรง แต่ได้มาจากการที่ความผิดพลาดในการผลิตไม่สัมพันธ์กัน และนี่คือเหตุผลที่ผู้ผลิตวัดและจับคู่ก้านของเดลต้าทีละชุด ไม่ใช่หยิบจากกองมาประกอบ</span>
+          <span data-lang-en>The figure \( e/\sqrt{3} \) rests on the assumption §8.4.4 insists matters: that the three chains&rsquo; errors are genuinely <em>random</em> and unrelated. Turn all three rods on one machine in one setup and their errors lean the same way, becoming a systematic term that does not average at all — the platform is off by the full \( e = 0.10 \) mm, not 0.058. The stiffness of a parallel structure is therefore not a free gift of its geometry but a consequence of manufacturing errors being uncorrelated, which is why makers measure and match a delta&rsquo;s rods in sets rather than taking them from a bin.</span>
+        </p>
+      </div>
+
+      <p>
+        <span data-lang-th>อีกสามแถวที่เหลือในตารางเป็นเรื่องของรูปแบบสมการ ไม่ใช่ปริมาณ จึงไม่มีตัวเลขให้คำนวณ ส่วนแถวปริภูมิทำงานคำนวณได้เฉพาะฝั่งอนุกรมด้วยสมการ (8.3) ของบทที่ 8 ส่วนโดมใต้ฐานของเดลต้าต้องตัดกันของทรงกลมสามลูกแบบเดียวกับปัญหาเดินหน้าใน §9.6.1 ซึ่งวิชานี้ไม่คำนวณ ให้อ่านจากเอกสารของผู้ผลิตแทน การรู้ว่าแถวใดคำนวณได้และแถวใดต้องเปิดแค็ตตาล็อกก็เป็นส่วนหนึ่งของการออกแบบเช่นกัน</span>
+        <span data-lang-en>The remaining three rows concern the form of the equations rather than a quantity, so there is nothing to compute. The workspace row can be computed on the serial side with equation (8.3) of Chapter 8, while the delta&rsquo;s dome beneath the base requires the same intersection of three spheres as the forward problem of §9.6.1, which this course does not attempt — read it from the maker&rsquo;s data instead. Knowing which rows can be computed and which need a catalogue is itself part of designing.</span>
+      </p>
+
       <!-- ===================== Animation 9.4 ===================== -->
       <figure class="anim" data-anim="ch09-delta">
         <div class="anim__head">
@@ -1214,6 +1262,7 @@
             <li><span data-lang-th>ตารางที่ 9.4 ที่กรอกครบ พร้อมแสดงวิธีคำนวณของจุด P1 อย่างละเอียด</span><span data-lang-en>Table 9.4 completed, with the full working shown for target P1.</span></li>
             <li><span data-lang-th>คำอธิบายว่าจุดใดแก้ไม่ได้และจุดใดอยู่บนจุดเอกฐาน พร้อมสมการที่ใช้ตัดสิน</span><span data-lang-en>A statement of which target has no solution and which is singular, with the equation that decides each.</span></li>
             <li><span data-lang-th>ภาพหน้าจอจากโปรแกรมจำลองที่แสดงท่าทั้งสองชุดของจุด P1</span><span data-lang-en>A screenshot from the simulator showing both poses for target P1.</span></li>
+            <li><span data-lang-th>การเทียบเวลารอบกับความคลาดเคลื่อนที่ปลายของ SCARA ตัวนี้กับเดลต้า ตามวิธีใน §9.6.2 พร้อมข้อสรุปว่าแบบใดเหมาะกับงานหยิบวางระยะ 300 mm มากกว่า และเพราะเหตุใด</span><span data-lang-en>The cycle-time and tip-error comparison of this SCARA against a delta by the method of §9.6.2, with a verdict on which suits a 300 mm pick-and-place better, and why.</span></li>
           </ul>
         </div>
       </div>
@@ -1236,6 +1285,7 @@
         <li><span data-lang-th>ใช้ \( \operatorname{atan2} \) เสมอ เพราะ \( \arctan \) แยกจตุภาคไม่ได้และหารด้วยศูนย์เมื่อ \( x = 0 \)</span><span data-lang-en>Always use \( \operatorname{atan2} \): \( \arctan \) cannot tell the quadrants apart and divides by zero when \( x = 0 \).</span></li>
         <li><span data-lang-th>จุดเอกฐานคือท่าที่ \( \det \mathbf{J} = 0 \) และใกล้จุดนั้นความเร็วข้อต่อที่ต้องใช้พุ่งขึ้นเป็นสัดส่วนกับ \( 1/\lvert\sin\theta_2\rvert \)</span><span data-lang-en>A singularity is a pose where \( \det \mathbf{J} = 0 \), and near it the required joint speed grows as \( 1/\lvert\sin\theta_2\rvert \).</span></li>
         <li><span data-lang-th>หุ่นยนต์ขนานมีสมบัติกลับด้านกับอนุกรมทุกข้อ จลนศาสตร์ย้อนกลับง่าย ไปข้างหน้ายาก มวลเคลื่อนที่น้อย แต่ปริภูมิทำงานแคบ</span><span data-lang-en>A parallel robot reverses every property of a serial one: easy inverse, hard forward, little moving mass, but a small workspace.</span></li>
+        <li><span data-lang-th>สองแถวในตารางเทียบนั้นเป็นตัวเลขได้ มวลที่เคลื่อนที่กลายเป็นเวลารอบผ่านสมการ (8.14) คือเดลต้าเร็วกว่า 2.58 เท่าบนระยะ 300 mm และความแข็งเกร็งกลายเป็นงบความคลาดเคลื่อน คือ \( 2e \) เทียบกับ \( e/\sqrt{3} \) ซึ่งดีกว่ากัน 3.5 เท่า แต่เฉพาะเมื่อความผิดของสามโซ่เป็นอิสระต่อกัน</span><span data-lang-en>Two rows of that comparison become numbers: mass in motion becomes a cycle time through equation (8.14), the delta being 2.58 times faster over 300 mm, and stiffness becomes an error budget, \( 2e \) against \( e/\sqrt{3} \) or 3.5 times better — but only while the three chains&rsquo; errors stay independent.</span></li>
         <li><span data-lang-th>โปรแกรมจำลองคำนวณด้วยค่าออกแบบ จึงตรงกับของจริงได้ไม่เกินความแม่นยำของหุ่นยนต์ตัวนั้น</span><span data-lang-en>A simulator computes with design values, so it can agree with reality only to within that robot&rsquo;s accuracy.</span></li>
       </ul>
 
@@ -1271,7 +1321,7 @@
         </div>
         <div class="deflist__item">
           <div class="deflist__term"><span data-lang-th>หุ่นยนต์ขนาน</span><span data-lang-en>Parallel robot</span></div>
-          <div class="deflist__def"><span data-lang-th>หุ่นยนต์ที่แพลตฟอร์มถูกยึดด้วยโซ่ปิดหลายเส้นพร้อมกัน เช่น เดลต้า ซึ่งแก้จลนศาสตร์ย้อนกลับได้ง่ายแต่ไปข้างหน้ายาก</span><span data-lang-en>A robot whose platform is held by several closed chains at once, such as a delta, for which the inverse is easy and the forward hard</span></div>
+          <div class="deflist__def"><span data-lang-th>หุ่นยนต์ที่แพลตฟอร์มถูกยึดด้วยโซ่ปิดหลายเส้นพร้อมกัน เช่น เดลต้า ซึ่งแก้จลนศาสตร์ย้อนกลับได้ง่ายแต่ไปข้างหน้ายาก ความคลาดเคลื่อนของโซ่แต่ละเส้นเฉลี่ยกันแทนที่จะสะสมกัน ซึ่งเป็นที่มาของความแข็งเกร็ง และเป็นจริงเฉพาะเมื่อความผิดเหล่านั้นเป็นอิสระต่อกัน (§9.6.2)</span><span data-lang-en>A robot whose platform is held by several closed chains at once, such as a delta, for which the inverse is easy and the forward hard. Its chains average their errors rather than accumulating them, which is where its stiffness comes from — and only while those errors are independent (§9.6.2)</span></div>
         </div>
       </div>
     </section>

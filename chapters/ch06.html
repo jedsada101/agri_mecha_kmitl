@@ -129,6 +129,7 @@
         <li><span data-lang-th>คำนวณค่าพุ่งเกิน เวลาขึ้นสูงสุด และเวลาเข้าที่ของระบบอันดับสองจาก \( \zeta \) และ \( \omega_n \)</span><span data-lang-en>Compute overshoot, peak time and settling time of a second-order system from \( \zeta \) and \( \omega_n \).</span></li>
         <li><span data-lang-th>อธิบายผลของอัตราส่วนการหน่วงที่มีต่อรูปร่างของผลตอบสนอง และเลือกค่าที่เหมาะกับงานเกษตร</span><span data-lang-en>Explain how the damping ratio shapes a response, and choose a value suited to an agricultural task.</span></li>
         <li><span data-lang-th>หาค่า \( K, \tau, \theta \) ของแบบจำลอง FOPDT จากข้อมูลการทดสอบขั้นบันไดที่วัดได้จริง</span><span data-lang-en>Obtain \( K, \tau \) and \( \theta \) of a FOPDT model from real step-test data.</span></li>
+        <li><span data-lang-th>ลดรูปพลวัตหลายค่าคงที่เวลาให้เป็น FOPDT ด้วยกฎครึ่งหนึ่ง และตัดสินด้วยตัวเลขว่าแบบจำลองหยาบพอดีหรือหยาบเกินไปสำหรับงานที่กำหนด</span><span data-lang-en>Reduce multi-time-constant dynamics to FOPDT with the half rule, and judge numerically whether the result is coarse enough or too coarse for a given job.</span></li>
       </ul>
     </section>
 
@@ -179,6 +180,83 @@
         <p class="mb-0">
           <span data-lang-th>โรงเรือนหนึ่งหลังมีพลวัตของอากาศ ดิน พืช โครงสร้าง และความชื้นปนกันอยู่ ถ้าสร้างแบบจำลองให้ครบทุกอย่างจะได้สมการหลายสิบตัวที่ไม่มีใครใช้งานจริง สิ่งที่วิศวกรควบคุมต้องการคือแบบจำลองที่ <em>หยาบที่สุดเท่าที่ยังตอบคำถามได้</em> ซึ่งในงานควบคุมอุณหภูมิมักเป็นสมการอันดับหนึ่งเพียงสมการเดียว บวกความหน่วงเวลาอีกหนึ่งค่า</span>
           <span data-lang-en>A greenhouse mixes the dynamics of air, soil, crop, structure and humidity. Model every one of them and you get dozens of equations nobody will ever use. What a control engineer wants is the <em>coarsest model that still answers the question</em> — for temperature control, usually a single first-order equation plus one dead-time figure.</span>
+        </p>
+      </div>
+
+      <h3><span data-lang-th>6.1.1 หยาบได้แค่ไหน จึงยังตอบคำถามได้</span><span data-lang-en>6.1.1 How coarse may it be and still answer the question?</span></h3>
+
+      <p>
+        <span data-lang-th>“แบบจำลองที่หยาบที่สุดเท่าที่ยังตอบคำถามได้” ฟังดูดีแต่ยังไม่ใช่คำสั่งที่ลงมือทำได้ เพราะไม่ได้บอกว่าจะรู้ได้อย่างไรว่าหยาบเกินไปแล้ว คำตอบเป็นขั้นตอนที่ชัดเจนและคำนวณได้ สมมติโรงเรือนหลังหนึ่งมีค่าคงที่เวลาสองค่าต่อกันอยู่ คือ อากาศ \( \tau_1 = 9 \) นาที กับเซนเซอร์และมวลภายใน \( \tau_2 = 2 \) นาที และมีความหน่วงจริงจากการหมุนเวียนอากาศอีก \( \theta_0 = 1 \) นาที</span>
+        <span data-lang-en>&ldquo;The coarsest model that still answers the question&rdquo; sounds right but is not yet an instruction, because it never says how you would know the model had become too coarse. The answer is a definite, computable procedure. Suppose a house has two time constants in series — the air at \( \tau_1 = 9 \) min and the sensor plus internal mass at \( \tau_2 = 2 \) min — plus a genuine dead time of \( \theta_0 = 1 \) min from air circulation.</span>
+      </p>
+
+      <p>
+        <span data-lang-th>การลดรูปเป็น FOPDT ตามสมการ (6.11) ทำได้ด้วย <strong>กฎครึ่งหนึ่ง (half rule)</strong> คือแบ่งค่าคงที่เวลาที่ใหญ่ที่สุดในบรรดาที่จะตัดทิ้ง ครึ่งหนึ่งไปบวกเข้ากับค่าคงที่เวลาหลัก อีกครึ่งหนึ่งไปบวกเข้ากับความหน่วง ส่วนค่าที่เล็กกว่านั้นและความหน่วงจริงให้บวกเข้ากับความหน่วงทั้งก้อน</span>
+        <span data-lang-en>Reducing it to the FOPDT form of equation (6.11) is done with the <strong>half rule</strong>: take the largest of the time constants you intend to discard, give half of it to the dominant time constant and half to the dead time; everything smaller, and any genuine dead time, goes entirely to the dead time.</span>
+      </p>
+
+      <div class="math">$$ \tau \;=\; \tau_1 + \tfrac{1}{2}\tau_2 \;=\; 10\ \text{min}, \qquad
+                        \theta \;=\; \theta_0 + \tfrac{1}{2}\tau_2 \;=\; 2\ \text{min} $$</div>
+
+      <p>
+        <span data-lang-th>ทีนี้ก็วัดได้แล้วว่าหยาบไปหรือยัง โดยเทียบผลตอบสนองขั้นบันไดของแบบจำลองกับของระบบจริง แล้วดูว่าพลาดมากที่สุดกี่เปอร์เซ็นต์ของการเปลี่ยนแปลงทั้งหมด ตารางต่อไปนี้ใช้ \( K = 6 \) °C/kW ตามตัวอย่างคำนวณ 6.2 คือขั้นบันได 1 kW ทำให้อุณหภูมิเปลี่ยนไป 6 °C</span>
+        <span data-lang-en>Now the question becomes measurable: compare the model&rsquo;s step response against the real system&rsquo;s and record the largest discrepancy as a percentage of the total change. The table below uses \( K = 6 \) °C/kW from worked example 6.2, so a 1 kW step moves the temperature by 6 °C.</span>
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th><span data-lang-th>แบบจำลอง</span><span data-lang-en>Model</span></th>
+              <th><span data-lang-th>พารามิเตอร์</span><span data-lang-en>Parameters</span></th>
+              <th>\( \theta/\tau \)</th>
+              <th><span data-lang-th>พลาดมากที่สุด</span><span data-lang-en>Worst error</span></th>
+              <th><span data-lang-th>ตอบคำถามใน §6.1 ได้กี่ข้อ</span><span data-lang-en>Questions of §6.1 answered</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span data-lang-th>อัตราขยายอย่างเดียว</span><span data-lang-en>Gain only</span></td>
+              <td>\( K = 6 \)</td>
+              <td><span data-lang-th>ไม่มี</span><span data-lang-en>none</span></td>
+              <td><span data-lang-th>ถึง 100 % ระหว่างช่วงเปลี่ยน</span><span data-lang-en>up to 100 % during the transient</span></td>
+              <td><span data-lang-th>ข้อเดียว คือขนาดฮีตเตอร์</span><span data-lang-en>one, the heater size</span></td>
+            </tr>
+            <tr>
+              <td><span data-lang-th>FOPDT โดยตัด \( \tau_2 \) ทิ้งเฉย ๆ</span><span data-lang-en>FOPDT, discarding \( \tau_2 \) outright</span></td>
+              <td>\( \tau = 9,\ \theta = 1 \)</td>
+              <td>0.11</td>
+              <td>14.5 % <span data-lang-th>คือ 0.87 °C</span><span data-lang-en>= 0.87 °C</span></td>
+              <td><span data-lang-th>ครบสี่ข้อ แต่ตอบผิดไปทางดีเกินจริง</span><span data-lang-en>all four, but flatteringly wrong</span></td>
+            </tr>
+            <tr>
+              <td><b><span data-lang-th>FOPDT โดยกฎครึ่งหนึ่ง</span><span data-lang-en>FOPDT by the half rule</span></b></td>
+              <td><b>\( \tau = 10,\ \theta = 2 \)</b></td>
+              <td><b>0.20</b></td>
+              <td><b>4.5 % <span data-lang-th>คือ 0.27 °C</span><span data-lang-en>= 0.27 °C</span></b></td>
+              <td><b><span data-lang-th>ครบสี่ข้อ</span><span data-lang-en>all four</span></b></td>
+            </tr>
+            <tr>
+              <td><span data-lang-th>อันดับสองเต็มรูป บวกความหน่วง</span><span data-lang-en>Full second order plus delay</span></td>
+              <td>\( \tau_1 = 9,\ \tau_2 = 2,\ \theta_0 = 1 \)</td>
+              <td><span data-lang-th>ไม่นิยาม</span><span data-lang-en>not defined</span></td>
+              <td><span data-lang-th>0 โดยนิยาม</span><span data-lang-en>0 by definition</span></td>
+              <td><span data-lang-th>ครบสี่ข้อ แต่ต้องวัด \( \tau_2 \) แยกให้ได้ก่อน</span><span data-lang-en>all four, but \( \tau_2 \) must be measured separately first</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        <span data-lang-th>เกณฑ์ตัดสินจึงไม่ใช่ความละเอียดของแบบจำลอง แต่เป็นคำถามเดียวกับ §2.8.1 และ §3.1.2 คือความคลาดเคลื่อนที่งานยอมรับได้เท่าไร ถ้าโจทย์คือคุมอุณหภูมิให้อยู่ในช่วง ±1 °C แบบจำลองกฎครึ่งหนึ่งที่พลาด 0.27 °C ก็ <em>หยาบพอดี</em> ส่วนแบบที่ตัด \( \tau_2 \) ทิ้งพลาด 0.87 °C ซึ่งกินงบไปเกือบทั้งก้อนทั้งที่ยังไม่ได้นับความคลาดเคลื่อนของเซนเซอร์เลยสักนิด จึง <em>หยาบเกินไป</em> ขอให้สังเกตว่าแบบจำลองอันดับสองเต็มรูปไม่ได้ถูกตัดออกเพราะทำนายได้แย่ แต่เพราะมันเรียกข้อมูลที่การทดสอบขั้นบันไดใน §6.6 ให้ไม่ได้</span>
+        <span data-lang-en>The criterion, then, is not how detailed the model is but the same question §2.8.1 and §3.1.2 ask: what error does the job accept? If the specification is to hold temperature within ±1 °C, the half-rule model&rsquo;s 0.27 °C makes it <em>coarse enough</em>, while discarding \( \tau_2 \) gives 0.87 °C, swallowing almost the entire allowance before the sensor&rsquo;s own error has been counted at all, and is therefore <em>too coarse</em>. Note that the full second-order model is ruled out not because it predicts badly but because it demands data the step test of §6.6 cannot supply.</span>
+      </p>
+
+      <div class="callout callout--warn">
+        <div class="callout__title"><i class="fa-solid fa-triangle-exclamation"></i> <span data-lang-th>แบบจำลองที่หยาบเกินไปทำให้จูนเกินตัว</span><span data-lang-en>Too coarse a model leads to over-tuning</span></div>
+        <p class="mb-0">
+          <span data-lang-th>ความเสียหายของการตัด \( \tau_2 \) ทิ้งไม่ได้จบที่ตัวเลข 0.87 °C แต่ไปโผล่ที่บทที่ 7 เพราะ \( \theta/\tau \) ที่อ่านได้กลายเป็น 0.11 แทนที่จะเป็น 0.20 ซึ่งตามเกณฑ์ใน §6.6 เองคือการเลื่อนจาก “ปานกลาง” ไปเป็น “ง่ายมาก” สูตรปรับจูนใน §7.7 ล้วนใช้ \( \theta \) เป็นตัวหาร \( \theta \) ที่เล็กเกินจริงจึงให้อัตราขยายที่ใหญ่เกินจริงตามไปด้วย ผลคือระบบที่คำนวณมาว่าจะนิ่งกลับแกว่งเมื่อใช้งานจริง และคนมักโทษว่าสูตรปรับจูนใช้ไม่ได้ ทั้งที่ความผิดอยู่ที่แบบจำลองตั้งแต่ก่อนจูน</span>
+          <span data-lang-en>The cost of discarding \( \tau_2 \) does not stop at 0.87 °C; it reappears in Chapter 7. The ratio \( \theta/\tau \) now reads 0.11 instead of 0.20, which by §6.6&rsquo;s own thresholds moves the loop from &ldquo;moderate&rdquo; to &ldquo;easy&rdquo;. Every tuning formula in §7.7 divides by \( \theta \), so a dead time that is too small yields a gain that is too large, and a loop computed to be steady hunts in service. The tuning rules usually get the blame, when the fault was in the model before any tuning began.</span>
         </p>
       </div>
     </section>
@@ -474,19 +552,19 @@
       <h3><span data-lang-th>6.3.1 ตัวอย่าง — อุณหภูมิอากาศในโรงเรือน</span><span data-lang-en>6.3.1 Worked example — greenhouse air temperature</span></h3>
 
       <p>
-        <span data-lang-th>พลังงานความร้อนที่สะสมในอากาศคือ \( C\,T \) โดย \( C \) คือความจุความร้อนรวม ความร้อนเข้ามาจากฮีตเตอร์ \( Q \) และจากแสงอาทิตย์ \( Q_{\text{sun}} \) ส่วนความร้อนออกไปทางผนังและหลังคาด้วยอัตราที่แปรตามผลต่างอุณหภูมิ</span>
-        <span data-lang-en>Heat stored in the air is \( C\,T \), where \( C \) is the total heat capacity. Heat arrives from the heater \( Q \) and from the sun \( Q_{\text{sun}} \), and leaves through the walls and roof at a rate proportional to the temperature difference.</span>
+        <span data-lang-th>พลังงานความร้อนที่สะสมในอากาศคือ \( C_{\text{th}}\,T \) โดย \( C_{\text{th}} \) คือความจุความร้อนรวม ความร้อนเข้ามาจากฮีตเตอร์ \( Q \) และจากแสงอาทิตย์ \( Q_{\text{sun}} \) ส่วนความร้อนออกไปทางผนังและหลังคาด้วยอัตราที่แปรตามผลต่างอุณหภูมิ</span>
+        <span data-lang-en>Heat stored in the air is \( C_{\text{th}}\,T \), where \( C_{\text{th}} \) is the total heat capacity. Heat arrives from the heater \( Q \) and from the sun \( Q_{\text{sun}} \), and leaves through the walls and roof at a rate proportional to the temperature difference.</span>
       </p>
 
       <div class="eq">
-        <div class="eq__body">$$ C\,\frac{\mathrm{d}T}{\mathrm{d}t} \;=\; \underbrace{Q + Q_{\text{sun}}}_{\text{เข้า / in}} \;-\; \underbrace{UA\left(T - T_{\text{out}}\right)}_{\text{ออก / out}} $$</div>
+        <div class="eq__body">$$ C_{\text{th}}\,\frac{\mathrm{d}T}{\mathrm{d}t} \;=\; \underbrace{Q + Q_{\text{sun}}}_{\text{เข้า / in}} \;-\; \underbrace{UA\left(T - T_{\text{out}}\right)}_{\text{ออก / out}} $$</div>
         <div class="eq__num">(6.3)</div>
       </div>
 
       <div class="where">
         <span data-lang-th><strong>โดยที่</strong></span><span data-lang-en><strong>where</strong></span>
         <ul>
-          <li>\( C \) — <span data-lang-th>ความจุความร้อนของอากาศและมวลภายใน (J/K)</span><span data-lang-en>heat capacity of the air and internal mass (J/K)</span></li>
+          <li>\( C_{\text{th}} \) — <span data-lang-th>ความจุความร้อนของอากาศและมวลภายใน (J/K) เขียนตัวห้อย th กำกับไว้เพราะ \( C(s) \) ใน §6.2 คือฟังก์ชันถ่ายโอนของตัวควบคุม คนละปริมาณกันคนละหน่วยกัน และวิชานี้เลี่ยงไม่ได้ทั้งคู่ เพราะ \( C(s) \) เป็นสัญลักษณ์มาตรฐานในตำราควบคุมทุกเล่มที่อ้างอิงไว้ท้ายบท</span><span data-lang-en>heat capacity of the air and internal mass (J/K). The subscript is there because \( C(s) \) in §6.2 is the controller&rsquo;s transfer function — a different quantity in different units. Neither letter can be given up: \( C(s) \) is standard in every control text cited at the end of this chapter</span></li>
           <li>\( UA \) — <span data-lang-th>ผลคูณของสัมประสิทธิ์การถ่ายเทความร้อนกับพื้นที่ผิว (W/K)</span><span data-lang-en>the heat-transfer coefficient times the surface area (W/K)</span></li>
           <li>\( T_{\text{out}} \) — <span data-lang-th>อุณหภูมิภายนอก ซึ่งเป็นสิ่งรบกวนตัวหนึ่ง</span><span data-lang-en>the outside temperature, itself a disturbance</span></li>
         </ul>
@@ -498,23 +576,23 @@
       </p>
 
       <div class="eq">
-        <div class="eq__body">$$ \underbrace{\frac{C}{UA}}_{\tau}\,\frac{\mathrm{d}y}{\mathrm{d}t} + y \;=\; \underbrace{\frac{1}{UA}}_{K}\,\left(Q + Q_{\text{sun}}\right) $$</div>
+        <div class="eq__body">$$ \underbrace{\frac{C_{\text{th}}}{UA}}_{\tau}\,\frac{\mathrm{d}y}{\mathrm{d}t} + y \;=\; \underbrace{\frac{1}{UA}}_{K}\,\left(Q + Q_{\text{sun}}\right) $$</div>
         <div class="eq__num">(6.4)</div>
       </div>
 
       <div class="callout callout--tip">
         <div class="callout__title"><i class="fa-solid fa-key"></i> <span data-lang-th>สิ่งที่ได้จากการจัดรูปนี้มีค่ามาก</span><span data-lang-en>What that rearrangement buys</span></div>
         <p class="mb-0">
-          <span data-lang-th>พารามิเตอร์สองตัวของแบบจำลองไม่ใช่ตัวเลขลอย ๆ แต่มีความหมายทางกายภาพชัดเจน: \( \tau = C/UA \) บอกว่า <em>โรงเรือนใหญ่และเก็บความร้อนดีจะช้า</em> ส่วน \( K = 1/UA \) บอกว่า <em>โรงเรือนที่สูญเสียความร้อนมากจะร้อนขึ้นน้อยต่อกำลังฮีตเตอร์หนึ่งวัตต์</em> นั่นแปลว่าการฉีดฉนวนที่หลังคาเพื่อลด \( UA \) จะทำให้ทั้งช้าลงและร้อนง่ายขึ้นพร้อมกัน ซึ่งเป็นข้อสรุปที่อ่านได้จากสมการโดยไม่ต้องทดลอง</span>
-          <span data-lang-en>The model&rsquo;s two parameters are not abstract numbers; each has a physical meaning. \( \tau = C/UA \) says <em>a large, well-insulated house is slow</em>, and \( K = 1/UA \) says <em>a leaky house warms less per watt of heater</em>. So adding roof insulation to reduce \( UA \) makes the house both slower and easier to heat at once — a conclusion read straight off the equation, with no experiment needed.</span>
+          <span data-lang-th>พารามิเตอร์สองตัวของแบบจำลองไม่ใช่ตัวเลขลอย ๆ แต่มีความหมายทางกายภาพชัดเจน: \( \tau = C_{\text{th}}/UA \) บอกว่า <em>โรงเรือนใหญ่และเก็บความร้อนดีจะช้า</em> ส่วน \( K = 1/UA \) บอกว่า <em>โรงเรือนที่สูญเสียความร้อนมากจะร้อนขึ้นน้อยต่อกำลังฮีตเตอร์หนึ่งวัตต์</em> นั่นแปลว่าการฉีดฉนวนที่หลังคาเพื่อลด \( UA \) จะทำให้ทั้งช้าลงและร้อนง่ายขึ้นพร้อมกัน ซึ่งเป็นข้อสรุปที่อ่านได้จากสมการโดยไม่ต้องทดลอง</span>
+          <span data-lang-en>The model&rsquo;s two parameters are not abstract numbers; each has a physical meaning. \( \tau = C_{\text{th}}/UA \) says <em>a large, well-insulated house is slow</em>, and \( K = 1/UA \) says <em>a leaky house warms less per watt of heater</em>. So adding roof insulation to reduce \( UA \) makes the house both slower and easier to heat at once — a conclusion read straight off the equation, with no experiment needed.</span>
         </p>
       </div>
 
       <div class="callout callout--note">
         <div class="callout__title"><i class="fa-solid fa-seedling"></i> <span data-lang-th>ตัวอย่างในงานเกษตรอัจฉริยะ</span><span data-lang-en>In smart-farm practice</span></div>
         <p class="mb-0">
-          <span data-lang-th>สมการเดียวกันใช้ได้กับถังผสมปุ๋ยโดยเปลี่ยนจากสมดุลพลังงานเป็นสมดุลมวล: ปริมาตรถัง \( V \) แทน \( C \) อัตราการไหลออก \( F \) แทน \( UA \) และความเข้มข้นแทนอุณหภูมิ จะได้ \( \tau = V/F \) ซึ่งหมายความว่าถังใบใหญ่ตอบสนองต่อการเติมสารเข้มข้นช้ากว่าถังเล็กตามสัดส่วนปริมาตร นี่คือเหตุผลที่ระบบ fertigation มักใช้ถังผสมขนาดเล็กที่ไหลเวียนเร็ว แทนถังใหญ่ใบเดียว</span>
-          <span data-lang-en>The same equation serves a fertigation tank with a mass balance in place of an energy one: tank volume \( V \) replaces \( C \), outflow \( F \) replaces \( UA \), and concentration replaces temperature, giving \( \tau = V/F \). A large tank therefore responds to a dose of concentrate proportionally more slowly than a small one — which is why fertigation skids favour a small, fast-circulating mixing tank over one big vessel.</span>
+          <span data-lang-th>สมการเดียวกันใช้ได้กับถังผสมปุ๋ยโดยเปลี่ยนจากสมดุลพลังงานเป็นสมดุลมวล: ปริมาตรถัง \( V \) แทน \( C_{\text{th}} \) อัตราการไหลออก \( F \) แทน \( UA \) และความเข้มข้นแทนอุณหภูมิ จะได้ \( \tau = V/F \) ซึ่งหมายความว่าถังใบใหญ่ตอบสนองต่อการเติมสารเข้มข้นช้ากว่าถังเล็กตามสัดส่วนปริมาตร นี่คือเหตุผลที่ระบบ fertigation มักใช้ถังผสมขนาดเล็กที่ไหลเวียนเร็ว แทนถังใหญ่ใบเดียว</span>
+          <span data-lang-en>The same equation serves a fertigation tank with a mass balance in place of an energy one: tank volume \( V \) replaces \( C_{\text{th}} \), outflow \( F \) replaces \( UA \), and concentration replaces temperature, giving \( \tau = V/F \). A large tank therefore responds to a dose of concentrate proportionally more slowly than a small one — which is why fertigation skids favour a small, fast-circulating mixing tank over one big vessel.</span>
         </p>
       </div>
     </section>
@@ -764,8 +842,8 @@
       <h2><span data-lang-th>6.6 หาแบบจำลองจากข้อมูลจริง</span><span data-lang-en>6.6 Identifying a model from real data</span></h2>
 
       <p>
-        <span data-lang-th>ในโรงเรือนจริงเราไม่รู้ค่า \( C \) และ \( UA \) และไม่มีใครอยากวัดมันทีละตัว วิธีที่ใช้จริงคือ <strong>การทดสอบขั้นบันได</strong> คือเพิ่มกำลังฮีตเตอร์ขึ้นทีเดียวแล้วบันทึกอุณหภูมิไว้ จากนั้นอ่านพารามิเตอร์ออกมาจากกราฟ</span>
-        <span data-lang-en>In a real greenhouse we know neither \( C \) nor \( UA \), and nobody wants to measure them separately. The practical method is a <strong>step test</strong>: raise the heater power once, log the temperature, and read the parameters off the curve.</span>
+        <span data-lang-th>ในโรงเรือนจริงเราไม่รู้ค่า \( C_{\text{th}} \) และ \( UA \) และไม่มีใครอยากวัดมันทีละตัว วิธีที่ใช้จริงคือ <strong>การทดสอบขั้นบันได</strong> คือเพิ่มกำลังฮีตเตอร์ขึ้นทีเดียวแล้วบันทึกอุณหภูมิไว้ จากนั้นอ่านพารามิเตอร์ออกมาจากกราฟ</span>
+        <span data-lang-en>In a real greenhouse we know neither \( C_{\text{th}} \) nor \( UA \), and nobody wants to measure them separately. The practical method is a <strong>step test</strong>: raise the heater power once, log the temperature, and read the parameters off the curve.</span>
       </p>
 
       <p>
@@ -853,13 +931,14 @@
             <li><span data-lang-th>คำนวณอัตราส่วน \( \theta/\tau \) ของระบบที่ได้รับ แล้วจัดอันดับร่วมกับกลุ่มอื่นว่าระบบใดควบคุมยากที่สุด</span><span data-lang-en>Compute \( \theta/\tau \) for your system, then rank all four with the other groups to see which is hardest to control.</span></li>
             <li><span data-lang-th>ถ้าต้องการให้ระบบของกลุ่มคุณตอบสนองเร็วขึ้นเป็นสองเท่า จะต้องเปลี่ยน <em>อะไรในทางกายภาพ</em> ไม่ใช่เปลี่ยนในโปรแกรม</span><span data-lang-en>To make your system respond twice as fast, what would you change <em>physically</em> — not in software?</span></li>
             <li><span data-lang-th>ระบุแหล่งที่มาของความหน่วงเวลา \( \theta \) ในระบบของคุณอย่างน้อยหนึ่งแหล่ง</span><span data-lang-en>Name at least one physical source of the dead time \( \theta \) in your system.</span></li>
-            <li><span data-lang-th>ถ้าเซนเซอร์ที่ใช้วัดมีค่าคงที่เวลาของตัวเองเท่ากับ 20% ของ \( \tau \) ที่วัดได้ ค่าที่อ่านได้จะคลาดเคลื่อนไปทางใด</span><span data-lang-en>If the sensor itself has a time constant equal to 20% of the measured \( \tau \), in which direction is your estimate wrong?</span></li>
+            <li><span data-lang-th>ถ้าเซนเซอร์ที่ใช้วัดมีค่าคงที่เวลาของตัวเองเท่ากับ 20% ของ \( \tau \) ที่วัดได้ ค่าที่อ่านได้จะคลาดเคลื่อนไปทางใด แล้วให้แก้ด้วยกฎครึ่งหนึ่งใน §6.1.1 พร้อมระบุ \( \tau \) และ \( \theta \) ที่แก้แล้ว และตอบว่า \( \theta/\tau \) ใหม่ย้ายระบบของกลุ่มไปอยู่ชั้นความยากอื่นหรือไม่</span><span data-lang-en>If the sensor itself has a time constant equal to 20% of the measured \( \tau \), in which direction is your estimate wrong? Correct it with the half rule of §6.1.1, give the corrected \( \tau \) and \( \theta \), and say whether the corrected \( \theta/\tau \) moves your system into a different difficulty band.</span></li>
           </ol>
 
           <h4><span data-lang-th>สิ่งที่ต้องส่ง</span><span data-lang-en>What to hand in</span></h4>
           <ul class="checklist">
             <li><span data-lang-th>กราฟที่ทำเครื่องหมายจุด \( t_{28} \), \( t_{63} \) และค่าสุดท้ายไว้ชัดเจน</span><span data-lang-en>The plot with \( t_{28} \), \( t_{63} \) and the final value clearly marked.</span></li>
             <li><span data-lang-th>ฟังก์ชันถ่ายโอนพร้อมหน่วยของ \( K \) ที่ถูกต้อง</span><span data-lang-en>The transfer function, with correct units on \( K \).</span></li>
+            <li><span data-lang-th>ค่า \( \tau \) และ \( \theta \) ที่แก้ด้วยกฎครึ่งหนึ่งแล้ว พร้อม \( \theta/\tau \) ก่อนและหลังแก้</span><span data-lang-en>The half-rule corrected \( \tau \) and \( \theta \), with \( \theta/\tau \) before and after the correction.</span></li>
             <li><span data-lang-th>คำตอบของคำถามตีความทั้งสี่ข้อ ความยาวไม่เกินครึ่งหน้า</span><span data-lang-en>Answers to the four interpretation questions, in no more than half a page.</span></li>
           </ul>
         </div>
@@ -873,10 +952,11 @@
 
       <ul>
         <li><span data-lang-th>แบบจำลองที่ดีคือแบบที่หยาบที่สุดเท่าที่ยังตอบคำถามที่ถามได้ ไม่ใช่แบบที่ละเอียดที่สุด</span><span data-lang-en>The best model is the coarsest one that still answers the question, not the most detailed.</span></li>
+        <li><span data-lang-th>“หยาบพอดี” วัดได้ ไม่ใช่เรื่องรสนิยม ลดรูปด้วยกฎครึ่งหนึ่ง \( \tau = \tau_1 + \tau_2/2 \) และ \( \theta = \theta_0 + \tau_2/2 \) แล้วเทียบความพลาดสูงสุดของผลตอบสนองกับความคลาดเคลื่อนที่งานยอมรับได้</span><span data-lang-en>“Coarse enough” is measurable rather than a matter of taste: reduce with the half rule, \( \tau = \tau_1 + \tau_2/2 \) and \( \theta = \theta_0 + \tau_2/2 \), then test the worst step-response error against the tolerance the job allows.</span></li>
         <li><span data-lang-th>แผนภาพบล็อกคือสมการที่วาดออกมา และยุบได้ด้วยกฎสามข้อในสมการ (6.1)</span><span data-lang-en>A block diagram is an equation drawn out, reducible by the three rules of equation (6.1).</span></li>
         <li><span data-lang-th>ตัวส่วนของวงรอบปิดคือ \( 1 + \) ผลคูณของทุกบล็อกรอบวง ซึ่งเป็นปริมาณเดียวที่ตัดสินทั้งความแม่นยำและเสถียรภาพ</span><span data-lang-en>A closed loop&rsquo;s denominator is \( 1 + \) the product of every block around it — the one quantity governing both accuracy and stability.</span></li>
         <li><span data-lang-th>แบบจำลองเริ่มจากประโยคเดียว คือ อัตราการสะสม เท่ากับ เข้า ลบ ออก</span><span data-lang-en>Every model starts from one sentence: accumulation equals in minus out.</span></li>
-        <li><span data-lang-th>ในระบบความร้อน \( \tau = C/UA \) และ \( K = 1/UA \) ซึ่งทั้งคู่มีความหมายทางกายภาพที่จับต้องได้</span><span data-lang-en>In a thermal system \( \tau = C/UA \) and \( K = 1/UA \), both with tangible physical meaning.</span></li>
+        <li><span data-lang-th>ในระบบความร้อน \( \tau = C_{\text{th}}/UA \) และ \( K = 1/UA \) ซึ่งทั้งคู่มีความหมายทางกายภาพที่จับต้องได้</span><span data-lang-en>In a thermal system \( \tau = C_{\text{th}}/UA \) and \( K = 1/UA \), both with tangible physical meaning.</span></li>
         <li><span data-lang-th>ระบบอันดับหนึ่งไปถึง 63.2% ที่ \( t = \tau \) และถือว่าเข้าที่ที่ \( 5\tau \) โดยไม่มีวันพุ่งเกิน</span><span data-lang-en>A first-order system reaches 63.2% at \( t = \tau \), settles by \( 5\tau \), and never overshoots.</span></li>
         <li><span data-lang-th>ค่าพุ่งเกินของระบบอันดับสองขึ้นกับ \( \zeta \) เพียงตัวเดียว ส่วน \( \omega_n \) กำหนดเพียงความเร็ว</span><span data-lang-en>A second-order system&rsquo;s overshoot depends on \( \zeta \) alone; \( \omega_n \) sets only the speed.</span></li>
         <li><span data-lang-th>อัตราส่วน \( \theta/\tau \) บอกความยากของการควบคุมได้ทันที ต่ำกว่า 0.2 ง่าย เกิน 1.0 ยาก</span><span data-lang-en>The ratio \( \theta/\tau \) states at once how hard a loop will be: below 0.2 easy, beyond 1.0 difficult.</span></li>
@@ -903,6 +983,10 @@
         <div class="deflist__item">
           <div class="deflist__term">Natural frequency \( \omega_n \)</div>
           <div class="deflist__def"><span data-lang-th>ความถี่ที่ระบบจะแกว่งหากไม่มีการหน่วงเลย กำหนดความเร็วโดยรวมของผลตอบสนอง</span><span data-lang-en>The frequency a system would ring at with no damping, setting the overall speed of response</span></div>
+        </div>
+        <div class="deflist__item">
+          <div class="deflist__term"><span data-lang-th>กฎครึ่งหนึ่ง</span><span data-lang-en>Half rule</span></div>
+          <div class="deflist__def"><span data-lang-th>วิธีลดรูปพลวัตหลายค่าคงที่เวลาให้เหลือ FOPDT โดยยกครึ่งหนึ่งของค่าคงที่เวลาที่ใหญ่ที่สุดที่จะตัดทิ้งไปให้ \( \tau \) และอีกครึ่งไปให้ \( \theta \)</span><span data-lang-en>Reducing multi-time-constant dynamics to FOPDT by giving half of the largest discarded time constant to \( \tau \) and half to \( \theta \)</span></div>
         </div>
         <div class="deflist__item">
           <div class="deflist__term">FOPDT</div>
@@ -932,6 +1016,7 @@
         <li>Åström, K. J., &amp; Murray, R. M. (2021). <em>Feedback Systems: An Introduction for Scientists and Engineers</em> (2nd ed.). Princeton University Press.</li>
         <li>Åström, K. J., &amp; Hägglund, T. (2006). <em>Advanced PID Control</em>. ISA. <span data-lang-th>— ความสำคัญของอัตราส่วน \( \theta/\tau \) ต่อความยากของการควบคุม</span><span data-lang-en>— why the \( \theta/\tau \) ratio governs how hard a loop is to control.</span></li>
         <li>Ljung, L. (1999). <em>System Identification: Theory for the User</em> (2nd ed.). Prentice Hall.</li>
+        <li>Skogestad, S. (2003). Simple analytic rules for model reduction and PID controller tuning. <em>Journal of Process Control</em>, 13(4), 291&ndash;309. <span data-lang-th>— ที่มาของกฎครึ่งหนึ่งใน §6.1.1 และของสูตรปรับจูนที่ใช้ \( \tau \) กับ \( \theta \) เป็นอินพุต</span><span data-lang-en>— the source of the half rule in §6.1.1, and of tuning rules that take \( \tau \) and \( \theta \) as their inputs.</span></li>
         <li>van Straten, G., van Willigenburg, G., van Henten, E., &amp; van Ooteghem, R. (2010). <em>Optimal Control of Greenhouse Cultivation</em>. CRC Press. <span data-lang-th>— แบบจำลองพลวัตของสภาพอากาศในโรงเรือน</span><span data-lang-en>— dynamic models of the greenhouse climate.</span></li>
         <li>Bot, G. P. A. (1983). <em>Greenhouse Climate: From Physical Processes to a Dynamic Model</em> (Doctoral dissertation). Wageningen University.</li>
         <li>Shamshiri, R. R., Kalantari, F., Ting, K. C., Thorp, K. R., Hameed, I. A., Weltzien, C., Ahmad, D., &amp; Shad, Z. M. (2018). Advances in greenhouse automation and controlled environment agriculture: A transition to plant factories and urban agriculture. <em>International Journal of Agricultural and Biological Engineering, 11</em>(1), 1–22.</li>

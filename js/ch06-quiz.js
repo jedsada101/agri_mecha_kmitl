@@ -69,8 +69,8 @@ AMRQuiz.mount('ch06-pre', {
     },
     {
       q: {
-        th: 'โรงเรือนหนึ่งติดฉนวนที่หลังคาเพิ่ม ทำให้ค่า \\( UA \\) ลดลงครึ่งหนึ่ง จากสมการ \\( \\tau = C/UA \\) และ \\( K = 1/UA \\) ผลที่ตามมาคือข้อใด',
-        en: 'A greenhouse gains roof insulation, halving \\( UA \\). From \\( \\tau = C/UA \\) and \\( K = 1/UA \\), what follows?'
+        th: 'โรงเรือนหนึ่งติดฉนวนที่หลังคาเพิ่ม ทำให้ค่า \\( UA \\) ลดลงครึ่งหนึ่ง จากสมการ \\( \\tau = C_{\\text{th}}/UA \\) และ \\( K = 1/UA \\) ผลที่ตามมาคือข้อใด',
+        en: 'A greenhouse gains roof insulation, halving \\( UA \\). From \\( \\tau = C_{\\text{th}}/UA \\) and \\( K = 1/UA \\), what follows?'
       },
       options: [
         { th: 'ค่าคงที่เวลาเพิ่มเป็นสองเท่า และอุณหภูมิที่ได้ต่อกำลังฮีตเตอร์หนึ่งวัตต์ลดลงครึ่งหนึ่ง', en: 'The time constant doubles, and the temperature gained per watt of heater halves' },
@@ -296,8 +296,8 @@ AMRQuiz.mount('ch06-post', {
       ],
       answer: 3,
       explain: {
-        th: 'จากสมการ (6.4) ทั้ง \\( \\tau = C/UA \\) และ \\( K = 1/UA \\) มี \\( UA \\) อยู่ที่ตัวส่วน การเพิ่ม \\( UA \\) จึงลดทั้งคู่พร้อมกัน กล่องจะร้อนได้น้อยลงต่อกำลังหนึ่งวัตต์ แต่ก็เข้าสู่ค่าสุดท้ายเร็วขึ้นด้วย',
-        en: 'From equation (6.4) both \\( \\tau = C/UA \\) and \\( K = 1/UA \\) carry \\( UA \\) in the denominator, so raising it lowers both at once: the box warms less per watt, but reaches its final value sooner.'
+        th: 'จากสมการ (6.4) ทั้ง \\( \\tau = C_{\\text{th}}/UA \\) และ \\( K = 1/UA \\) มี \\( UA \\) อยู่ที่ตัวส่วน การเพิ่ม \\( UA \\) จึงลดทั้งคู่พร้อมกัน กล่องจะร้อนได้น้อยลงต่อกำลังหนึ่งวัตต์ แต่ก็เข้าสู่ค่าสุดท้ายเร็วขึ้นด้วย',
+        en: 'From equation (6.4) both \\( \\tau = C_{\\text{th}}/UA \\) and \\( K = 1/UA \\) carry \\( UA \\) in the denominator, so raising it lowers both at once: the box warms less per watt, but reaches its final value sooner.'
       }
     },
     {

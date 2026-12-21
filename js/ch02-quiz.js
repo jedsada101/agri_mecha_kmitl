@@ -290,7 +290,7 @@ AMRQuiz.mount('ch02-post', {
       options: [
         { th: 'สิ่งรบกวนในช่วงบ่ายมีขนาดใหญ่เกินกว่าที่ระบบป้อนกลับชนิดใดจะรับมือได้ตามหลักการ', en: 'The afternoon disturbance is simply beyond what any feedback scheme can handle in principle' },
         { th: 'ระบบใช้การป้อนไปข้างหน้าเพียงอย่างเดียว จึงไม่มีการตรวจสอบผลลัพธ์จริงที่เกิดขึ้นเลย', en: 'The scheme is feedforward only, so the real outcome is never checked at all' },
-        { th: 'อัตราขยายของตัวควบคุมต่ำเกินไป ทำให้ความคลาดเคลื่อนสถานะคงตัวสูงในช่วงที่แดดแรง', en: 'Controller gain is too low, leaving a large steady-state error when the sun is strong' },
+        { th: 'อัตราขยายของตัวควบคุมต่ำเกินไป ทำให้ความคลาดเคลื่อนสถานะคงตัวสูงขึ้นมากในช่วงบ่ายที่แดดแรง', en: 'Controller gain is too low, leaving a large steady-state error in the strong afternoon sun' },
         { th: 'เซนเซอร์ติดตั้งในจุดที่ไม่เป็นตัวแทน เช่น ในที่ร่ม จึงอ่านค่าต่ำกว่าอุณหภูมิที่พืชได้รับจริง', en: 'The sensor sits in an unrepresentative spot, such as shade, reading below what the crop feels' }
       ],
       answer: 3,

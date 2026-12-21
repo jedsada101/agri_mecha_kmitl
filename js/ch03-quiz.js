@@ -72,7 +72,7 @@ AMRQuiz.mount('ch03-pre', {
         en: 'A 24 VDC solenoid is wired to a MOSFET module with no diode across the coil. What should be expected?'
       },
       options: [
-        { th: 'ขดลวดของวาล์วจะร้อนเกินพิกัดอย่างรวดเร็ว เพราะกระแสไหลวนอยู่ในขดลวดตลอดเวลา', en: 'The coil overheats rapidly, since current circulates in it continuously' },
+        { th: 'ขดลวดของวาล์วจะร้อนเกินพิกัดอย่างรวดเร็ว เพราะกระแสไหลวนอยู่ในขดลวดตลอดเวลา', en: 'The coil overheats past its rating rapidly, since current circulates in it continuously' },
         { th: 'วาล์วจะเปิดไม่สุดเพราะกระแสที่ไหลผ่านขดลวดต่ำกว่าพิกัดที่ผู้ผลิตกำหนดไว้', en: 'The valve never fully opens, coil current staying below the maker&rsquo;s rating' },
         { th: 'มอสเฟตมีโอกาสเสียหายตอนตัดกระแส เพราะพลังงานในสนามแม่เหล็กปล่อยกลับเป็นแรงดันสูง', en: 'The MOSFET is liable to fail at switch-off, the magnetic energy returning as a high voltage' },
         { th: 'วาล์วจะตอบสนองช้าลงราวหนึ่งรอบสแกน เพราะไม่มีเส้นทางให้กระแสไหลวนขณะเปลี่ยนสถานะ', en: 'The valve responds about one scan slower, lacking a path for current while switching' }
@@ -203,9 +203,9 @@ AMRQuiz.mount('ch03-post', {
         en: 'Belt vibration with components up to 40 Hz must be measured on a PLC that samples 60 times a second. What should be done?'
       },
       options: [
-        { th: 'สุ่มที่ 60 Hz แล้วใช้ซอฟต์แวร์กรองสัญญาณที่เกิดจากอะไลอะซิงออกหลังจากเก็บข้อมูลแล้ว', en: 'Sample at 60 Hz and filter the aliased content out in software afterwards' },
-        { th: 'เพิ่มความละเอียดของ ADC จาก 12 บิตเป็น 16 บิต เพื่อให้แยกแยะสัญญาณที่ความถี่สูงได้ดีขึ้น', en: 'Raise ADC resolution from 12 to 16 bits, to resolve the high-frequency content better' },
-        { th: 'สุ่มที่ 60 Hz ได้เลย เพราะสูงกว่าความถี่สูงสุดของสัญญาณที่ต้องการวัดอยู่แล้ว', en: 'Sample at 60 Hz as it is, being already above the signal&rsquo;s highest component' },
+        { th: 'สุ่มที่ 60 Hz แล้วใช้ซอฟต์แวร์กรองสัญญาณที่เกิดจากอะไลอะซิงออกหลังจากเก็บข้อมูลแล้ว', en: 'Sample at 60 Hz and then filter the content produced by aliasing out in software afterwards' },
+        { th: 'เพิ่มความละเอียดของ ADC จาก 12 บิตเป็น 16 บิต เพื่อให้แยกแยะสัญญาณที่ความถี่สูงได้ดีขึ้น', en: 'Raise the ADC resolution from 12 bits to 16 bits, to resolve the high-frequency content better' },
+        { th: 'สุ่มที่ 60 Hz ได้เลย เพราะสูงกว่าความถี่สูงสุดของสัญญาณที่ต้องการวัดอยู่แล้ว', en: 'Sample at 60 Hz as it is, being already above the highest component to be measured' },
         { th: 'ใส่วงจรกรองความถี่ต่ำผ่านตัดที่ราว 25 Hz ก่อนเข้า ADC และยอมรับว่าจะไม่เห็นเหนือ 25 Hz', en: 'Fit a low-pass filter cutting near 25 Hz ahead of the ADC, accepting that nothing above it is seen' }
       ],
       answer: 3,
@@ -254,8 +254,8 @@ AMRQuiz.mount('ch03-post', {
         en: 'A weeding robot&rsquo;s 500 PPR encoder through 30:1 gearing on a 120 mm wheel resolves 6.3 µm per count, yet in-field distance is off by 12%. Which conclusion holds?'
       },
       options: [
-        { th: 'เส้นผ่านศูนย์กลางล้อที่ใช้คำนวณผิดไปจากความจริง ควรวัดล้อใหม่แล้วแก้ค่าในโปรแกรม', en: 'The wheel diameter used is wrong; measure it again and correct the program' },
-        { th: 'เอนโคเดอร์มีความละเอียดไม่พอ ควรเปลี่ยนเป็นรุ่น 2000 PPR เพื่อลดความคลาดเคลื่อนลง', en: 'The encoder lacks resolution; a 2000 PPR unit would cut the error' },
+        { th: 'เส้นผ่านศูนย์กลางล้อที่ใช้คำนวณผิดไปจากความจริง ควรวัดล้อใหม่แล้วแก้ค่าในโปรแกรม', en: 'The wheel diameter used in the calculation is wrong; measure it again and correct the program' },
+        { th: 'เอนโคเดอร์มีความละเอียดไม่พอ ควรเปลี่ยนเป็นรุ่น 2000 PPR เพื่อลดความคลาดเคลื่อนลง', en: 'The encoder lacks resolution; changing to a 2000 PPR unit would cut the error down' },
         { th: 'ความแม่นยำถูกจำกัดด้วยการลื่นไถลของล้อ ไม่ใช่ด้วยเอนโคเดอร์ จึงต้องรวมข้อมูลจากแหล่งอื่น', en: 'Accuracy is capped by wheel slip, not the encoder, so another data source must be fused in' },
         { th: 'อัตราทดของเกียร์สูงเกินไป ทำให้ความคลาดเคลื่อนของเอนโคเดอร์ถูกขยายขึ้น 30 เท่าที่ล้อ', en: 'The gear ratio is too high, multiplying encoder error thirtyfold at the wheel' }
       ],

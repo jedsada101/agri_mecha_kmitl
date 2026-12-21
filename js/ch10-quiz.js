@@ -142,8 +142,8 @@ AMRQuiz.mount('ch10-pre', {
       options: [
         { th: 'เพราะรางบังคับการเคลื่อนที่ไว้ทางเดียว การนับรอบล้อบนรางจึงระบุตำแหน่งได้แม่นพอ', en: 'Because the rail constrains the motion to one direction, so wheel counts on it suffice' },
         { th: 'เพราะรถวิ่งช้ามาก ความคลาดเคลื่อนสะสมจึงน้อยจนไม่ต้องแก้ไขด้วยเซนเซอร์อื่น', en: 'Because it moves so slowly that the accumulated error never needs correcting' },
-        { th: 'เพราะโรงเรือนมีขนาดเล็ก ระยะทางที่วิ่งจึงสั้นเกินกว่าที่ความคลาดเคลื่อนจะโตได้', en: 'Because a greenhouse is small, so the distances are too short for error to grow' },
-        { th: 'เพราะโรงเรือนเป็นพื้นที่ปิด สัญญาณดาวเทียมเข้าไม่ถึง จึงต้องใช้วิธีอื่นแทนอยู่แล้ว', en: 'Because a greenhouse is enclosed and satellite signals cannot reach it anyway' }
+        { th: 'เพราะโรงเรือนมีขนาดเล็ก ระยะทางที่วิ่งจึงสั้นเกินกว่าที่ความคลาดเคลื่อนจะโตได้', en: 'Because a greenhouse is small, so the distances run are too short for error to grow' },
+        { th: 'เพราะโรงเรือนเป็นพื้นที่ปิด สัญญาณดาวเทียมเข้าไม่ถึง จึงต้องใช้วิธีอื่นแทนอยู่แล้ว', en: 'Because a greenhouse is enclosed and satellite signals cannot reach inside it anyway' }
       ],
       answer: 0,
       explain: {
@@ -322,7 +322,7 @@ AMRQuiz.mount('ch10-post', {
         en: 'A controller that works beautifully in Webots fails completely on the real vehicle. What should be checked first?'
       },
       options: [
-        { th: 'ขั้วของมอเตอร์ทั้งสองข้าง ซึ่งอาจต่อสลับกันจนรถเลี้ยวไปคนละทิศกับที่สั่งไว้', en: 'The polarity of both motors, which may be swapped so the vehicle turns the wrong way' },
+        { th: 'ขั้วของมอเตอร์ทั้งสองข้าง ซึ่งอาจต่อสลับกันจนรถเลี้ยวไปคนละทิศกับที่สั่งไว้', en: 'The polarity of both motors, which may be swapped so the vehicle turns opposite to the command' },
         { th: 'ความเร็วของคอมพิวเตอร์บนรถ ซึ่งอาจประมวลผลไม่ทันคาบการควบคุมที่ตั้งไว้ในโปรแกรม', en: 'The speed of the on-board computer, which may not keep up with the control period' },
         { th: 'ค่าสัมประสิทธิ์เสียดทานที่ตั้งไว้ ซึ่งอาจต่างจากของจริงจนความลื่นไถลไม่ตรงกัน', en: 'The friction coefficients set, which may differ enough that the slip does not match' },
         { th: 'ตัวควบคุมอาจใช้ตำแหน่งจริงจากโหนด Supervisor ซึ่งเป็นข้อมูลที่รถจริงไม่มีทางรู้', en: 'Whether the controller used the Supervisor&rsquo;s true pose, which a real vehicle cannot know' }

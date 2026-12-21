@@ -187,8 +187,8 @@ AMRQuiz.mount('ch08-post', {
       },
       options: [
         { th: '478 mm จากการหักโมเมนต์ของมือจับออกจากพิกัดก่อน แล้วจึงหารด้วยน้ำหนักชิ้นงาน', en: '478 mm, deducting the gripper&rsquo;s own moment first, then dividing by the part&rsquo;s weight' },
-        { th: '510 mm จากการหารพิกัดโมเมนต์ด้วยน้ำหนักชิ้นงานโดยไม่คิดโมเมนต์ของมือจับเลย', en: '510 mm, dividing the rating by the part&rsquo;s weight and ignoring the gripper entirely' },
-        { th: '364 mm จากการรวมมวลของมือจับกับชิ้นงานเข้าด้วยกันแล้วถือว่าอยู่ที่ระยะเดียวกัน', en: '364 mm, adding the two masses and treating them as acting at one distance' },
+        { th: '510 mm จากการหารพิกัดโมเมนต์ด้วยน้ำหนักชิ้นงานโดยไม่คิดโมเมนต์ของมือจับเลย', en: '510 mm, dividing the moment rating by the part&rsquo;s weight and ignoring the gripper entirely' },
+        { th: '364 mm จากการรวมมวลของมือจับกับชิ้นงานเข้าด้วยกันแล้วถือว่าอยู่ที่ระยะเดียวกัน', en: '364 mm, adding the two masses together and treating them as acting at one distance' },
         { th: '239 mm จากการเผื่อความปลอดภัยสองเท่าเพิ่มเข้าไปในพิกัดโมเมนต์ที่ผู้ผลิตให้มา', en: '239 mm, applying a further factor of two to the manufacturer&rsquo;s moment rating' }
       ],
       answer: 0,
@@ -220,9 +220,9 @@ AMRQuiz.mount('ch08-post', {
         en: 'In Animation 8.2, pressing Calibrated without touching the scatter slider does what to the two figures?'
       },
       options: [
-        { th: 'ทั้งสองค่าคงเดิม เพราะการสอบเทียบเปลี่ยนเพียงค่าที่แสดงบนจอ ไม่ได้เปลี่ยนการเคลื่อนที่', en: 'Both hold, calibration changing only what is displayed rather than the motion' },
+        { th: 'ทั้งสองค่าคงเดิม เพราะการสอบเทียบเปลี่ยนเพียงค่าที่แสดงบนจอ ไม่ได้เปลี่ยนการเคลื่อนที่', en: 'Both hold, calibration changing only what is displayed rather than the motion itself' },
         { th: 'ความแม่นยำดีขึ้นจนเกือบศูนย์ ส่วนความเที่ยงตรงคงเดิม เพราะขนาดของกลุ่มจุดไม่เปลี่ยน', en: 'Accuracy improves to near zero while repeatability holds, the cluster&rsquo;s size being unchanged' },
-        { th: 'ความเที่ยงตรงดีขึ้นจนเกือบศูนย์ ส่วนความแม่นยำคงเดิม เพราะกลุ่มจุดยังอยู่ที่เดิม', en: 'Repeatability improves to near zero while accuracy holds, the cluster staying where it was' },
+        { th: 'ความเที่ยงตรงดีขึ้นจนเกือบศูนย์ ส่วนความแม่นยำคงเดิม เพราะกลุ่มจุดยังอยู่ที่เดิม', en: 'Repeatability improves to near zero while accuracy holds, the cluster of points staying where it was' },
         { th: 'ทั้งสองค่าดีขึ้นในสัดส่วนเท่ากัน เพราะการสอบเทียบแก้ความคลาดเคลื่อนทุกชนิดพร้อมกัน', en: 'Both improve in equal proportion, calibration correcting every kind of error at once' }
       ],
       answer: 1,

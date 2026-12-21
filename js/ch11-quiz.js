@@ -21,10 +21,10 @@ AMRQuiz.mount('ch11-pre', {
         en: 'Where should a greenhouse temperature control loop actually run?'
       },
       options: [
-        { th: 'บนคอมพิวเตอร์เฝ้าระวังในฟาร์ม เพราะอยู่ใกล้และเห็นข้อมูลของทุกโรงเรือนพร้อมกัน', en: 'On the farm&rsquo;s supervisory PC, which is nearby and sees every house at once' },
+        { th: 'บนคอมพิวเตอร์เฝ้าระวังในฟาร์ม เพราะอยู่ใกล้และเห็นข้อมูลของทุกโรงเรือนพร้อมกัน', en: 'On the farm&rsquo;s supervisory PC, which is nearby and sees the data from every house at once' },
         { th: 'ในตัวควบคุมที่หน้างาน เพราะต้องทำงานต่อได้แม้เครือข่ายและชั้นบนทั้งหมดหายไป', en: 'In the field controller, so that it carries on when the network and every layer above it vanish' },
-        { th: 'กระจายอยู่ทั้งสามแห่ง เพื่อให้แต่ละแห่งสำรองกันเองเมื่อแห่งใดแห่งหนึ่งขัดข้อง', en: 'Spread across all three, so each can back the others up when one fails' },
-        { th: 'บนเซิร์ฟเวอร์คลาวด์ เพราะมีกำลังประมวลผลสูงและปรับปรุงอัลกอริทึมได้จากระยะไกล', en: 'On a cloud server, which has the processing power and can be improved remotely' }
+        { th: 'กระจายอยู่ทั้งสามแห่ง เพื่อให้แต่ละแห่งสำรองกันเองเมื่อแห่งใดแห่งหนึ่งขัดข้อง', en: 'Spread across all three, so that each can back the others up when any one of them fails' },
+        { th: 'บนเซิร์ฟเวอร์คลาวด์ เพราะมีกำลังประมวลผลสูงและปรับปรุงอัลกอริทึมได้จากระยะไกล', en: 'On a cloud server, which has the processing power and whose algorithm can be improved remotely' }
       ],
       answer: 1,
       explain: {
@@ -38,7 +38,7 @@ AMRQuiz.mount('ch11-pre', {
         en: 'A proposal states that &ldquo;the system communicates with MQTT&rdquo;. Is that enough to judge its data rate and power?'
       },
       options: [
-        { th: 'เพียงพอ เพราะ MQTT ออกแบบมาสำหรับอุปกรณ์พลังงานต่ำ จึงประหยัดพลังงานเสมอ', en: 'Yes: MQTT was designed for low-power devices, so it is always economical' },
+        { th: 'เพียงพอ เพราะ MQTT ออกแบบมาสำหรับอุปกรณ์พลังงานต่ำ จึงประหยัดพลังงานเสมอในทุกกรณี', en: 'Yes: MQTT was designed for low-power devices, so it is always economical in every case' },
         { th: 'ไม่เพียงพอ เพราะยังต้องรู้จำนวนอุปกรณ์ด้วย แต่ชนิดของเครือข่ายไม่สำคัญนัก', en: 'No: the number of devices is also needed, though the kind of network matters little' },
         { th: 'เพียงพอ เพราะ MQTT กำหนดอัตราข้อมูลและการใช้พลังงานไว้ในมาตรฐานของตัวเองแล้ว', en: 'Yes: MQTT fixes the data rate and the power draw in its own specification' },
         { th: 'ไม่เพียงพอ เพราะ MQTT เป็นโพรโทคอลที่วิ่งบนเครือข่ายอื่น ซึ่งเป็นตัวกำหนดข้อจำกัดจริง', en: 'No: MQTT is a protocol riding on some other network, and that network sets the real limits' }
@@ -106,10 +106,10 @@ AMRQuiz.mount('ch11-pre', {
         en: 'A requirement reads &ldquo;the system shall operate reliably&rdquo;. What should be done with it?'
       },
       options: [
-        { th: 'รับไว้ได้ เพราะความน่าเชื่อถือเป็นเรื่องที่ทุกฝ่ายเข้าใจตรงกันอยู่แล้วโดยไม่ต้องนิยาม', en: 'Accept it: everyone already understands reliability without defining it' },
+        { th: 'รับไว้ได้ เพราะความน่าเชื่อถือเป็นเรื่องที่ทุกฝ่ายเข้าใจตรงกันอยู่แล้วโดยไม่ต้องนิยาม', en: 'Accept it: everyone already understands reliability the same way without defining it' },
         { th: 'เขียนใหม่ให้เป็นตัวเลขที่วัดได้ เพราะข้อกำหนดที่ทดสอบไม่ได้คือข้อกำหนดที่ยังไม่ชัดพอ', en: 'Rewrite it as a number that can be measured: a requirement that cannot be tested is not yet clear' },
         { th: 'ย้ายไปไว้ในส่วนของความต้องการของผู้ใช้ แล้วปล่อยให้ผู้รับเหมาตีความเอาเองตามเหมาะสม', en: 'Move it into the user needs and let the contractor interpret it as seems fit' },
-        { th: 'ตัดทิ้ง เพราะความน่าเชื่อถือเป็นผลที่ตามมาจากการออกแบบที่ดี ไม่ใช่สิ่งที่กำหนดได้ล่วงหน้า', en: 'Delete it: reliability follows from good design rather than being specifiable in advance' }
+        { th: 'ตัดทิ้ง เพราะความน่าเชื่อถือเป็นผลที่ตามมาจากการออกแบบที่ดี ไม่ใช่สิ่งที่กำหนดได้ล่วงหน้า', en: 'Delete it: reliability follows from good design rather than being something specifiable in advance' }
       ],
       answer: 1,
       explain: {
@@ -124,9 +124,9 @@ AMRQuiz.mount('ch11-pre', {
       },
       options: [
         { th: 'เท่ากับ 120 เพราะตัวเลขในแค็ตตาล็อกวัดมาจากการทดสอบในสภาพการใช้งานจริงแล้ว', en: 'It will be 120: the catalogue figure was measured under real working conditions' },
-        { th: 'สูงกว่า 120 เล็กน้อย เพราะผู้ผลิตมักระบุค่าต่ำกว่าความจริงไว้เพื่อความปลอดภัย', en: 'Slightly above 120: makers usually understate the figure for safety' },
+        { th: 'สูงกว่า 120 เล็กน้อย เพราะผู้ผลิตมักระบุค่าต่ำกว่าความจริงไว้เพื่อความปลอดภัย', en: 'Slightly above 120: makers usually understate the figure to stay on the safe side' },
         { th: 'ต่ำกว่า 120 เพราะต้องคูณด้วยความพร้อมใช้งานและสัดส่วนที่หยิบติดจริงอีกสองตัว', en: 'Below 120, having to be multiplied by availability and by the fraction that actually picks' },
-        { th: 'เท่ากับ 120 ถ้าบำรุงรักษาดี เพราะความพร้อมใช้งานที่ดีจะทำให้ได้ค่าตามที่ระบุไว้', en: 'It will be 120 if well maintained, good availability delivering the quoted figure' }
+        { th: 'เท่ากับ 120 ถ้าบำรุงรักษาดี เพราะความพร้อมใช้งานที่ดีจะทำให้ได้ค่าตามที่ระบุไว้', en: 'It will be 120 if it is well maintained, good availability delivering the quoted figure' }
       ],
       answer: 2,
       explain: {
@@ -238,8 +238,8 @@ AMRQuiz.mount('ch11-post', {
       },
       options: [
         { th: 'ประมาณ +200 000 บาท จากการรวมประโยชน์ที่คิดลดแล้วหักเงินลงทุนตามสมการ (11.14)', en: 'About +200 000 baht, summing the discounted benefits and deducting the investment, by equation (11.14)' },
-        { th: 'ประมาณ +600 000 บาท จากการรวมประโยชน์แปดปีโดยไม่คิดลดค่าเงินเลยแล้วหักเงินลงทุน', en: 'About +600 000 baht, summing eight undiscounted years and deducting the investment' },
-        { th: 'ประมาณ −100 000 บาท จากการคิดลดเงินลงทุนด้วยอีกชั้นหนึ่งทั้งที่จ่ายไปแล้วในปีที่ศูนย์', en: 'About −100 000 baht, discounting the investment as well although it was paid in year zero' },
+        { th: 'ประมาณ +600 000 บาท จากการรวมประโยชน์แปดปีโดยไม่คิดลดค่าเงินเลยแล้วหักเงินลงทุน', en: 'About +600 000 baht, summing eight undiscounted years and then deducting the investment' },
+        { th: 'ประมาณ −100 000 บาท จากการคิดลดเงินลงทุนด้วยอีกชั้นหนึ่งทั้งที่จ่ายไปแล้วในปีที่ศูนย์', en: 'About −100 000 baht, discounting the investment as well although it was already paid in year zero' },
         { th: 'ประมาณ +800 000 บาท จากการรวมประโยชน์ที่คิดลดแล้วโดยลืมหักเงินลงทุนออก', en: 'About +800 000 baht, summing the discounted benefits but forgetting to deduct the investment' }
       ],
       answer: 0,
@@ -254,7 +254,7 @@ AMRQuiz.mount('ch11-post', {
         en: 'A team proposes sending the emergency stop over Wi-Fi to the PLC, to save cabling. Which reply is correct?'
       },
       options: [
-        { th: 'รับได้ถ้าใช้เครือข่ายแยกเฉพาะและตั้งค่าให้ส่งซ้ำหลายครั้ง เพื่อชดเชยการสูญหายของแพ็กเกต', en: 'Acceptable on a dedicated network with repeated sending, to make up for lost packets' },
+        { th: 'รับได้ถ้าใช้เครือข่ายแยกเฉพาะและตั้งค่าให้ส่งซ้ำหลายครั้ง เพื่อชดเชยการสูญหายของแพ็กเกต', en: 'Acceptable on a dedicated network with repeated sending, to make up for packets that are lost' },
         { th: 'รับได้ถ้าเพิ่มสัญญาณเฝ้าตรวจที่ตัดวงจรเมื่อขาดการติดต่อ ซึ่งทำให้ปลอดภัยเทียบเท่าการเดินสาย', en: 'Acceptable with a watchdog that trips on lost contact, making it as safe as a wire' },
         { th: 'รับไม่ได้ เพราะ Wi-Fi มีจังหวะเวลาที่ไม่แน่นอน และหน้าที่นี้ต้องเดินสายตรงไม่ผ่านชั้นใด', en: 'Not acceptable: Wi-Fi has unpredictable timing, and this duty must be hardwired past every layer' },
         { th: 'รับไม่ได้ เพราะ Wi-Fi มีอัตราข้อมูลไม่พอ ควรเปลี่ยนไปใช้ Ethernet ที่เร็วกว่ามากแทน', en: 'Not acceptable: Wi-Fi lacks the data rate, so faster Ethernet should be used instead' }
@@ -271,9 +271,9 @@ AMRQuiz.mount('ch11-post', {
         en: 'A robot has a 0.60 s cycle, availability 0.90 and a pick rate of 0.85. The line needs 85 a minute. What follows?'
       },
       options: [
-        { th: 'ได้ 85 ชิ้นต่อนาที จึงพอดี เพราะต้องคูณด้วยสัดส่วนที่หยิบติดเพียงค่าเดียวเท่านั้น', en: '85 a minute, exactly enough: only the pick rate needs to be applied' },
+        { th: 'ได้ 85 ชิ้นต่อนาที จึงพอดี เพราะต้องคูณด้วยสัดส่วนที่หยิบติดเพียงค่าเดียวเท่านั้น', en: '85 a minute, exactly enough: only the pick rate has to be applied to the cycle' },
         { th: 'ได้ 76 ชิ้นต่อนาที จึงไม่พอ ต้องเพิ่มหุ่นยนต์อีกตัวหรือยกค่าใดค่าหนึ่งในสามค่าให้สูงขึ้น', en: '76 a minute, so it falls short: add a second robot or raise one of the three figures' },
-        { th: 'ได้ 100 ชิ้นต่อนาที จึงเพียงพอ เพราะรอบ 0.60 s ให้ผลตามนั้นเมื่อเดินเต็มกำลังต่อเนื่อง', en: '100 a minute, so it suffices: a 0.60 s cycle gives that when running flat out' },
+        { th: 'ได้ 100 ชิ้นต่อนาที จึงเพียงพอ เพราะรอบ 0.60 s ให้ผลตามนั้นเมื่อเดินเต็มกำลังต่อเนื่อง', en: '100 a minute, so it suffices: a 0.60 s cycle gives exactly that when running flat out' },
         { th: 'ได้ 90 ชิ้นต่อนาที จึงเพียงพอ เพราะต้องคูณด้วยความพร้อมใช้งานเพียงค่าเดียวเท่านั้น', en: '90 a minute, so it suffices: only the availability needs to be applied' }
       ],
       answer: 1,
@@ -322,7 +322,7 @@ AMRQuiz.mount('ch11-post', {
         en: 'Among the faults in the proposal of Activity 11.1, which is the most dangerous, and why?'
       },
       options: [
-        { th: 'การอ้างว่าความพร้อมใช้งานเกิน 98% เพราะทำให้ประเมินเวลาที่ระบบหยุดต่ำกว่าความจริงมาก', en: 'Claiming above 98% availability, which badly understates how long the system will be stopped' },
+        { th: 'การอ้างว่าความพร้อมใช้งานเกิน 98% เพราะทำให้ประเมินเวลาที่ระบบหยุดต่ำกว่าความจริงมาก', en: 'Claiming above 98% availability, which badly understates how long the system will actually be stopped' },
         { th: 'การส่งค่าทุก 10 วินาทีบน LoRaWAN เพราะเกินรอบหน้าที่ที่กฎหมายอนุญาตถึงเกือบสี่เท่า', en: 'Reporting every 10 s on LoRaWAN, nearly four times over the legal duty cycle' },
         { th: 'การคำนวณระยะคืนทุนโดยลืมค่าใช้จ่ายเพิ่ม เพราะทำให้เจ้าของฟาร์มตัดสินใจบนตัวเลขที่ผิด', en: 'A payback computed without the running cost, so the owner decides on a wrong figure' },
         { th: 'การต่อปุ่มหยุดฉุกเฉินผ่าน PLC เพราะถ้าตัวควบคุมค้าง ปุ่มจะไม่ทำงานและคนอาจบาดเจ็บ', en: 'Routing the emergency stop through the PLC: if it hangs, the button does nothing and someone is hurt' }

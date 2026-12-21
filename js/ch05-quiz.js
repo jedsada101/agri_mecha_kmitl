@@ -123,7 +123,7 @@ AMRQuiz.mount('ch05-pre', {
         en: 'A cold-room fan is told to start above 12 °C and stop at or below 12 °C. What is observed?'
       },
       options: [
-        { th: 'พัดลมทำงานปกติดี เพราะการใช้เกณฑ์เดียวเป็นวิธีมาตรฐานของการควบคุมแบบ ON–OFF', en: 'The fan behaves properly, one threshold being the standard way to do ON–OFF control' },
+        { th: 'พัดลมทำงานปกติดี เพราะการใช้เกณฑ์เดียวเป็นวิธีมาตรฐานของการควบคุมแบบ ON–OFF', en: 'The fan behaves properly, a single threshold being the standard way to do ON–OFF control' },
         { th: 'พัดลมเดินต่อเนื่องตลอดเวลา เพราะเงื่อนไขทั้งสองเป็นจริงพร้อมกันที่อุณหภูมิ 12 °C พอดี', en: 'The fan runs continuously, both conditions being true together at exactly 12 °C' },
         { th: 'พัดลมสลับเปิดปิดถี่มากเมื่ออุณหภูมิวนอยู่รอบเกณฑ์ ทำให้คอนแทกเตอร์สึกหรอเร็ว', en: 'The fan cycles rapidly whenever the temperature hovers at the threshold, wearing the contactor' },
         { th: 'พัดลมไม่ทำงานเลย เพราะเงื่อนไขปิดมีลำดับความสำคัญเหนือกว่าเงื่อนไขเปิดเสมอ', en: 'The fan never runs, the stop condition always taking priority over the start condition' }
@@ -143,7 +143,7 @@ AMRQuiz.mount('ch05-pre', {
         { th: '<code>ES_OK</code> เพราะสื่อว่าบิตเป็น 1 เมื่อวงจรยังปลอดภัย ตรงกับพฤติกรรมจริงของสาย NC', en: '<code>ES_OK</code>, which says the bit is 1 while the circuit is safe, matching how NC wiring behaves' },
         { th: '<code>X0_INPUT</code> เพราะอ้างอิงแอดเดรสจริงโดยตรง จึงไม่มีทางสับสนกับจุดต่ออื่น', en: '<code>X0_INPUT</code>, which references the real address and cannot be confused' },
         { th: '<code>NOT_E_STOP</code> เพราะบอกชัดว่าต้องกลับลอจิกก่อนนำบิตนี้ไปใช้ในบรรทัดถัดไป', en: '<code>NOT_E_STOP</code>, which states that the bit must be inverted before use in the next rung' },
-        { th: '<code>E_STOP</code> เพราะสื่อตรงไปตรงมาว่าอินพุตนี้มาจากปุ่มหยุดฉุกเฉินตัวใด', en: '<code>E_STOP</code>, which says plainly which field device this input comes from' }
+        { th: '<code>E_STOP</code> เพราะสื่อตรงไปตรงมาว่าอินพุตนี้มาจากปุ่มหยุดฉุกเฉินตัวใดที่หน้างาน', en: '<code>E_STOP</code>, which says plainly which field device this input comes from' }
       ],
       answer: 0,
       explain: {

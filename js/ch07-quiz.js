@@ -21,7 +21,7 @@ AMRQuiz.mount('ch07-pre', {
         en: 'An ON–OFF deadband is set to 2 °C, yet the measured swing is 3.4 °C. The likeliest cause is which?'
       },
       options: [
-        { th: 'เซนเซอร์อ่านค่าคลาดเคลื่อนไป 1.4 °C จึงทำให้ขอบของแถบตายเลื่อนออกจากที่ตั้งไว้', en: 'The sensor reads 1.4 °C out, shifting the deadband limits away from where they were set' },
+        { th: 'เซนเซอร์อ่านค่าคลาดเคลื่อนไป 1.4 °C จึงทำให้ขอบของแถบตายเลื่อนออกจากค่าที่ตั้งไว้ในโปรแกรม', en: 'The sensor reads 1.4 °C out, shifting the deadband limits away from the values set in the program' },
         { th: 'ความหน่วงเวลาทำให้ความร้อนยังเดินทางมาถึงต่อหลังตัดฮีตเตอร์ อุณหภูมิจึงเลยขอบไปทั้งสองด้าน', en: 'Dead time lets heat keep arriving after switch-off, so the temperature passes both limits' },
         { th: 'แถบตายที่ตั้งไว้แคบเกินไปสำหรับระบบนี้ ตัวควบคุมจึงขยายแถบให้เองโดยอัตโนมัติ', en: 'The band is too narrow for this system, so the controller widens it automatically' },
         { th: 'อัตราขยายของตัวควบคุมสูงเกินไป ทำให้เอาต์พุตตอบสนองแรงกว่าที่แถบตายกำหนดไว้', en: 'The controller gain is too high, so the output reacts harder than the band allows' }
@@ -141,7 +141,7 @@ AMRQuiz.mount('ch07-pre', {
       },
       options: [
         { th: 'กฎนี้ให้จุดตั้งต้นที่ดี แล้วลด \\( K_p \\) ลงเพื่อให้นิ่งขึ้นตามความไวของพืชที่ปลูก', en: 'They give a good starting point, after which \\( K_p \\) is lowered to suit the crop&rsquo;s sensitivity' },
-        { th: 'การพุ่งเกินแสดงว่าคำนวณผิด ควรตรวจค่า \\( K_u \\) และ \\( P_u \\) ที่วัดได้ใหม่อีกครั้ง', en: 'The overshoot shows a calculation error; re-check the measured \\( K_u \\) and \\( P_u \\)' },
+        { th: 'การพุ่งเกินแสดงว่าคำนวณผิด ควรตรวจค่า \\( K_u \\) และ \\( P_u \\) ที่วัดได้ใหม่อีกครั้ง', en: 'The overshoot shows there is a calculation error; re-check the measured \\( K_u \\) and \\( P_u \\)' },
         { th: 'ควรเพิ่ม \\( T_d \\) ให้มากขึ้นกว่าที่กฎกำหนด เพื่อกำจัดการพุ่งเกินออกไปให้หมดทุกกรณี', en: 'Raise \\( T_d \\) above what the rules give, eliminating the overshoot entirely' },
         { th: 'กฎนี้ใช้ไม่ได้กับงานเกษตร ควรเปลี่ยนไปใช้วิธีลองผิดลองถูกด้วยมือตั้งแต่ต้นแทนจะดีกว่า', en: 'The rules do not suit agriculture; hand trial and error from the start is better' }
       ],

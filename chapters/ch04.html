@@ -128,6 +128,7 @@
         <li><span data-lang-th>เขียน SFC ของลำดับการทำงานที่มีหลายขั้นตอนและมีทางแยกเงื่อนไข</span><span data-lang-en>Draw an SFC for a multi-step sequence that includes a conditional branch.</span></li>
         <li><span data-lang-th>ลดรูปนิพจน์บูลีนด้วย K-map รวมถึงการใช้กฎการพันขอบ และอธิบายว่าการลดรูปช่วยอะไรในทางปฏิบัติ</span><span data-lang-en>Minimise a Boolean expression with a K-map, including the wrap-around rule, and explain what minimisation buys in practice.</span></li>
         <li><span data-lang-th>อธิบายรอบสแกนของ PLC และคาดการณ์ความหน่วงที่แย่ที่สุดของการตอบสนอง</span><span data-lang-en>Explain the PLC scan cycle and predict the worst-case response delay.</span></li>
+        <li><span data-lang-th>เขียนงบเวลาตอบสนองของเส้นทางทั้งเส้นตั้งแต่เซนเซอร์ถึงแอคชูเอเตอร์ ระบุด่านที่กินเวลามากที่สุด และคำนวณความกว้างพัลส์ต่ำสุดที่ PLC ยังเห็นได้</span><span data-lang-en>Write a response-time budget for the whole sensor-to-actuator path, identify the stage that dominates it, and compute the narrowest pulse the PLC can still see.</span></li>
         <li><span data-lang-th>เขียนแลดเดอร์ไดอะแกรมสำหรับวงจรเริ่ม–หยุดแบบมีหน่วงความจำ และวงจรอินเตอร์ล็อก</span><span data-lang-en>Write ladder logic for a latched start–stop circuit and for an interlock.</span></li>
         <li><span data-lang-th>เลือกใช้ไทเมอร์ TON/TOF และเคาน์เตอร์ CTU ให้ตรงกับโจทย์ และคำนวณค่าตั้ง</span><span data-lang-en>Select TON, TOF and CTU blocks correctly and compute their preset values.</span></li>
       </ul>
@@ -732,8 +733,103 @@
       <div class="callout callout--note">
         <div class="callout__title"><i class="fa-solid fa-seedling"></i> <span data-lang-th>ตัวอย่างในงานเกษตรอัจฉริยะ</span><span data-lang-en>In smart-farm practice</span></div>
         <p class="mb-0">
-          <span data-lang-th>ความหน่วงระดับ 16 ms ไม่มีความหมายเลยสำหรับอุณหภูมิโรงเรือน แต่มีความหมายมากกับเครื่องคัดผลไม้ความเร็วสูง ถ้าสายพานวิ่ง 0.5 m/s ความหน่วงสองรอบสแกนที่ 8 ms จะทำให้ผลไม้เคลื่อนไป \( 0.5 \times 0.016 = 8 \) mm ก่อนที่กระบอกลมจะเริ่มทำงาน ซึ่งมากพอจะผลักพลาดหรือผลักโดนผลถัดไป ทางแก้คือใช้อินพุตแบบอินเทอร์รัปต์ หรือชดเชยด้วยการเลื่อนตำแหน่งที่สั่งงานให้เร็วขึ้นตามความเร็วสายพาน</span>
-          <span data-lang-en>A 16 ms delay means nothing to a greenhouse temperature, but a great deal to a fast fruit grader. At a belt speed of 0.5 m/s, two 8 ms scans let the fruit travel \( 0.5 \times 0.016 = 8 \) mm before the cylinder even starts — enough to miss it, or to hit the next one. The fixes are an interrupt input, or trimming the trigger position forward in proportion to belt speed.</span>
+          <span data-lang-th>ความหน่วงระดับ 16 ms ไม่มีความหมายเลยสำหรับอุณหภูมิโรงเรือน แต่มีความหมายมากกับเครื่องคัดผลไม้ความเร็วสูง ถ้าสายพานวิ่ง 0.5 m/s ความหน่วงสองรอบสแกนที่ 8 ms จะทำให้ผลไม้เคลื่อนไป \( 0.5 \times 0.016 = 8 \) mm ก่อนที่กระบอกลมจะเริ่มทำงาน ซึ่งมากพอจะผลักพลาดหรือผลักโดนผลถัดไป ทางแก้คือใช้อินพุตแบบอินเทอร์รัปต์ หรือชดเชยด้วยการเลื่อนตำแหน่งที่สั่งงานให้เร็วขึ้นตามความเร็วสายพาน ตัวเลข 8 mm นี้นับเฉพาะสองรอบสแกนของ PLC เท่านั้น ยังไม่รวมเวลาของอุปกรณ์ที่ต่ออยู่หัวท้าย §4.5.1 จะนับให้ครบ</span>
+          <span data-lang-en>A 16 ms delay means nothing to a greenhouse temperature, but a great deal to a fast fruit grader. At a belt speed of 0.5 m/s, two 8 ms scans let the fruit travel \( 0.5 \times 0.016 = 8 \) mm before the cylinder even starts — enough to miss it, or to hit the next one. The fixes are an interrupt input, or trimming the trigger position forward in proportion to belt speed. That 8 mm counts the PLC's own two scans and nothing else; §4.5.1 adds the devices at either end.</span>
+        </p>
+      </div>
+
+      <h3><span data-lang-th>4.5.1 งบเวลาตอบสนองของทั้งเส้นทาง</span><span data-lang-en>4.5.1 A response-time budget for the whole path</span></h3>
+
+      <p>
+        <span data-lang-th>สมการ (4.6) นับเวลาเฉพาะส่วนที่อยู่ <em>ภายใน</em> PLC เท่านั้น แต่เหตุการณ์จริงไม่ได้เริ่มที่หน่วยความจำของ PLC และไม่ได้จบที่นั่นด้วย มันเริ่มที่เซนเซอร์เปลี่ยนสถานะ และจบที่แอคชูเอเตอร์ขยับจริง ระหว่างทางยังมีอีกสองด่านที่สมการ (4.6) ไม่ได้พูดถึง คือ <strong>ตัวกรองสัญญาณอินพุต</strong> ซึ่งโมดูล 24 V DC ตั้งมาจากโรงงานราว 10 ms เพื่อกันสัญญาณเด้งและสัญญาณรบกวน และ <strong>เวลาปิดของอุปกรณ์เอาต์พุต</strong> ซึ่งรีเลย์ต้องใช้ราว 10 ms แต่ทรานซิสเตอร์ใช้ไม่ถึงหนึ่ง นับให้ครบทั้งเส้นทางจึงได้</span>
+        <span data-lang-en>Equation (4.6) counts only what happens <em>inside</em> the PLC. A real event neither starts nor ends in PLC memory: it starts when a sensor changes state and ends when an actuator actually moves. Two stages on that path are missing from equation (4.6) — the <strong>input filter</strong>, which a 24 V DC module ships set to about 10 ms to reject contact bounce and noise, and the <strong>output device's closing time</strong>, about 10 ms for a relay but well under one for a transistor. Counting the whole path:</span>
+      </p>
+
+      <div class="math">$$ t_{\text{response}}^{\max} \;=\; t_{\text{filt}} \;+\; 2\,t_{\text{scan}} \;+\; t_{\text{out}} \;+\; t_{\text{act}} $$</div>
+
+      <p>
+        <span data-lang-th>ขอให้สังเกตว่างบนี้ <em>บวกกันตรง ๆ</em> ไม่ใช่บวกแบบกำลังสองเหมือนงบความคลาดเคลื่อนใน §3.1.2 เหตุผลคือความคลาดเคลื่อนของแต่ละด่านเป็นค่าสุ่มที่อาจหักล้างกันเองได้บ้าง แต่ความหน่วงเป็นเวลาที่ต้องรอจริงทุกด่านเรียงกัน ไม่มีด่านไหนหักล้างด่านไหนได้เลย ผลคือด่านที่ช้าที่สุดมีน้ำหนักในงบเวลามากกว่าที่ด่านที่แย่ที่สุดมีในงบความคลาดเคลื่อน ตารางต่อไปนี้คิดงบของงานสองแบบที่ใช้ PLC ตัวเดียวกันที่ \( t_{\text{scan}} = 8 \) ms</span>
+        <span data-lang-en>Note that this budget <em>adds directly</em> rather than in quadrature as the error budget of §3.1.2 does. Stage errors are random and can partly cancel; delays are time you genuinely wait, one stage after another, and no stage can cancel another. The slowest stage therefore weighs even more heavily in a time budget than the worst stage does in an error budget. The table below works out two jobs that share one PLC, scanning in \( t_{\text{scan}} = 8 \) ms.</span>
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th><span data-lang-th>ด่าน</span><span data-lang-en>Stage</span></th>
+              <th><span data-lang-th>ก: ช่องระบายอากาศโรงเรือน</span><span data-lang-en>A: a greenhouse vent</span></th>
+              <th><span data-lang-th>ส่วนร่วม</span><span data-lang-en>Share</span></th>
+              <th><span data-lang-th>ข: เครื่องคัดผลไม้</span><span data-lang-en>B: a fruit grader</span></th>
+              <th><span data-lang-th>ส่วนร่วม</span><span data-lang-en>Share</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>\( t_{\text{filt}} \) <span data-lang-th>ตัวกรองอินพุต</span><span data-lang-en>input filter</span></td>
+              <td><span data-lang-th>10 ms (ค่าตั้งจากโรงงาน)</span><span data-lang-en>10 ms (factory default)</span></td>
+              <td>7.4&nbsp;%</td>
+              <td><span data-lang-th>1 ms (ตั้งเป็นโหมดเร็ว)</span><span data-lang-en>1 ms (set to fast)</span></td>
+              <td>3.4&nbsp;%</td>
+            </tr>
+            <tr>
+              <td>\( 2\,t_{\text{scan}} \) <span data-lang-th>สองรอบสแกน</span><span data-lang-en>two scans</span></td>
+              <td>16 ms</td>
+              <td>11.8&nbsp;%</td>
+              <td>16 ms</td>
+              <td>54.2&nbsp;%</td>
+            </tr>
+            <tr>
+              <td>\( t_{\text{out}} \) <span data-lang-th>อุปกรณ์เอาต์พุต</span><span data-lang-en>output device</span></td>
+              <td><span data-lang-th>10 ms (รีเลย์)</span><span data-lang-en>10 ms (relay)</span></td>
+              <td>7.4&nbsp;%</td>
+              <td><span data-lang-th>0.5 ms (ทรานซิสเตอร์)</span><span data-lang-en>0.5 ms (transistor)</span></td>
+              <td>1.7&nbsp;%</td>
+            </tr>
+            <tr>
+              <td>\( t_{\text{act}} \) <span data-lang-th>แอคชูเอเตอร์เริ่มขยับ</span><span data-lang-en>actuator starts moving</span></td>
+              <td><span data-lang-th>100 ms (คอนแทคเตอร์กับมอเตอร์)</span><span data-lang-en>100 ms (contactor and motor)</span></td>
+              <td>73.5&nbsp;%</td>
+              <td><span data-lang-th>12 ms (วาล์วลมกับกระบอกลม)</span><span data-lang-en>12 ms (pneumatic valve and cylinder)</span></td>
+              <td>40.7&nbsp;%</td>
+            </tr>
+            <tr>
+              <td><b><span data-lang-th>รวม</span><span data-lang-en>Total</span></b></td>
+              <td><b>136 ms</b></td>
+              <td>100&nbsp;%</td>
+              <td><b>29.5 ms</b></td>
+              <td>100&nbsp;%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        <span data-lang-th>สองคอลัมน์นี้นำไปสู่คนละข้อสรุปจากฮาร์ดแวร์ตัวเดียวกัน งาน ก มีแอคชูเอเตอร์กินเวลาเกือบสามในสี่ของงบ การไล่ลด \( t_{\text{scan}} \) จาก 8 ms เหลือ 2 ms ทำให้งบรวมลดจาก 136 เหลือ 124 ms คือดีขึ้น 8.8 % ซึ่งเปล่าประโยชน์สองชั้น เพราะอุณหภูมิโรงเรือนไม่สนใจความต่างระดับมิลลิวินาทีอยู่แล้ว ส่วนงาน ข สองรอบสแกนกินงบถึง 54.2 % การลดเหลือ 2 ms จึงเหลืองบรวม 17.5 ms คือดีขึ้น 40.7 % และแปลเป็นระยะบนสายพานได้จริง</span>
+        <span data-lang-en>The two columns point to opposite conclusions from identical hardware. In job A the actuator eats nearly three quarters of the budget, so chasing \( t_{\text{scan}} \) from 8 ms down to 2 ms takes the total from 136 ms to 124 ms — an 8.8 % gain, and doubly pointless, since a greenhouse temperature is indifferent to milliseconds in the first place. In job B two scans are 54.2 % of the budget, so the same change brings the total to 17.5 ms, a 40.7 % gain, and that one converts into millimetres on the belt.</span>
+      </p>
+
+      <p>
+        <span data-lang-th>ลองกลับไปคิดตัวอย่างสายพานข้างบนใหม่ด้วยงบที่ครบแล้ว ที่ความเร็ว 0.5 m/s ผลไม้เคลื่อนไป \( 0.5 \times 0.0295 = 14.8 \) mm ไม่ใช่ 8 mm ตามที่คิดจากรอบสแกนอย่างเดียว เกือบเท่าตัว และนี่คือเหตุผลที่ต้องเขียนงบออกมาก่อนจะไปแก้อะไร เพราะถ้าเชื่อตัวเลข 8 mm แล้วตั้งตำแหน่งชดเชยไว้ 8 mm เครื่องก็ยังผลักพลาดอยู่ดีโดยที่ไม่มีใครรู้ว่าทำไม</span>
+        <span data-lang-en>Now redo the belt example above with the full budget. At 0.5 m/s the fruit travels \( 0.5 \times 0.0295 = 14.8 \) mm, not the 8 mm the scan alone suggests — nearly twice as far. This is precisely why the budget gets written down before anything is fixed: trust the 8 mm figure, trim the trigger position by 8 mm, and the machine still misses, with nobody able to say why.</span>
+      </p>
+
+      <p>
+        <span data-lang-th>งบเดียวกันนี้ยังตอบคำถามที่ต่างออกไปอีกข้อหนึ่งได้ด้วย คือสัญญาณต้องกว้างเท่าใด PLC จึงจะ <em>เห็น</em> มัน ไม่ใช่แค่ตอบสนองช้า อินพุตจะถูกบันทึกก็ต่อเมื่อสัญญาณยังอยู่ครบเวลาตัวกรอง แล้วจังหวะอ่านของรอบใดรอบหนึ่งต้องตกลงมาในช่วงนั้นพอดี เงื่อนไขที่รับประกันได้จึงเป็น</span>
+        <span data-lang-en>The same budget answers a different question too: how wide must a signal be for the PLC to <em>see</em> it at all, as opposed to merely answering it late? An input is recorded only if the signal survives the filter time and then a read beat happens to land inside it. The condition that can be guaranteed is therefore:</span>
+      </p>
+
+      <div class="math">$$ t_{\text{pulse}} \;\ge\; t_{\text{filt}} + t_{\text{scan}} $$</div>
+
+      <p>
+        <span data-lang-th>สำหรับงาน ข นั่นคือ \( 1 + 8 = 9 \) ms ซึ่งอธิบายกับดักใน §4.8 ได้ทันที พัลส์กว้าง 3 ms ไม่ได้ถูกนับพลาดเพราะ PLC ช้า แต่เพราะมันสั้นกว่าเกณฑ์นี้ตั้งแต่ต้น และนี่คือเหตุผลที่อินพุตความเร็วสูงมีอยู่จริง มันนับด้วยฮาร์ดแวร์ จึงไม่ต้องผ่านทั้ง \( t_{\text{filt}} \) และ \( t_{\text{scan}} \) เกณฑ์ของมันจึงเป็นคนละระดับกันเลย</span>
+        <span data-lang-en>For job B that is \( 1 + 8 = 9 \) ms, which explains the trap in §4.8 at once: the 3 ms pulse is not missed because the PLC is slow but because it was below this threshold from the start. It is also why high-speed counter inputs exist. They count in hardware, bypassing both \( t_{\text{filt}} \) and \( t_{\text{scan}} \), so their threshold is in an entirely different range.</span>
+      </p>
+
+      <div class="callout callout--warn">
+        <div class="callout__title"><i class="fa-solid fa-triangle-exclamation"></i> <span data-lang-th>เวลาต่อรอบคือคันโยกอันสุดท้าย ไม่ใช่อันแรก</span><span data-lang-en>Scan time is the last lever, not the first</span></div>
+        <p class="mb-0">
+          <span data-lang-th>เมื่อเครื่องตอบสนองช้า สิ่งแรกที่มักถูกโทษคือโปรแกรมยาวเกินไป แต่ตารางข้างบนบอกว่าในงาน ก การเขียนโปรแกรมใหม่ให้สั้นลงครึ่งหนึ่งซื้อเวลาได้เพียงไม่กี่มิลลิวินาที ขณะที่การตั้งค่าตัวกรองอินพุตจาก 10 ms เหลือ 1 ms เป็นเพียงการแก้พารามิเตอร์ตัวเดียว และการเปลี่ยนจากเอาต์พุตรีเลย์เป็นทรานซิสเตอร์ก็ซื้อเวลาได้พอ ๆ กับการลดรอบสแกนลงเกือบครึ่ง โดยไม่ต้องแตะโปรแกรมเลย ให้คิดงบก่อนเสมอ แล้วจึงลงมือกับด่านที่มีส่วนร่วมมากที่สุด แต่พึงระวังว่าตัวกรองอินพุตมีไว้กันสัญญาณเด้งของหน้าสัมผัส การลดมันลงกับสวิตช์เชิงกลจะได้สัญญาณปลอมเพิ่มมาแทน ด่านนี้จึงลดได้เฉพาะกับเซนเซอร์ที่ไม่มีหน้าสัมผัส</span>
+          <span data-lang-en>When a machine answers late, the first thing blamed is usually an over-long program. The table says otherwise: in job A, halving the program buys a few milliseconds, while changing the input filter from 10 ms to 1 ms is a single parameter, and swapping a relay output for a transistor buys about as much as nearly halving the scan — with no change to the program at all. Budget first, then work on whichever stage holds the largest share. One caution: the input filter is there to reject contact bounce, so shortening it on a mechanical switch buys speed in exchange for phantom signals. That stage is reducible only for contactless sensors.</span>
         </p>
       </div>
     </section>
@@ -979,6 +1075,23 @@
         <div class="eq__num">(4.9)</div>
       </div>
 
+      <div class="where">
+        <span data-lang-th><strong>โดยที่</strong></span><span data-lang-en><strong>where</strong></span>
+        <ul>
+          <li>\( CV \) — <span data-lang-th><strong>current value</strong> จำนวนที่นับได้ขณะนี้ เป็นจำนวนเต็มไม่มีหน่วย</span><span data-lang-en>the <strong>current value</strong>, the count so far: a dimensionless integer</span></li>
+          <li>\( PV \) — <span data-lang-th><strong>preset value</strong> จำนวนที่ตั้งไว้ว่าให้นับถึงเท่าใด เป็นจำนวนเต็มไม่มีหน่วยเช่นกัน</span><span data-lang-en>the <strong>preset value</strong>, the count to stop at: likewise a dimensionless integer</span></li>
+          <li>\( Q \) — <span data-lang-th>บิตแจ้งว่าถึงค่าตั้งแล้ว มีค่า 0 หรือ 1 เท่านั้น</span><span data-lang-en>the done bit, which is only ever 0 or 1</span></li>
+        </ul>
+      </div>
+
+      <div class="callout callout--warn">
+        <div class="callout__title"><i class="fa-solid fa-triangle-exclamation"></i> <span data-lang-th>PV กับ CV ในบทนี้ ไม่ใช่ PV กับ CV ใน §2.2</span><span data-lang-en>PV and CV here are not the PV and CV of §2.2</span></div>
+        <p class="mb-0">
+          <span data-lang-th>สองตัวย่อนี้ชนกันตรง ๆ กับคำศัพท์ที่เรียนไปแล้วใน §2.2 ซึ่ง <em>PV คือ process variable</em> ค่าที่วัดได้จริง \( \ypv \) และ <em>CV คือ controlled variable</em> ซึ่งบางตำราใช้เรียกสิ่งเดียวกันนั้น พูดอีกอย่างคือใน §2.2 ทั้งสองตัวย่อหมายถึงของสิ่งเดียวกัน แต่ใน §4.8 มันหมายถึงของคนละอย่าง และไม่ใช่ของสิ่งที่ §2.2 พูดถึงเลยสักตัว ที่เป็นเช่นนี้เพราะมาจากมาตรฐานคนละฉบับ ฝั่งการควบคุมกระบวนการใช้ตาม ISA-5.1 ส่วนบล็อก CTU กับ CTD ใช้ชื่อขาตาม IEC 61131-3 ซึ่งกำหนดไว้ว่าขาอินพุตชื่อ PV และขาเอาต์พุตชื่อ CV ตรงตัว วิชานี้จึงไม่เปลี่ยนชื่อให้ เพราะนักศึกษาจะเห็นตัวอักษรชุดนี้บนหน้าจอโปรแกรมมิ่งทุกยี่ห้อ ให้ดูจากบริบทแทน ถ้าตัวแปรนั้นมีหน่วยทางกายภาพและเทียบกับ \( \ysp \) ได้ นั่นคือ PV ของ §2.2 ถ้าเป็นจำนวนเต็มไม่มีหน่วยและอยู่ในบล็อกเคาน์เตอร์ นั่นคือ PV ของบทนี้</span>
+          <span data-lang-en>These two abbreviations collide head-on with the terminology of §2.2, where <em>PV is the process variable</em>, the measured value \( \ypv \), and <em>CV is the controlled variable</em>, which some texts use for that very same thing. In §2.2, in other words, the two abbreviations name one quantity; in §4.8 they name two different quantities, and neither is what §2.2 was talking about. The reason is that they come from different standards: process control follows ISA-5.1, while the CTU and CTD blocks take their pin names from IEC 61131-3, which specifies an input pin literally called PV and an output pin literally called CV. This course does not rename them, because students will meet exactly these letters on every vendor's programming screen. Read them from context instead: a variable with physical units that can be compared against \( \ysp \) is the PV of §2.2; a dimensionless integer sitting on a counter block is the PV of this chapter.</span>
+        </p>
+      </div>
+
       <div class="callout callout--danger">
         <div class="callout__title"><i class="fa-solid fa-triangle-exclamation"></i> <span data-lang-th>กับดักเรื่องขอบสัญญาณกับรอบสแกน</span><span data-lang-en>The edge-versus-scan trap</span></div>
         <p class="mb-0">
@@ -1081,6 +1194,18 @@
             <li><span data-lang-th>เขียนนิพจน์บูลีนของเงื่อนไขอนุญาตให้เดินเครื่อง โดยให้เงื่อนไขนิรภัยอยู่นอกวงเล็บเสมอ</span><span data-lang-en>Write the Boolean run-permissive expression, keeping the safety terms outside the bracket.</span></li>
             <li><span data-lang-th>ระบุว่าต้องใช้ไทเมอร์ชนิดใดกับกระบอกลม A และเพราะเหตุใดจึงไม่ใช้อีกสองชนิด</span><span data-lang-en>State which timer type cylinder A needs, and why the other two are wrong for it.</span></li>
             <li><span data-lang-th>ตอบว่าจะทำอย่างไรไม่ให้เคาน์เตอร์นับผลเดียวซ้ำสองครั้ง หากมะม่วงสั่นค้างอยู่หน้าเซนเซอร์</span><span data-lang-en>Explain how you would stop the counter double-counting one fruit that jiggles in front of the sensor.</span></li>
+            <li>
+              <span data-lang-th>เขียนงบเวลาตอบสนองตาม §4.5.1 ของเส้นทางตั้งแต่เซนเซอร์ชั่งน้ำหนักถึงกระบอกลม A โดยกำหนดให้ \( t_{\text{filt}} = 1 \) ms, \( t_{\text{scan}} = 8 \) ms, เอาต์พุตเป็นทรานซิสเตอร์ \( t_{\text{out}} = 0.5 \) ms และวาล์วลมกับกระบอกลมเริ่มขยับใน \( t_{\text{act}} = 12 \) ms สายพานวิ่ง 0.4 m/s จงหาว่ามะม่วงเคลื่อนไปกี่มิลลิเมตรก่อนกระบอกลมเริ่มยืด แล้วระบุว่าต้องเลื่อนตำแหน่งที่สั่งงานไปข้างหน้าเท่าใด</span>
+              <span data-lang-en>Write the response-time budget of §4.5.1 for the path from the weighing sensor to cylinder A, taking \( t_{\text{filt}} = 1 \) ms, \( t_{\text{scan}} = 8 \) ms, a transistor output at \( t_{\text{out}} = 0.5 \) ms, and a pneumatic valve and cylinder that start moving in \( t_{\text{act}} = 12 \) ms. At a belt speed of 0.4 m/s, how far does the mango travel before the cylinder begins to extend, and by how much must the trigger position be moved forward?</span>
+            </li>
+            <li>
+              <span data-lang-th>จากงบในข้อก่อนหน้า ระบุด่านที่กินเวลามากที่สุดสองด่าน แล้วตอบว่าถ้าต้องลดความหน่วงลงครึ่งหนึ่ง จะลงมือกับด่านใดก่อน และต้องแลกกับอะไร</span>
+              <span data-lang-en>From that budget, name the two largest stages, then say which one you would attack first if the latency had to be halved, and what the trade-off would be.</span>
+            </li>
+            <li>
+              <span data-lang-th>หาความกว้างพัลส์ต่ำสุดที่เซนเซอร์ชั่งน้ำหนักต้องให้ เพื่อให้ PLC เห็นแน่นอน แล้วตอบว่าที่ความเร็วสายพานนี้ มะม่วงต้องบังลำแสงเป็นระยะทางอย่างน้อยกี่มิลลิเมตร ข้อนี้โยงกลับไปที่ข้อการนับซ้ำข้างบน เพราะทั้งคู่เป็นเรื่องความกว้างของสัญญาณเทียบกับรอบสแกน</span>
+              <span data-lang-en>Find the narrowest pulse the weighing sensor must produce for the PLC to see it reliably, then state how many millimetres of beam the mango must block at this belt speed. This connects back to the double-counting question above: both are about signal width measured against the scan.</span>
+            </li>
             <li><span data-lang-th>แลกแบบกับกลุ่มข้างเคียง แล้วหา “สถานการณ์ที่ทำให้ลำดับของเพื่อนค้าง” ให้ได้อย่างน้อยหนึ่งกรณี</span><span data-lang-en>Swap designs with a neighbouring group and find at least one scenario that would freeze their sequence.</span></li>
           </ol>
 
@@ -1088,6 +1213,7 @@
           <ul class="checklist">
             <li><span data-lang-th>ตาราง I/O และ SFC หนึ่งหน้า พร้อมเงื่อนไขกำกับทุกเส้นเปลี่ยนขั้น</span><span data-lang-en>One page with the I/O table and the SFC, every transition labelled with its condition.</span></li>
             <li><span data-lang-th>นิพจน์บูลีนของวงจรอนุญาตให้เดินเครื่อง</span><span data-lang-en>The Boolean expression for the run permissive.</span></li>
+            <li><span data-lang-th>ตารางงบเวลาตอบสนองสี่ด่านพร้อมผลรวม ระยะที่มะม่วงเคลื่อนไป และความกว้างพัลส์ต่ำสุดของเซนเซอร์</span><span data-lang-en>The four-stage response-time budget with its total, the distance the mango travels, and the sensor's minimum pulse width.</span></li>
             <li><span data-lang-th>สถานการณ์ที่ทำให้ลำดับของกลุ่มอื่นค้าง พร้อมข้อเสนอวิธีแก้</span><span data-lang-en>The freeze scenario found in another group's design, with a proposed fix.</span></li>
           </ul>
         </div>
@@ -1105,10 +1231,12 @@
         <li><span data-lang-th>อุปกรณ์นิรภัยเดินสายแบบปกติปิด เพื่อให้สายขาดมีผลเหมือนการกดปุ่ม ซึ่งคือหลัก fail-safe</span><span data-lang-en>Safety devices are wired normally closed so a broken wire behaves like a pressed button — the fail-safe principle.</span></li>
         <li><span data-lang-th>K-map ลดรูปนิพจน์ได้โดยอาศัยการเรียงรหัสเกรย์ ผลคือหน้าสัมผัสน้อยลงและโปรแกรมที่คนอ่านเข้าใจง่ายขึ้น</span><span data-lang-en>A K-map minimises an expression through Gray-code adjacency, yielding fewer contacts and a program people can read.</span></li>
         <li><span data-lang-th>SFC ที่ออกแบบเฉพาะกรณีปกติจะค้างเมื่อเกิดเหตุผิดปกติ ทุกขั้นจึงต้องมีคำตอบเรื่องเวลา การแสดงสถานะ และการเริ่มใหม่</span><span data-lang-en>An SFC designed only for the happy path will freeze; every step needs an answer for timeout, indication and restart.</span></li>
-        <li><span data-lang-th>PLC ทำงานสามจังหวะต่อรอบ และความหน่วงที่แย่ที่สุดคือราวสองรอบสแกน</span><span data-lang-en>A PLC runs three beats per cycle, and its worst-case latency is about two scans.</span></li>
+        <li><span data-lang-th>PLC ทำงานสามจังหวะต่อรอบ และความหน่วงที่แย่ที่สุดของตัว PLC เองคือราวสองรอบสแกน</span><span data-lang-en>A PLC runs three beats per cycle, and the PLC's own worst-case latency is about two scans.</span></li>
+        <li><span data-lang-th>สองรอบสแกนเป็นเพียงท่อนกลางของเส้นทาง งบเวลาตอบสนองทั้งเส้นคือ \( t_{\text{filt}} + 2t_{\text{scan}} + t_{\text{out}} + t_{\text{act}} \) ซึ่งบวกกันตรง ๆ ไม่ใช่แบบกำลังสองเหมือนงบความคลาดเคลื่อนใน §3.1.2</span><span data-lang-en>Those two scans are only the middle of the path: the full budget is \( t_{\text{filt}} + 2t_{\text{scan}} + t_{\text{out}} + t_{\text{act}} \), and it adds directly rather than in quadrature as the error budget of §3.1.2 does.</span></li>
         <li><span data-lang-th>วงจร seal-in คือหน่วยความจำหนึ่งบิตที่สร้างจากหน้าสัมผัสของเอาต์พุตเอง</span><span data-lang-en>A seal-in rung is a one-bit memory built from the output's own contact.</span></li>
         <li><span data-lang-th>TON ยืนยันว่าเงื่อนไขอยู่จริง TOF ยืดเวลาทำงานหลังเงื่อนไขหมด และ TP ให้ช่วงเวลาที่แน่นอน</span><span data-lang-en>TON confirms a condition is real, TOF extends operation past it, and TP gives an exact interval.</span></li>
-        <li><span data-lang-th>เคาน์เตอร์นับขอบ ไม่ใช่นับเวลา และพัลส์ที่แคบกว่าหนึ่งรอบสแกนอาจหายไปทั้งพัลส์</span><span data-lang-en>Counters count edges, not time, and a pulse narrower than one scan can disappear altogether.</span></li>
+        <li><span data-lang-th>เคาน์เตอร์นับขอบ ไม่ใช่นับเวลา และพัลส์ที่แคบกว่า \( t_{\text{filt}} + t_{\text{scan}} \) อาจหายไปทั้งพัลส์ ซึ่งเป็นเหตุผลที่อินพุตความเร็วสูงมีอยู่</span><span data-lang-en>Counters count edges, not time, and a pulse narrower than \( t_{\text{filt}} + t_{\text{scan}} \) can disappear altogether — which is why high-speed inputs exist.</span></li>
+        <li><span data-lang-th>PV กับ CV ในบล็อกเคาน์เตอร์ตาม IEC 61131-3 ไม่ใช่ PV กับ CV ของการควบคุมกระบวนการใน §2.2 ต้องอ่านจากบริบท</span><span data-lang-en>The PV and CV of an IEC 61131-3 counter block are not the process-control PV and CV of §2.2; read them from context.</span></li>
       </ul>
 
       <h3><span data-lang-th>คำศัพท์สำคัญ</span><span data-lang-en>Key terms</span></h3>
@@ -1116,6 +1244,14 @@
         <div class="deflist__item">
           <div class="deflist__term">Scan cycle</div>
           <div class="deflist__def"><span data-lang-th>รอบสแกน — สามจังหวะที่ PLC วนซ้ำ: อ่านอินพุต ประมวลผล ส่งเอาต์พุต</span><span data-lang-en>The three beats a PLC repeats: read inputs, execute, write outputs</span></div>
+        </div>
+        <div class="deflist__item">
+          <div class="deflist__term">Response-time budget</div>
+          <div class="deflist__def"><span data-lang-th>งบเวลาตอบสนอง — ผลรวมของความหน่วงทุกด่านตั้งแต่เซนเซอร์ถึงแอคชูเอเตอร์ ใช้หาว่าด่านใดควรแก้ก่อน</span><span data-lang-en>The sum of every delay from sensor to actuator, used to find which stage is worth fixing first</span></div>
+        </div>
+        <div class="deflist__item">
+          <div class="deflist__term">Input filter time</div>
+          <div class="deflist__def"><span data-lang-th>เวลาที่สัญญาณต้องคงอยู่ก่อนโมดูลอินพุตจะยอมรับ มีไว้กันหน้าสัมผัสเด้ง จึงลดได้เฉพาะกับเซนเซอร์ที่ไม่มีหน้าสัมผัส</span><span data-lang-en>How long a signal must persist before the input module accepts it; it rejects contact bounce, so it is reducible only for contactless sensors</span></div>
         </div>
         <div class="deflist__item">
           <div class="deflist__term">Input / output image</div>

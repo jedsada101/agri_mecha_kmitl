@@ -176,8 +176,8 @@ AMRQuiz.mount('ch03-post', {
       ],
       answer: 2,
       explain: {
-        th: '\\( S = (2.8-0.4)/(90-10) = 0.03 \\) V/°C และ \\( b = 0.4 - 0.03(10) = 0.1 \\) V จากสมการ (3.2) ได้ \\( \\hat{x} = (1.6-0.1)/0.03 = 50 \\) °C ตัวเลือก B ผิดเพราะลืมว่าเส้นสอบเทียบไม่ผ่านจุดกำเนิด',
-        en: '\\( S = (2.8-0.4)/(90-10) = 0.03 \\) V/°C and \\( b = 0.4 - 0.03(10) = 0.1 \\) V, so equation (3.2) gives \\( \\hat{x} = (1.6-0.1)/0.03 = 50 \\) °C. Option B forgets that the calibration line does not pass through the origin.'
+        th: '\\( S = (2.8-0.4)/(90-10) = 0.03 \\) V/°C และ \\( b = 0.4 - 0.03(10) = 0.1 \\) V จากสมการ (3.2) ได้ \\( \\ypv = (1.6-0.1)/0.03 = 50 \\) °C ตัวเลือก B ผิดเพราะลืมว่าเส้นสอบเทียบไม่ผ่านจุดกำเนิด',
+        en: '\\( S = (2.8-0.4)/(90-10) = 0.03 \\) V/°C and \\( b = 0.4 - 0.03(10) = 0.1 \\) V, so equation (3.2) gives \\( \\ypv = (1.6-0.1)/0.03 = 50 \\) °C. Option B forgets that the calibration line does not pass through the origin.'
       }
     },
     {

@@ -125,6 +125,7 @@
       <ul class="objectives">
         <li><span data-lang-th>อ่านสเปกของเซนเซอร์และแปลความหมายของช่วงวัด ความแม่นยำ ความละเอียด และเวลาตอบสนองได้</span><span data-lang-en>Read a sensor datasheet and interpret range, accuracy, resolution and response time.</span></li>
         <li><span data-lang-th>คำนวณความไวและความคลาดเคลื่อนของเซนเซอร์จากข้อมูลการสอบเทียบ</span><span data-lang-en>Compute sensor sensitivity and error from calibration data.</span></li>
+        <li><span data-lang-th>ทำงบความคลาดเคลื่อนของห่วงโซ่สัญญาณทั้งเส้น แล้วชี้ได้ว่าด่านใดเป็นตัวจำกัดและควรลงทุนที่ด่านใด</span><span data-lang-en>Draw up an error budget for a whole signal chain, and say which stage caps it and which stage deserves the money.</span></li>
         <li><span data-lang-th>คำนวณความละเอียดของ ADC และเลือกจำนวนบิตให้เหมาะกับงานที่กำหนด</span><span data-lang-en>Compute ADC resolution and choose a bit depth appropriate to the task.</span></li>
         <li><span data-lang-th>เลือกชนิดของแอคชูเอเตอร์ให้เหมาะกับงานเกษตร พร้อมคำนวณแรงบิดและกำลังที่ต้องการ</span><span data-lang-en>Select an actuator type for an agricultural task and size its torque and power.</span></li>
         <li><span data-lang-th>ออกแบบวงจรขับแอคชูเอเตอร์อย่างปลอดภัย รวมถึงการป้องกันแรงดันย้อนกลับ</span><span data-lang-en>Design a safe actuator drive circuit, including back-EMF protection.</span></li>
@@ -230,7 +231,7 @@
           <span class="fig-label fig-label--bare" style="left:17.5%;top:24%">\( x \)</span>
           <span class="fig-label fig-label--bare" style="left:35.5%;top:24%">\( v \)</span>
           <span class="fig-label fig-label--bare" style="left:55.5%;top:24%">\( v' \)</span>
-          <span class="fig-label fig-label--bare" style="left:73.5%;top:24%">\( n \)</span>
+          <span class="fig-label fig-label--bare" style="left:73.5%;top:24%">\( x_{\text{raw}} \)</span>
           <span class="fig-label fig-label--bare" style="left:73.5%;top:77%">\( u \)</span>
           <span class="fig-label fig-label--bare" style="left:51.5%;top:77%">\( P \)</span>
           <span class="fig-label fig-label--bare" style="left:30.9%;top:77%">\( q \)</span>
@@ -238,16 +239,155 @@
         </div>
         <figcaption>
           <b><span data-lang-th>รูปที่ 3.1</span><span data-lang-en>Figure 3.1</span></b>
-          <span data-lang-th> ปริมาณทางกายภาพ \( x \) ถูกแปลงเป็นสัญญาณไฟฟ้า \( v \) ปรับสภาพเป็น \( v' \) แล้วแปลงเป็นเลขรหัส \( n \) ส่วนขาออก คำสั่ง \( u \) ถูกขยายกำลังเป็น \( P \) เพื่อขับแอคชูเอเตอร์ แล้วแอคชูเอเตอร์ส่ง \( q \) เข้ากระบวนการ ลูกศรเส้นประปิดวงรอบ: ผลลัพธ์ \( y \) <em>คือ</em> ปริมาณทางกายภาพที่เซนเซอร์วัดต่อไป \( x \) กับ \( y \) จึงเป็นสิ่งเดียวกันที่มองจากคนละปลาย ทุกลูกศรคือโอกาสที่ความคลาดเคลื่อนจะเข้ามา</span>
-          <span data-lang-en> A physical quantity \( x \) becomes an electrical signal \( v \), is conditioned to \( v' \), and is digitised to a code \( n \). On the way out, a command \( u \) is amplified to power \( P \) that drives the actuator, which delivers \( q \) into the process. The dashed arrow closes the circle: the output \( y \) <em>is</em> the physical quantity the sensor then measures, which is why \( x \) and \( y \) are the same thing seen from the two ends. Every arrow is a chance for error to creep in.</span>
+          <span data-lang-th> ปริมาณทางกายภาพ \( x \) ถูกแปลงเป็นสัญญาณไฟฟ้า \( v \) ปรับสภาพเป็น \( v' \) แล้วแปลงเป็นค่าดิบ \( x_{\text{raw}} \) ส่วนขาออก คำสั่ง \( u \) ถูกขยายกำลังเป็น \( P \) เพื่อขับแอคชูเอเตอร์ แล้วแอคชูเอเตอร์ส่ง \( q \) เข้ากระบวนการ ลูกศรเส้นประปิดวงรอบ: ผลลัพธ์ \( y \) <em>คือ</em> ปริมาณทางกายภาพที่เซนเซอร์วัดต่อไป \( x \) กับ \( y \) จึงเป็นสิ่งเดียวกันที่มองจากคนละปลาย ทุกลูกศรคือโอกาสที่ความคลาดเคลื่อนจะเข้ามา</span>
+          <span data-lang-en> A physical quantity \( x \) becomes an electrical signal \( v \), is conditioned to \( v' \), and is digitised to a raw count \( x_{\text{raw}} \). On the way out, a command \( u \) is amplified to power \( P \) that drives the actuator, which delivers \( q \) into the process. The dashed arrow closes the circle: the output \( y \) <em>is</em> the physical quantity the sensor then measures, which is why \( x \) and \( y \) are the same thing seen from the two ends. Every arrow is a chance for error to creep in.</span>
         </figcaption>
       </figure>
+
+      <h3><span data-lang-th>3.1.1 เดินตามสัญญาณทีละด่าน</span><span data-lang-en>3.1.1 Walking the chain one stage at a time</span></h3>
+
+      <p>
+        <span data-lang-th>ชื่อของสัญญาณทั้งแปดในรูปที่ 3.1 จะมีประโยชน์ก็ต่อเมื่อบอกได้ว่าแต่ละบล็อกทำอะไรกับสัญญาณที่รับเข้ามา ตารางต่อไปนี้คือรูปที่ 3.1 เขียนเป็นแถว สังเกตว่าหน่วยเปลี่ยนสี่ครั้งบนขาวัด และเปลี่ยนอีกสามครั้งบนขาสั่งงาน ทุกครั้งที่หน่วยเปลี่ยนคือจุดที่ความคลาดเคลื่อนเข้ามาได้ และเป็นจุดที่ต้องมีตัวเลขสอบเทียบกำกับไว้เสมอ</span>
+        <span data-lang-en>The eight signal names in Figure 3.1 only earn their keep once we can say what each block does to the one before it. The table below is Figure 3.1 written as rows. Note that the units change four times on the way in and three more on the way out: every change of unit is a place error can enter, and a place that needs a calibration figure attached to it.</span>
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th><span data-lang-th>ด่าน</span><span data-lang-en>Stage</span></th>
+              <th><span data-lang-th>รับเข้า</span><span data-lang-en>Takes in</span></th>
+              <th><span data-lang-th>ความสัมพันธ์</span><span data-lang-en>Relation</span></th>
+              <th><span data-lang-th>ส่งออก</span><span data-lang-en>Puts out</span></th>
+              <th><span data-lang-th>หน่วยตัวอย่าง (PT100 ในโรงเรือน)</span><span data-lang-en>Example units (a greenhouse PT100)</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span data-lang-th>ปรากฏการณ์</span><span data-lang-en>Phenomenon</span></td>
+              <td>&mdash;</td>
+              <td>\( x = y \)</td>
+              <td>\( x \)</td>
+              <td><span data-lang-th>°C (ปริมาณจริง)</span><span data-lang-en>°C, the true quantity</span></td>
+            </tr>
+            <tr>
+              <td><span data-lang-th>ตัวรับรู้</span><span data-lang-en>Transducer</span></td>
+              <td>\( x \)</td>
+              <td>\( v = S\,x + b \) <span data-lang-th>สมการ (3.1)</span><span data-lang-en>eq. (3.1)</span></td>
+              <td>\( v \)</td>
+              <td><span data-lang-th>°C เข้า, mV ออก</span><span data-lang-en>°C in, mV out</span></td>
+            </tr>
+            <tr>
+              <td><span data-lang-th>ปรับสภาพสัญญาณ</span><span data-lang-en>Conditioning</span></td>
+              <td>\( v \)</td>
+              <td>\( v' = G\,v \) <span data-lang-th>ขยายและกรอง (3.4.1)</span><span data-lang-en>amplify and filter (&sect;3.4.1)</span></td>
+              <td>\( v' \)</td>
+              <td><span data-lang-th>mV เข้า, 0&ndash;10 V ออก</span><span data-lang-en>mV in, 0&ndash;10 V out</span></td>
+            </tr>
+            <tr>
+              <td>ADC</td>
+              <td>\( v' \)</td>
+              <td>\( x_{\text{raw}} = \lfloor v' / \Delta V \rfloor \) <span data-lang-th>สมการ (3.7)</span><span data-lang-en>eq. (3.7)</span></td>
+              <td>\( x_{\text{raw}} \)</td>
+              <td><span data-lang-th>V เข้า, ค่านับออก</span><span data-lang-en>V in, counts out</span></td>
+            </tr>
+            <tr>
+              <td><span data-lang-th>คอนโทรลเลอร์</span><span data-lang-en>Controller</span></td>
+              <td>\( x_{\text{raw}} \)</td>
+              <td><span data-lang-th>สเกลเป็น \( \ypv \) ตามสมการ (3.2) แล้วจึงคิดคำสั่ง</span><span data-lang-en>scale to \( \ypv \) by eq. (3.2), then decide</span></td>
+              <td>\( u \)</td>
+              <td><span data-lang-th>ค่านับเข้า, % หรือดิวตีออก</span><span data-lang-en>counts in, % or a duty out</span></td>
+            </tr>
+            <tr>
+              <td><span data-lang-th>วงจรขับกำลัง</span><span data-lang-en>Power driver</span></td>
+              <td>\( u \)</td>
+              <td>\( V_{\text{avg}} = D\,V_s \) <span data-lang-th>สมการ (3.13)</span><span data-lang-en>eq. (3.13)</span></td>
+              <td>\( P \)</td>
+              <td><span data-lang-th>% เข้า, W ออก</span><span data-lang-en>% in, W out</span></td>
+            </tr>
+            <tr>
+              <td><span data-lang-th>แอคชูเอเตอร์</span><span data-lang-en>Actuator</span></td>
+              <td>\( P \)</td>
+              <td><span data-lang-th>แรงบิดหรืออัตราไหล (3.6.3)</span><span data-lang-en>torque or flow (&sect;3.6.3)</span></td>
+              <td>\( q \)</td>
+              <td><span data-lang-th>W เข้า, N·m หรือ L/min ออก</span><span data-lang-en>W in, N·m or L/min out</span></td>
+            </tr>
+            <tr>
+              <td><span data-lang-th>กระบวนการ</span><span data-lang-en>Process</span></td>
+              <td>\( q \)<span data-lang-th> และสิ่งรบกวน</span><span data-lang-en> and the disturbance</span></td>
+              <td><span data-lang-th>พลวัตของโรงเรือน (บทที่ 6)</span><span data-lang-en>the greenhouse dynamics (Chapter 6)</span></td>
+              <td>\( y \)</td>
+              <td><span data-lang-th>N·m เข้า, °C ออก</span><span data-lang-en>N·m in, °C out</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        <span data-lang-th>สองแถวสุดท้ายของขาวัดคือจุดที่บทนี้ส่งไม้ต่อให้บทที่ 5 บทนี้พาสัญญาณมาถึง \( x_{\text{raw}} \) ซึ่งยังเป็นเพียงตัวเลขเปล่า ๆ ที่ไม่มีหน่วยทางวิศวกรรมติดมาด้วย ส่วนการแปลงมันกลับเป็นองศาคือสมการ (3.2) ที่เขียนลงเป็นคำสั่งจริงในหัวข้อ 5.5 สังเกตด้วยว่า \( x \) ในแถวแรกกับ \( y \) ในแถวสุดท้ายคือสิ่งเดียวกัน ตารางนี้จึงไม่ใช่เส้นตรงแต่เป็นวงรอบ เหมือนลูกศรเส้นประในรูปที่ 3.1</span>
+        <span data-lang-en>The last two rows of the measurement path are where this chapter hands over to Chapter 5. Here the signal gets as far as \( x_{\text{raw}} \), still a bare number with no engineering unit attached; turning it back into degrees is equation (3.2), written out as real instructions in &sect;5.5. Note too that \( x \) in the first row and \( y \) in the last are the same thing, so this table is not a line but a loop &mdash; the dashed arrow of Figure 3.1.</span>
+      </p>
 
       <div class="callout callout--tip">
         <div class="callout__title"><i class="fa-solid fa-lightbulb"></i> <span data-lang-th>หลักคิดสำคัญ</span><span data-lang-en>The governing idea</span></div>
         <p>
           <span data-lang-th>คุณภาพของระบบควบคุมถูกจำกัดด้วย “ด่านที่แย่ที่สุด” ในห่วงโซ่นี้เสมอ ใช้คอนโทรลเลอร์ราคาแพงกับเซนเซอร์ที่คลาดเคลื่อน ±2 °C ก็ยังควบคุมได้ไม่ดีกว่า ±2 °C</span>
           <span data-lang-en>The quality of a control system is capped by the <em>worst</em> stage in this chain. An expensive controller fed by a sensor accurate to ±2 °C still cannot control better than ±2 °C.</span>
+        </p>
+      </div>
+
+      <h3><span data-lang-th>3.1.2 งบความคลาดเคลื่อน ทำให้หลักคิดข้างบนเป็นตัวเลข</span><span data-lang-en>3.1.2 An error budget, turning that idea into numbers</span></h3>
+
+      <p>
+        <span data-lang-th>ประโยคว่า “ด่านที่แย่ที่สุดเป็นตัวกำหนด” ฟังดูเหมือนคำคม จนกว่าจะลงมือบวกตัวเลขจริง ความคลาดเคลื่อนของแต่ละด่านเกิดจากคนละสาเหตุและไม่สัมพันธ์กัน จึงไม่บวกกันตรง ๆ แต่บวกกันแบบกำลังสอง</span>
+        <span data-lang-en>&ldquo;The worst stage decides it&rdquo; sounds like a slogan until the numbers are actually added up. Each stage&rsquo;s error has its own unrelated cause, so they do not add directly but in quadrature.</span>
+      </p>
+
+      <div class="math">$$ e_{\text{total}} \;=\; \sqrt{\, e_{\text{sen}}^{2} + e_{\text{cond}}^{2} + e_{\text{adc}}^{2} + e_{\text{scale}}^{2} \,} $$</div>
+
+      <p>
+        <span data-lang-th>ในจำนวนนี้มีเพียงด่านเดียวที่คำนวณได้ตรง ๆ จากสเปก คือการปัดขั้นของ ADC ซึ่งเท่ากับครึ่งหนึ่งของหนึ่งขั้นตามสมการ (3.7) สำหรับ ADC 12 บิตที่กินพิสัย 0&ndash;50 °C จะได้</span>
+        <span data-lang-en>Only one of these follows straight from a specification: the ADC&rsquo;s quantisation, half of one step from equation (3.7). For a 12-bit converter spanning 0&ndash;50 °C,</span>
+      </p>
+
+      <div class="math">$$ e_{\text{adc}} \;=\; \frac{1}{2}\,\frac{50\ ^\circ\text{C}}{2^{\,12}} \;=\; \frac{1}{2}\,\frac{50}{4096} \;=\; 0.0061\ ^\circ\text{C} $$</div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th><span data-lang-th>ด่าน</span><span data-lang-en>Stage</span></th>
+              <th><span data-lang-th>ก: เซนเซอร์ ±0.5 °C</span><span data-lang-en>A: a ±0.5 °C sensor</span></th>
+              <th><span data-lang-th>ส่วนร่วม</span><span data-lang-en>Share</span></th>
+              <th><span data-lang-th>ข: เซนเซอร์ ±0.1 °C</span><span data-lang-en>B: a ±0.1 °C sensor</span></th>
+              <th><span data-lang-th>ส่วนร่วม</span><span data-lang-en>Share</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><span data-lang-th>เซนเซอร์</span><span data-lang-en>Sensor</span></td><td>0.500</td><td>98.0&nbsp;%</td><td>0.100</td><td>66.5&nbsp;%</td></tr>
+            <tr><td><span data-lang-th>ปรับสภาพสัญญาณ</span><span data-lang-en>Conditioning</span></td><td>0.050</td><td>1.0&nbsp;%</td><td>0.050</td><td>16.6&nbsp;%</td></tr>
+            <tr><td><span data-lang-th>ADC 12 บิต</span><span data-lang-en>12-bit ADC</span></td><td>0.0061</td><td>0.01&nbsp;%</td><td>0.0061</td><td>0.25&nbsp;%</td></tr>
+            <tr><td><span data-lang-th>ปัดเศษตอนสเกล</span><span data-lang-en>Rounding in the scaling</span></td><td>0.050</td><td>1.0&nbsp;%</td><td>0.050</td><td>16.6&nbsp;%</td></tr>
+            <tr><td><b><span data-lang-th>รวม</span><span data-lang-en>Total</span></b></td><td><b>0.505</b></td><td>100&nbsp;%</td><td><b>0.123</b></td><td>100&nbsp;%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        <span data-lang-th>คอลัมน์ “ส่วนร่วม” คือสัดส่วนที่แต่ละด่านมีต่อค่าความแปรปรวนรวม และมันเล่าเรื่องทั้งหมดให้ฟังในคราวเดียว ในกรณี ก เซนเซอร์กินไปเกือบทั้งหมด อีกสามด่านรวมกันได้เพียง 2 % การเปลี่ยน ADC จาก 12 บิตเป็น 16 บิตจะทำให้ค่ารวมดีขึ้นจาก 0.50501 เป็น 0.50498 °C หรือราวสี่ในแสนขององศา ซึ่งเป็นเงินที่จ่ายไปโดยไม่ได้อะไรกลับมาเลย</span>
+        <span data-lang-en>The &ldquo;share&rdquo; column is each stage&rsquo;s portion of the total variance, and it tells the whole story at once. In case A the sensor takes almost all of it and the other three stages together come to 2&nbsp;%. Moving the ADC from 12 bits to 16 would improve the total from 0.50501 to 0.50498 °C &mdash; about four hundred-thousandths of a degree, money spent for nothing.</span>
+      </p>
+
+      <p>
+        <span data-lang-th>กรณี ข คือระบบเดิมที่เปลี่ยนเฉพาะเซนเซอร์ พอด่านที่แย่ที่สุดถูกยกขึ้น ด่านที่เคยไม่สำคัญก็กลายเป็นเรื่องใหญ่ทันที การปรับสภาพสัญญาณกับการปัดเศษซึ่งเคยรวมกันได้ 2 % ตอนนี้กินไปหนึ่งในสาม นี่คือเหตุผลที่งบความคลาดเคลื่อนต้องคำนวณใหม่ทุกครั้งที่เปลี่ยนอุปกรณ์ชิ้นใดชิ้นหนึ่ง ไม่ใช่คำนวณครั้งเดียวตอนออกแบบ</span>
+        <span data-lang-en>Case B is the same system with only the sensor changed. Lift the worst stage and the stages that did not matter become the ones that do: conditioning and rounding, together 2&nbsp;% before, now take a third between them. This is why an error budget has to be recomputed every time any one component changes, rather than once at design time.</span>
+      </p>
+
+      <div class="callout callout--warn">
+        <div class="callout__title"><i class="fa-solid fa-scale-balanced"></i> <span data-lang-th>งบความคลาดเคลื่อนบอกว่าควรจ่ายเงินที่ด่านไหน</span><span data-lang-en>An error budget says which stage to spend money on</span></div>
+        <p class="mb-0">
+          <span data-lang-th>ถ้าโจทย์ต้องการให้ทั้งห่วงโซ่คลาดเคลื่อนไม่เกิน 0.2 °C ตารางข้างบนตอบได้ทันทีว่าทำไม่ได้ด้วยเซนเซอร์ ±0.5 °C ต่อให้ ADC สมบูรณ์แบบและไม่มีการปัดเศษเลย ก็ยังเหลือ 0.5 °C อยู่ดี การไล่เพิ่มบิต เปลี่ยนคอนโทรลเลอร์ หรือจูนตัวควบคุม จึงเป็นการแก้ผิดด่านทั้งหมด ข้อสรุปนี้ใช้ได้กับวงรอบควบคุมด้วย เพราะบทที่ 6 แสดงว่าวงรอบไล่ตาม \( \ypv \) ไม่ใช่ \( y \) ความคลาดเคลื่อนของขาวัดจึงกลายเป็นความคลาดเคลื่อนของผลลัพธ์จริงเสมอ ไม่ว่าจะจูนดีเพียงใด</span>
+          <span data-lang-en>If the brief asks the whole chain to stay inside 0.2 °C, the table answers at once that a ±0.5 °C sensor cannot do it: even with a perfect converter and no rounding at all, 0.5 °C remains. Adding bits, changing controller or tuning the loop are all fixes at the wrong stage. The conclusion carries into the control loop too, because Chapter 6 shows that a loop chases \( \ypv \) rather than \( y \), so an error on the measurement path always becomes an error in the real output, however well the loop is tuned.</span>
         </p>
       </div>
 
@@ -295,8 +435,13 @@
         <span data-lang-en>Calibration means finding \( S \) and \( b \) from known reference points, then programming the inverse so the signal can be converted back into engineering units.</span>
       </p>
 
+      <p>
+        <span data-lang-th>ผลของการผกผันนั้นมีชื่อของมันอยู่แล้ว คือ \( \ypv \) ค่าวัดตัวเดียวกับที่ใช้มาตั้งแต่บทที่ 1 ไม่ใช่ \( x \) และไม่ใช่ \( y \) ซึ่งเป็นปริมาณจริง สมการ (3.2) จึงเป็นสมการเดียวกับสมการ (5.2) ของบทที่ 5 เพียงแต่เขียนด้วยสัญลักษณ์ของเซนเซอร์แทนที่จะเขียนด้วยค่าปลายพิสัยของโมดูล และนี่คือบรรทัดเดียวในทั้งระบบที่ตัดสินว่าตัวเลขบนหน้าจอจะตรงกับความจริงหรือไม่</span>
+        <span data-lang-en>What that inverse produces already has a name: \( \ypv \), the same process variable used since Chapter 1 &mdash; not \( x \), and not \( y \), which is the true quantity. Equation (3.2) is therefore equation (5.2) of Chapter 5 written in the sensor&rsquo;s own symbols rather than in a module&rsquo;s range endpoints, and it is the one line in the whole system that decides whether the number on the screen agrees with the truth.</span>
+      </p>
+
       <div class="eq">
-        <div class="eq__body">$$ \hat{x} \;=\; \frac{v - b}{S} $$</div>
+        <div class="eq__body">$$ \ypv \;=\; \frac{v - b}{S} $$</div>
         <div class="eq__num">(3.2)</div>
       </div>
 
@@ -833,7 +978,7 @@
 
       <div class="eq">
         <div class="eq__body">$$ \Delta V \;=\; \frac{V_{\text{ref}}}{2^{\,n}}, \qquad
-                          n_{\text{code}} \;=\; \left\lfloor \frac{v_{\text{in}}}{\Delta V} \right\rfloor $$</div>
+                          x_{\text{raw}} \;=\; \left\lfloor \frac{v_{\text{in}}}{\Delta V} \right\rfloor $$</div>
         <div class="eq__num">(3.7)</div>
       </div>
 
@@ -1698,6 +1843,7 @@
 
       <ul>
         <li><span data-lang-th>คุณภาพของระบบถูกจำกัดด้วยด่านที่แย่ที่สุดในห่วงโซ่สัญญาณ ไม่ใช่ด่านที่ดีที่สุด</span><span data-lang-en>A system is capped by the worst stage in its signal chain, not the best one.</span></li>
+        <li><span data-lang-th>ความคลาดเคลื่อนของแต่ละด่านบวกกันแบบกำลังสอง ด่านที่แย่ที่สุดจึงกลืนงบไปเกือบทั้งหมด และ “ส่วนร่วม” ของแต่ละด่านคือสิ่งที่บอกว่าควรจ่ายเงินที่ไหน</span><span data-lang-en>Stage errors add in quadrature, so the worst stage swallows nearly the whole budget &mdash; and each stage&rsquo;s share of it is what says where the money should go.</span></li>
         <li><span data-lang-th>แบบจำลองเซนเซอร์ \( v = Sx + b \) ทำให้การสอบเทียบกลายเป็นการหาสองตัวเลข และการอ่านค่ากลับเป็นสมการ (3.2)</span><span data-lang-en>The model \( v = Sx + b \) reduces calibration to finding two numbers, and reading back to equation (3.2).</span></li>
         <li><span data-lang-th>ความเที่ยงแก้ด้วยการสอบเทียบได้ แต่ฮิสเทอรีซิสและสัญญาณรบกวนแก้ไม่ได้ด้วยวิธีเดียวกัน</span><span data-lang-en>Calibration can fix a bias, but neither hysteresis nor noise yields to it.</span></li>
         <li><span data-lang-th>ความละเอียดของระบบมาจากทั้งตัวเซนเซอร์และจำนวนบิตของ ADC ตามสมการ (3.7)</span><span data-lang-en>System resolution comes jointly from the sensor and the ADC bit depth, equation (3.7).</span></li>
@@ -1709,6 +1855,10 @@
 
       <h3><span data-lang-th>คำศัพท์สำคัญ</span><span data-lang-en>Key terms</span></h3>
       <div class="deflist">
+        <div class="deflist__item">
+          <div class="deflist__term"><span data-lang-th>งบความคลาดเคลื่อน</span><span data-lang-en>Error budget</span></div>
+          <div class="deflist__def"><span data-lang-th>ตารางที่แจกแจงความคลาดเคลื่อนของทุกด่านในห่วงโซ่ แล้วรวมกันแบบกำลังสอง เพื่อหาว่าด่านใดเป็นตัวจำกัดจริง</span><span data-lang-en>A table of every stage&rsquo;s error, combined in quadrature, to find which stage is really the cap</span></div>
+        </div>
         <div class="deflist__item">
           <div class="deflist__term">Sensitivity \( S \)</div>
           <div class="deflist__def"><span data-lang-th>ความไว ความชันของเส้นสอบเทียบ \( \Delta v / \Delta x \)</span><span data-lang-en>The slope of the calibration line, \( \Delta v / \Delta x \)</span></div>

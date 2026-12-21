@@ -127,6 +127,7 @@
         <li><span data-lang-th>นับองศาอิสระจากชนิดและจำนวนข้อต่อ และบอกว่าต้องมีกี่องศาอิสระสำหรับงานที่กำหนด</span><span data-lang-en>Count degrees of freedom from the joints, and say how many a given task requires.</span></li>
         <li><span data-lang-th>จำแนกโครงร่างหุ่นยนต์ทั้งห้าแบบ พร้อมวาดรูปร่างปริภูมิทำงานและคำนวณขนาดได้</span><span data-lang-en>Classify the five robot configurations, sketch each workspace and compute its size.</span></li>
         <li><span data-lang-th>แยกความแตกต่างระหว่างความแม่นยำ ความเที่ยงตรง และความละเอียด และคำนวณแต่ละค่าจากข้อมูลวัด</span><span data-lang-en>Distinguish accuracy, repeatability and resolution, and compute each from measured data.</span></li>
+        <li><span data-lang-th>เขียนงบความคลาดเคลื่อนเชิงตำแหน่งโดยแยกพจน์เชิงระบบออกจากพจน์สุ่ม และบอกว่าการสอบเทียบลดพจน์ใดได้บ้าง</span><span data-lang-en>Write a positional error budget with its systematic and random terms separated, and say which of them calibration can reduce.</span></li>
         <li><span data-lang-th>อธิบายหน้าที่ของเฟรมโลก เฟรมฐาน เฟรมเครื่องมือ และเฟรมชิ้นงาน และบอกว่าการ jog แต่ละโหมดทำอะไร</span><span data-lang-en>Explain the world, base, tool and work-object frames, and what each jog mode does.</span></li>
         <li><span data-lang-th>เลือกชนิดของมือจับให้เหมาะกับผลิตผลเกษตร และคำนวณแรงจับหรือจำนวนถ้วยดูดที่ต้องใช้</span><span data-lang-en>Choose a gripper for an agricultural product and compute the grip force or number of cups.</span></li>
         <li><span data-lang-th>คำนวณระยะแยกเพื่อการป้องกันสำหรับงานที่คนทำงานร่วมกับหุ่นยนต์</span><span data-lang-en>Compute the protective separation distance for work shared between a person and a robot.</span></li>
@@ -627,20 +628,29 @@
 
       <ul>
         <li><span data-lang-th><strong>ความเที่ยงตรง (repeatability, RP)</strong> คือการกระจายของกลุ่มจุดรอบค่าเฉลี่ย <em>ของตัวมันเอง</em> ไม่เกี่ยวกับจุดที่สั่ง เป็นตัวเลขที่แค็ตตาล็อกให้มา เช่น ±0.02 mm และเป็นค่าที่หุ่นยนต์ทำได้ดีมากเพราะมันกลับไปที่ชุดมุมข้อต่อเดิมได้แม่นเสมอ</span><span data-lang-en><strong>Repeatability (RP)</strong> is the spread of the cluster about <em>its own</em> mean, and has nothing to do with the commanded point. It is the figure the catalogue quotes — ±0.02 mm, say — and robots are very good at it, because returning to the same set of joint angles is something they do precisely.</span></li>
-        <li><span data-lang-th><strong>ความแม่นยำ (accuracy, AC)</strong> คือระยะจากค่าเฉลี่ยของกลุ่มจุดไปถึงจุดที่สั่งจริง ๆ ตัวเลขนี้แค็ตตาล็อก <em>ไม่</em> ให้มา และมักแย่กว่าความเที่ยงตรงสิบถึงห้าสิบเท่า เพราะขึ้นกับความคลาดเคลื่อนของความยาวลิงก์ การสอบเทียบ อุณหภูมิ และการเสียรูปของโครงสร้างใต้ภาระ</span><span data-lang-en><strong>Accuracy (AC)</strong> is the distance from the cluster&rsquo;s mean to the point actually commanded. The catalogue does <em>not</em> quote it, and it is typically ten to fifty times worse than the repeatability, because it depends on link-length errors, calibration, temperature and how the structure deflects under load.</span></li>
+        <li><span data-lang-th><strong>ความแม่นยำ (accuracy, AC)</strong> คือระยะจากค่าเฉลี่ยของกลุ่มจุดไปถึงจุดที่สั่งจริง ๆ ตัวเลขนี้แค็ตตาล็อก <em>ไม่</em> ให้มา และมักแย่กว่าความเที่ยงตรงสิบถึงห้าสิบเท่า เพราะขึ้นกับความคลาดเคลื่อนของความยาวลิงก์ การสอบเทียบ อุณหภูมิ และการเสียรูปของโครงสร้างใต้ภาระ §8.4.4 จะบวกทั้งสี่ตัวนี้ให้ดูว่าตัวคูณสิบถึงห้าสิบเท่ามาจากไหน</span><span data-lang-en><strong>Accuracy (AC)</strong> is the distance from the cluster&rsquo;s mean to the point actually commanded. The catalogue does <em>not</em> quote it, and it is typically ten to fifty times worse than the repeatability, because it depends on link-length errors, calibration, temperature and how the structure deflects under load. §8.4.4 adds those four up and shows where the factor of ten to fifty comes from.</span></li>
         <li><span data-lang-th><strong>ความละเอียด (resolution)</strong> คือขั้นเล็กที่สุดที่ระบบสั่งได้ กำหนดโดยตัวเข้ารหัสและอัตราทดเกียร์ ไม่ใช่โดยกลไก</span><span data-lang-en><strong>Resolution</strong> is the smallest step the system can command, fixed by the encoder and the gear ratio rather than by the mechanics.</span></li>
       </ul>
 
       <div class="eq">
-        <div class="eq__body">$$ \Delta\theta \;=\; \frac{360\deg}{N\,g}, \qquad \Delta s \;=\; R \, \Delta\theta_{\text{rad}} $$</div>
+        <div class="eq__body">$$ \Delta\theta \;=\; \frac{360\deg}{N_{\text{enc}}\,N}, \qquad \Delta s \;=\; R \, \Delta\theta_{\text{rad}} $$</div>
         <div class="eq__num">(8.8)</div>
+      </div>
+
+      <div class="where">
+        <span data-lang-th><strong>โดยที่</strong></span><span data-lang-en><strong>where</strong></span>
+        <ul>
+          <li>\( N_{\text{enc}} \) — <span data-lang-th>จำนวนนับต่อรอบของตัวเข้ารหัสที่เพลามอเตอร์</span><span data-lang-en>counts per revolution of the encoder on the motor shaft</span></li>
+          <li>\( N \) — <span data-lang-th>อัตราทดเกียร์ เขียนเหมือนกับใน §3.6.3 ของบทที่ 3 และ <em>ไม่</em> เขียนเป็น \( g \) เพราะในบทนี้ \( g \) คือความเร่งโน้มถ่วงเท่านั้น ซึ่งใช้ในสมการเลือกขนาดมือจับ §8.6 ที่เขียนความเร่งเป็น \( a = 3g \)</span><span data-lang-en>the gear ratio, written as it is in §3.6.3 of Chapter 3 and <em>not</em> as \( g \), because in this chapter \( g \) is gravitational acceleration and nothing else — it appears that way in the gripper-sizing equations of §8.6, which write accelerations as \( a = 3g \)</span></li>
+          <li>\( R \) — <span data-lang-th>ระยะจากแกนหมุนของข้อต่อถึงปลายเครื่องมือ</span><span data-lang-en>distance from the joint axis to the tool tip</span></li>
+        </ul>
       </div>
 
       <div class="callout callout--tip">
         <div class="callout__title"><i class="fa-solid fa-calculator"></i> <span data-lang-th>ตัวอย่างคำนวณ 8.2 — ความละเอียดไม่ใช่ตัวจำกัด</span><span data-lang-en>Worked example 8.2 — Resolution is not the limit</span></div>
         <p>
-          <span data-lang-th>ข้อต่อหนึ่งใช้ตัวเข้ารหัสแบบเพิ่มทีละขั้นที่ให้ \( N = 8192 \) นับต่อรอบ (2048 ช่องอ่านแบบควอเดรเจอร์) ผ่านชุดเกียร์ \( g = 100 \) จงหาความละเอียดเชิงมุมของข้อต่อ และความละเอียดเชิงเส้นที่ปลายเครื่องมือเมื่อ \( R = 650 \) mm</span>
-          <span data-lang-en>A joint uses an incremental encoder giving \( N = 8192 \) counts per revolution (2048 lines read in quadrature) through a gearbox of \( g = 100 \). Find the joint&rsquo;s angular resolution, and the linear resolution at the tool when \( R = 650 \) mm.</span>
+          <span data-lang-th>ข้อต่อหนึ่งใช้ตัวเข้ารหัสแบบเพิ่มทีละขั้นที่ให้ \( N_{\text{enc}} = 8192 \) นับต่อรอบ (2048 ช่องอ่านแบบควอเดรเจอร์) ผ่านชุดเกียร์อัตราทด \( N = 100 \) จงหาความละเอียดเชิงมุมของข้อต่อ และความละเอียดเชิงเส้นที่ปลายเครื่องมือเมื่อ \( R = 650 \) mm</span>
+          <span data-lang-en>A joint uses an incremental encoder giving \( N_{\text{enc}} = 8192 \) counts per revolution (2048 lines read in quadrature) through a gearbox of ratio \( N = 100 \). Find the joint&rsquo;s angular resolution, and the linear resolution at the tool when \( R = 650 \) mm.</span>
         </p>
         <div class="eq">
           <div class="eq__body">$$ \Delta\theta = \frac{360\deg}{(8192)(100)} = 4.4 \times 10^{-4}\deg = 7.7 \times 10^{-6}\ \text{rad} $$</div>
@@ -789,6 +799,96 @@
         <span data-lang-th>ในสายคัดบรรจุที่ระยะหยิบ–วางสั้นเพียง 300 mm การเคลื่อนที่จะอยู่ในกรณีสามเหลี่ยมเกือบทั้งหมด เวลาจึงขึ้นกับ <em>ความเร่ง</em> ไม่ใช่ความเร็วสูงสุด นี่คือเหตุผลที่หุ่นยนต์เดลต้าซึ่งมีมวลเคลื่อนที่น้อยจึงเร็วกว่าหุ่นยนต์อาร์ติคูเลตที่โฆษณาความเร็วสูงกว่า</span>
         <span data-lang-en>On a packing line where a pick-and-place move is only 300 mm, almost every move is triangular, so the time depends on <em>acceleration</em> rather than on top speed. That is why a delta robot, with little mass in motion, beats an articulated arm that advertises a higher speed.</span>
       </p>
+
+      <h3><span data-lang-th>8.4.4 งบความคลาดเคลื่อนเชิงตำแหน่ง ที่มาของตัวคูณสิบถึงห้าสิบเท่า</span><span data-lang-en>8.4.4 A positional error budget, and where the factor of ten to fifty comes from</span></h3>
+
+      <p>
+        <span data-lang-th>§8.4.1 บอกว่าความแม่นยำมักแย่กว่าความเที่ยงตรงสิบถึงห้าสิบเท่า แล้วไล่สาเหตุไว้สี่ข้อโดยไม่ได้บวกให้ดู ส่วนตัวอย่างคำนวณ 8.2 ก็ชี้ช่องว่างระหว่าง 5 µm กับ 20 µm แล้วโทษแบ็กแลช ความยืดหยุ่น และอุณหภูมิ โดยไม่ได้แจกแจงว่าตัวไหนกี่ส่วน ทั้งสองที่ตอบได้ด้วยงบเดียวกัน แต่งบนี้มีกติกาการบวกที่ต่างจากสองบทก่อนหน้า</span>
+        <span data-lang-en>§8.4.1 says accuracy is typically ten to fifty times worse than repeatability and lists four causes without adding them up, while worked example 8.2 points at the gap between 5 µm and 20 µm and blames backlash, compliance and temperature without saying how much each contributes. One budget answers both — but it adds up by a different rule from the two budgets before it.</span>
+      </p>
+
+      <p>
+        <span data-lang-th>งบความคลาดเคลื่อนของเซนเซอร์ใน §3.1.2 บวกแบบกำลังสองเพราะแต่ละด่านเป็นค่าสุ่มที่หักล้างกันเองได้บ้าง ส่วนงบเวลาใน §4.5.1 บวกตรง ๆ เพราะต้องรอทุกด่านเรียงกัน งบตำแหน่งของหุ่นยนต์เป็นแบบ <em>ผสม</em> เพราะมีทั้งสองชนิดอยู่ในก้อนเดียวกัน ความคลาดเคลื่อนที่เป็น <strong>ระบบ</strong> เช่น ความยาวลิงก์ที่ผิดไปจากแบบ การขยายตัวตามอุณหภูมิ และการแอ่นตัวใต้ภาระ ให้ค่าผิดไปทางเดิมทุกครั้งที่ไปจุดเดิม จึงบวกตรง ๆ ส่วนความคลาดเคลื่อนที่เป็น <strong>สุ่ม</strong> เช่น ความเที่ยงตรงเอง แบ็กแลชเมื่อกลับทาง และความละเอียดของตัวเข้ารหัส เปลี่ยนไปทุกรอบ จึงบวกแบบกำลังสอง</span>
+        <span data-lang-en>The sensor budget of §3.1.2 adds in quadrature because its stages are random and partly cancel; the time budget of §4.5.1 adds directly because every stage is waited through in turn. A robot&rsquo;s positional budget is <em>mixed</em>, because it holds both kinds at once. <strong>Systematic</strong> errors — a link machined away from its drawing, thermal expansion, deflection under load — are wrong in the same direction every time the robot returns to the same point, so they add directly. <strong>Random</strong> errors — the repeatability itself, backlash on reversal, encoder resolution — differ run to run, so they add in quadrature.</span>
+      </p>
+
+      <div class="math">$$ AC \;\approx\; \underbrace{\sum_k e_{\text{sys},k}}_{\text{systematic}}
+            \;+\; \underbrace{\sqrt{\sum_k e_{\text{rnd},k}^{2}}}_{\text{random}} $$</div>
+
+      <p>
+        <span data-lang-th>ตารางต่อไปนี้คิดงบของแขนกลที่เอื้อม \( R = 650 \) mm ตัวเดียวกับในตัวอย่างคำนวณ 8.2 ที่แค็ตตาล็อกระบุความเที่ยงตรง ±0.02 mm โดยคิดการขยายตัวของโครงอะลูมิเนียมที่ 23 µm ต่อเมตรต่อเคลวิน บนช่วงอุณหภูมิที่เปลี่ยนไป 10 K ระหว่างเช้ากับบ่ายในโรงคัดบรรจุที่ไม่ได้ปรับอากาศ</span>
+        <span data-lang-en>The table works out the budget for the \( R = 650 \) mm arm of worked example 8.2, whose catalogue repeatability is ±0.02 mm, taking the aluminium structure at 23 µm per metre per kelvin over the 10 K swing between morning and afternoon in an unconditioned packhouse.</span>
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th><span data-lang-th>ที่มา</span><span data-lang-en>Source</span></th>
+              <th><span data-lang-th>ชนิด</span><span data-lang-en>Kind</span></th>
+              <th><span data-lang-th>ขนาด (mm)</span><span data-lang-en>Size (mm)</span></th>
+              <th><span data-lang-th>ส่วนร่วม</span><span data-lang-en>Share</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span data-lang-th>การแอ่นตัวใต้ภาระ 5 kg</span><span data-lang-en>Deflection under a 5 kg payload</span></td>
+              <td><span data-lang-th>ระบบ</span><span data-lang-en>systematic</span></td>
+              <td>0.250</td>
+              <td>38.2&nbsp;%</td>
+            </tr>
+            <tr>
+              <td><span data-lang-th>ความยาวลิงก์และการสอบเทียบ</span><span data-lang-en>Link length and calibration</span></td>
+              <td><span data-lang-th>ระบบ</span><span data-lang-en>systematic</span></td>
+              <td>0.200</td>
+              <td>30.6&nbsp;%</td>
+            </tr>
+            <tr>
+              <td><span data-lang-th>การขยายตัวตามอุณหภูมิ 10 K</span><span data-lang-en>Thermal expansion over 10 K</span></td>
+              <td><span data-lang-th>ระบบ</span><span data-lang-en>systematic</span></td>
+              <td>0.150</td>
+              <td>22.9&nbsp;%</td>
+            </tr>
+            <tr>
+              <td><span data-lang-th>แบ็กแลชเมื่อกลับทาง</span><span data-lang-en>Backlash on reversal</span></td>
+              <td><span data-lang-th>สุ่ม</span><span data-lang-en>random</span></td>
+              <td>0.050</td>
+              <td>7.6&nbsp;%</td>
+            </tr>
+            <tr>
+              <td><span data-lang-th>ความเที่ยงตรงตามแค็ตตาล็อก</span><span data-lang-en>Catalogue repeatability</span></td>
+              <td><span data-lang-th>สุ่ม</span><span data-lang-en>random</span></td>
+              <td>0.020</td>
+              <td>3.1&nbsp;%</td>
+            </tr>
+            <tr>
+              <td><span data-lang-th>ความละเอียดของตัวเข้ารหัส สมการ (8.10)</span><span data-lang-en>Encoder resolution, equation (8.10)</span></td>
+              <td><span data-lang-th>สุ่ม</span><span data-lang-en>random</span></td>
+              <td>0.005</td>
+              <td>0.8&nbsp;%</td>
+            </tr>
+            <tr>
+              <td><b><span data-lang-th>รวม: ระบบ 0.600 บวก สุ่ม 0.054</span><span data-lang-en>Total: systematic 0.600 plus random 0.054</span></b></td>
+              <td></td>
+              <td><b>0.654</b></td>
+              <td>100&nbsp;%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        <span data-lang-th>อัตราส่วนต่อความเที่ยงตรงคือ \( 0.654/0.020 = 32.7 \) เท่า ซึ่งตกกลางช่วง “สิบถึงห้าสิบเท่า” ที่ §8.4.1 บอกไว้พอดี ตัวเลขนั้นจึงไม่ใช่กฎที่ต้องท่องจำ แต่เป็นผลลัพธ์ที่คำนวณได้ และคำนวณใหม่ได้ทุกครั้งที่เปลี่ยนภาระ เปลี่ยนระยะเอื้อม หรือย้ายเครื่องไปห้องที่คุมอุณหภูมิ สิ่งที่งบบอกชัดที่สุดคือสัดส่วน ความคลาดเคลื่อนเชิงระบบกินงบถึง 91.7 % ส่วนที่เป็นสุ่มทั้งหมดรวมกันเหลือ 8.3 % และความละเอียดของตัวเข้ารหัสที่ตัวอย่าง 8.2 คำนวณไว้อย่างประณีตนั้นมีส่วนร่วมเพียง 0.8 % ซึ่งคือบทเรียนเดียวกับที่ตัวอย่างนั้นสรุปไว้ เพียงแต่ตอนนี้มีตัวเลขกำกับ</span>
+        <span data-lang-en>The ratio to repeatability is \( 0.654/0.020 = 32.7 \), landing in the middle of the ten-to-fifty band §8.4.1 quotes. That band is therefore not a rule to memorise but a computed result, recomputable whenever the payload, the reach or the room temperature changes. What the budget says most clearly is the split: systematic errors take 91.7 % of it, every random term together leaves 8.3 %, and the encoder resolution that worked example 8.2 computed so carefully contributes 0.8 % — the same lesson that example draws, now with a figure attached.</span>
+      </p>
+
+      <div class="callout callout--warn">
+        <div class="callout__title"><i class="fa-solid fa-triangle-exclamation"></i> <span data-lang-th>การสอบเทียบแก้ได้เฉพาะส่วนที่เป็นระบบ และไม่ได้แก้ทั้งหมด</span><span data-lang-en>Calibration reaches the systematic part, and not all of it</span></div>
+        <p class="mb-0">
+          <span data-lang-th>เพราะความคลาดเคลื่อนเชิงระบบกินงบเกือบทั้งหมด การสอบเทียบจึงเป็นการลงทุนที่คุ้มที่สุด ถ้าสอบเทียบแล้วลดความยาวลิงก์จาก 0.200 เหลือ 0.020 mm และชดเชยอุณหภูมิจาก 0.150 เหลือ 0.030 mm งบรวมจะลดจาก 0.654 เหลือ 0.354 mm คืออัตราส่วนเหลือ 17.7 เท่า แต่สังเกตว่าการแอ่นตัวใต้ภาระ 0.250 mm ยังอยู่ครบ และกลายเป็น 71 % ของงบที่เหลือ เพราะมันเปลี่ยนไปตามน้ำหนักชิ้นงานและท่าของแขน จึงชดเชยด้วยตารางสอบเทียบชุดเดียวไม่ได้ ในสายคัดผลไม้ที่น้ำหนักต่อผลไม่เท่ากัน ด่านนี้แก้ได้ด้วยโครงสร้างที่แข็งขึ้นหรือมือจับที่เบาลงเท่านั้น ไม่ใช่ด้วยซอฟต์แวร์</span>
+          <span data-lang-en>Because systematic errors hold almost the whole budget, calibration is the best-value investment available. Suppose calibration cuts the link-length term from 0.200 to 0.020 mm and compensates the thermal one from 0.150 to 0.030 mm: the total falls from 0.654 to 0.354 mm and the ratio to 17.7. Note, though, that the 0.250 mm of deflection is untouched and now makes up 71 % of what remains, because it changes with the weight of the part and the pose of the arm and so cannot be absorbed into one calibration table. On a grading line where no two fruit weigh the same, that stage yields only to a stiffer structure or a lighter gripper, never to software.</span>
+        </p>
+      </div>
     </section>
 
     <!-- ---------------------------------------------------- 8.5 --------- -->
@@ -1339,6 +1439,14 @@
             <li><span data-lang-th>ตรวจมวลรวมและโมเมนต์ที่ข้อมือด้วยสมการ (8.11) สำหรับทุกตัวเลือกที่เหลือ</span><span data-lang-en>Check the total mass and the wrist moment with equation (8.11) for every surviving option.</span></li>
             <li><span data-lang-th>ประมาณเวลารอบการทำงานจากสมการ (8.14) โดยใช้ระยะ 420 mm แล้วเทียบกับ 40 ต้นต่อนาทีที่ต้องการ ระบุว่าการเคลื่อนที่อยู่ในกรณีสามเหลี่ยมหรือสี่เหลี่ยมคางหมู</span><span data-lang-en>Estimate the cycle time from equation (8.14) over 420 mm and compare with the 40 plants a minute required, saying whether the move is triangular or trapezoidal.</span></li>
             <li><span data-lang-th>คำนวณ \( S_p \) จากสมการ (8.22) โดยสมมติ \( T_r = 0.10 \) s, \( T_s = 0.20 \) s, \( C = 0.20 \) m, \( Z = 0.10 \) m แล้วบอกว่าเซลล์ต้องกว้างเท่าใดสำหรับตัวเลือกที่เลือก</span><span data-lang-en>Compute \( S_p \) from equation (8.22) with \( T_r = 0.10 \) s, \( T_s = 0.20 \) s, \( C = 0.20 \) m and \( Z = 0.10 \) m, and say how wide the cell must be for your choice.</span></li>
+            <li>
+              <span data-lang-th>เขียนงบความคลาดเคลื่อนเชิงตำแหน่งตาม §8.4.4 ของตัวที่เหลืออยู่ โดยใช้ความเที่ยงตรงจากตารางที่ 8.3 เป็นพจน์สุ่มหนึ่งตัว และให้พจน์เชิงระบบดังนี้ ความยาวลิงก์กับการสอบเทียบ 0.03 % ของระยะเอื้อม การขยายตัวของโครงอะลูมิเนียม 23 µm ต่อเมตรต่อเคลวินบนช่วง 8 K ที่โรงเรือนเพาะชำไม่ได้ปรับอากาศ และการแอ่นตัวใต้ภาระ 0.15 mm ตอบว่าความแม่นยำที่ได้พอสำหรับการหย่อนกล้าลงหลุมขนาด ±1.0 mm หรือไม่</span>
+              <span data-lang-en>Write the positional error budget of §8.4.4 for each surviving option, taking its Table 8.3 repeatability as one random term and these systematic ones: link length and calibration at 0.03 % of reach, aluminium expansion at 23 µm per metre per kelvin over the 8 K swing of an unconditioned nursery, and 0.15 mm of deflection under load. Say whether the resulting accuracy suffices for dropping a seedling into a ±1.0 mm cell.</span>
+            </li>
+            <li>
+              <span data-lang-th>ถ้าตัวที่เลือกไม่ผ่านเกณฑ์ ±1.0 mm ให้ตอบว่าจะลงทุนกับอะไรก่อน ระหว่างการสอบเทียบ การคุมอุณหภูมิโรงเรือน และการเปลี่ยนมือจับให้เบาลง โดยอ้างสัดส่วนในงบของตัวเอง ไม่ใช่อ้างความรู้สึก</span>
+              <span data-lang-en>If the chosen option misses the ±1.0 mm requirement, say what you would spend on first — calibration, conditioning the nursery air, or a lighter gripper — citing the shares in your own budget rather than an impression.</span>
+            </li>
             <li><span data-lang-th>ตัดสินใจเลือกหนึ่งตัว และเขียนเหตุผลที่ <em>ปฏิเสธ</em> อีกสามตัวให้ชัดเจน โดยอ้างเงื่อนไขที่แต่ละตัวไม่ผ่าน</span><span data-lang-en>Settle on one, and write down clearly why each of the other three was <em>rejected</em>, citing the condition it failed.</span></li>
           </ol>
 
@@ -1353,7 +1461,7 @@
           <h4><span data-lang-th>สิ่งที่ต้องส่ง</span><span data-lang-en>What to hand in</span></h4>
           <ul class="checklist">
             <li><span data-lang-th>ภาพวาดมาตราส่วนของปริภูมิทำงานที่เลือก พร้อมถาดสองใบวางอยู่ในนั้น</span><span data-lang-en>A scale drawing of the chosen workspace with both trays placed on it.</span></li>
-            <li><span data-lang-th>ตารางสรุปการตรวจสี่เงื่อนไข (ปริภูมิ โมเมนต์ อัตราผลิต ระยะแยก) ของทั้งสี่ตัวเลือก</span><span data-lang-en>A table of the four checks — workspace, moment, rate, separation — for all four options.</span></li>
+            <li><span data-lang-th>ตารางสรุปการตรวจห้าเงื่อนไข (ปริภูมิ โมเมนต์ อัตราผลิต ระยะแยก ความแม่นยำ) ของทั้งสี่ตัวเลือก</span><span data-lang-en>A table of the five checks — workspace, moment, rate, separation, accuracy — for all four options.</span></li>
             <li><span data-lang-th>คำตัดสินหนึ่งย่อหน้า พร้อมเหตุผลการปฏิเสธอีกสามตัว</span><span data-lang-en>A one-paragraph decision, with the reason each of the other three was rejected.</span></li>
           </ul>
         </div>
@@ -1370,7 +1478,8 @@
         <li><span data-lang-th>งานต้องการหกองศาอิสระเฉพาะเมื่อต้องกำหนดทั้งตำแหน่งและการวางตัว งานคัดบรรจุส่วนใหญ่ต้องการสี่หรือสามเท่านั้น</span><span data-lang-en>Six degrees of freedom are needed only when both position and attitude must be set; most packing work needs four or three.</span></li>
         <li><span data-lang-th>โครงร่างเป็นตัวกำหนดรูปร่างปริภูมิทำงาน มีเพียงคาร์ทีเซียนที่ให้กล่องสี่เหลี่ยมไม่มีรู ที่เหลือเป็นวงแหวนที่มีบริเวณกลางเอื้อมไม่ถึง</span><span data-lang-en>The configuration fixes the shape of the workspace; only the Cartesian layout gives a box with no hole, the rest being rings with an unreachable centre.</span></li>
         <li><span data-lang-th>ปริภูมิที่ใช้งานได้เล็กกว่าปริภูมิที่เอื้อมถึง จึงไม่ควรออกแบบงานให้เลย 90% ของระยะเอื้อมสูงสุด</span><span data-lang-en>The dexterous workspace is smaller than the reachable one, so work should stay inside 90% of maximum reach.</span></li>
-        <li><span data-lang-th>ความเที่ยงตรงคือการกระจายรอบค่าเฉลี่ยของตัวเอง ความแม่นยำคือระยะจากค่าเฉลี่ยถึงจุดที่สั่ง การสอบเทียบแก้ได้เฉพาะอย่างหลัง</span><span data-lang-en>Repeatability is the spread about one&rsquo;s own mean; accuracy is the distance from that mean to the commanded point. Calibration fixes only the latter.</span></li>
+        <li><span data-lang-th>ความเที่ยงตรงคือการกระจายรอบค่าเฉลี่ยของตัวเอง ความแม่นยำคือระยะจากค่าเฉลี่ยถึงจุดที่สั่ง การสอบเทียบแก้ได้เฉพาะพจน์เชิงระบบของอย่างหลัง</span><span data-lang-en>Repeatability is the spread about one&rsquo;s own mean; accuracy is the distance from that mean to the commanded point. Calibration reaches only the systematic part of the latter.</span></li>
+        <li><span data-lang-th>งบความคลาดเคลื่อนเชิงตำแหน่งบวกแบบผสม คือพจน์เชิงระบบบวกตรง ๆ ส่วนพจน์สุ่มบวกแบบกำลังสอง ซึ่งอธิบายได้ว่าทำไมความแม่นยำจึงแย่กว่าความเที่ยงตรงหลายสิบเท่า ในตัวอย่างของบทนี้คือ 32.7 เท่า</span><span data-lang-en>A positional budget adds in a mixed way &mdash; systematic terms directly, random terms in quadrature &mdash; which is what makes accuracy tens of times worse than repeatability: 32.7 times in this chapter&rsquo;s example.</span></li>
         <li><span data-lang-th>ความละเอียดละเอียดกว่าความเที่ยงตรงเกือบทุกครั้ง ตัวจำกัดจริงคือกลไก ไม่ใช่อิเล็กทรอนิกส์</span><span data-lang-en>Resolution is nearly always finer than repeatability: the real limit is mechanical, not electronic.</span></li>
         <li><span data-lang-th>การผ่านพิกัดน้ำหนักไม่ได้แปลว่าผ่านโมเมนต์ที่ข้อมือ ซึ่งเป็นเงื่อนไขที่มือจับผลไม้ขนาดยาวตกบ่อยที่สุด</span><span data-lang-en>Passing the payload rating does not mean passing the wrist moment, which is the condition a long fruit gripper most often fails.</span></li>
         <li><span data-lang-th>ในการเคลื่อนที่ระยะสั้น เวลารอบขึ้นกับความเร่ง ไม่ใช่ความเร็วสูงสุดที่โฆษณาไว้</span><span data-lang-en>Over short moves the cycle time depends on acceleration, not on the advertised top speed.</span></li>
@@ -1408,6 +1517,10 @@
         <div class="deflist__item">
           <div class="deflist__term"><span data-lang-th>เฟรมชิ้นงาน</span><span data-lang-en>Work-object frame</span></div>
           <div class="deflist__def"><span data-lang-th>เฟรมที่ติดกับจิ๊กหรือถาด ทำให้ย้ายตำแหน่งจิ๊กได้โดยวัดเฟรมใหม่เพียงครั้งเดียว</span><span data-lang-en>A frame attached to the jig or tray, so moving it requires only one re-measurement</span></div>
+        </div>
+        <div class="deflist__item">
+          <div class="deflist__term"><span data-lang-th>งบความคลาดเคลื่อนเชิงตำแหน่ง</span><span data-lang-en>Positional error budget</span></div>
+          <div class="deflist__def"><span data-lang-th>ผลรวมของทุกพจน์ที่ทำให้ปลายเครื่องมือไม่อยู่ตรงจุดที่สั่ง โดยพจน์เชิงระบบบวกตรง ๆ และพจน์สุ่มบวกแบบกำลังสอง ใช้หาว่าควรลงทุนกับการสอบเทียบ ความแข็งของโครงสร้าง หรือการคุมอุณหภูมิ</span><span data-lang-en>The sum of everything that keeps the tool off the commanded point, systematic terms added directly and random ones in quadrature. It says whether to spend on calibration, on stiffness, or on temperature control</span></div>
         </div>
         <div class="deflist__item">
           <div class="deflist__term"><span data-lang-th>ระยะแยกเพื่อการป้องกัน \( S_p \)</span><span data-lang-en>Protective separation distance \( S_p \)</span></div>

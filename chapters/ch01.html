@@ -130,6 +130,7 @@
         <li><span data-lang-th>จำแนกหุ่นยนต์เกษตรออกเป็นแบบติดตั้งอยู่กับที่และแบบเคลื่อนที่ พร้อมให้เหตุผลประกอบ</span><span data-lang-en>Classify agricultural robots as fixed or mobile and justify the classification.</span></li>
         <li><span data-lang-th>เปรียบเทียบข้อดี–ข้อจำกัดของทั้งสองแบบ และเลือกใช้ให้เหมาะกับโจทย์งานเกษตร</span><span data-lang-en>Compare the strengths and limits of both and select the appropriate one for an agricultural task.</span></li>
         <li><span data-lang-th>อธิบายความท้าทายเฉพาะของการนำหุ่นยนต์ไปใช้ในสภาพแวดล้อมเกษตรจริง</span><span data-lang-en>Explain the challenges specific to deploying robots in real agricultural environments.</span></li>
+        <li><span data-lang-th>คำนวณชั่วโมงทำงานต่อปีและระยะเวลาคืนทุนของเครื่องจักรเกษตร และอธิบายว่าเหตุใดอัตราการใช้งานจึงเป็นข้อจำกัดที่การออกแบบแก้ไม่ได้</span><span data-lang-en>Compute the annual working hours and the payback period of a farm machine, and explain why utilisation is a constraint that design cannot remove.</span></li>
       </ul>
     </section>
 
@@ -539,7 +540,7 @@
           <!-- workspace envelope -->
           <path d="M 214 250 m -140 0 a 140 140 0 0 1 280 0 z" class="dg-fill-green" opacity="0.55"/>
           <path d="M 214 250 m -140 0 a 140 140 0 0 1 280 0" class="dg-stroke-green" stroke-width="2" stroke-dasharray="7 5"/>
-          <text class="dg-text-sm" x="214" y="140" text-anchor="middle" data-lang-th>ปริมาตรทำงาน (workspace) จำกัดและรู้ล่วงหน้า</text>
+          <text class="dg-text-sm" x="214" y="140" text-anchor="middle" data-lang-th>ปริภูมิทำงาน (workspace) จำกัดและรู้ล่วงหน้า</text>
           <text class="dg-text-sm" x="214" y="140" text-anchor="middle" data-lang-en>bounded, known workspace</text>
 
           <!-- floor -->
@@ -593,7 +594,7 @@
         </svg>
         <figcaption>
           <b><span data-lang-th>รูปที่ 1.3</span><span data-lang-en>Figure 1.3</span></b>
-          <span data-lang-th> ความต่างพื้นฐาน: หุ่นยนต์ติดตั้งกับที่รอให้งานเข้ามาในปริมาตรทำงาน ส่วนหุ่นยนต์เคลื่อนที่ต้องเดินทางไปหางานเอง</span>
+          <span data-lang-th> ความต่างพื้นฐาน: หุ่นยนต์ติดตั้งกับที่รอให้งานเข้ามาในปริภูมิทำงาน ส่วนหุ่นยนต์เคลื่อนที่ต้องเดินทางไปหางานเอง</span>
           <span data-lang-en> The fundamental difference: a fixed robot waits for work to enter its workspace; a mobile robot must travel to the work.</span>
         </figcaption>
       </figure>
@@ -683,10 +684,10 @@
           <h4><i class="fa-solid fa-robot" style="color:var(--green-500)"></i> <span data-lang-th>หุ่นยนต์ติดตั้งอยู่กับที่</span><span data-lang-en>Fixed robot</span></h4>
           <ul>
             <li><span data-lang-th><strong>ฐานยึดแน่น</strong> กับพื้นหรือโครงสร้าง ตำแหน่งฐานเป็นจุดอ้างอิงคงที่</span><span data-lang-en><strong>Base is bolted</strong> to floor or frame; the base is a permanent reference point.</span></li>
-            <li><span data-lang-th>ปริมาตรทำงานจำกัดและคำนวณล่วงหน้าได้แม่นยำ</span><span data-lang-en>Workspace is bounded and can be computed exactly in advance.</span></li>
+            <li><span data-lang-th>ปริภูมิทำงานจำกัดและคำนวณล่วงหน้าได้แม่นยำ</span><span data-lang-en>Workspace is bounded and can be computed exactly in advance.</span></li>
             <li><span data-lang-th>ความแม่นยำสูงมาก (ระดับ 0.02–0.1 มม.) เพราะโครงสร้างแข็งแรงและไม่มีการสะสมความคลาดเคลื่อนจากการเคลื่อนที่</span><span data-lang-en>Very high accuracy (0.02–0.1 mm) thanks to a rigid structure and no accumulated travel error.</span></li>
             <li><span data-lang-th>สภาพแวดล้อมถูกจัดเตรียมให้ (structured environment) แสงคงที่ ชิ้นงานมาในตำแหน่งที่คาดเดาได้</span><span data-lang-en>Operates in a structured environment: stable lighting, parts arrive predictably.</span></li>
-            <li><span data-lang-th>ปัญหาหลักคือ <em>จลนศาสตร์และการวางแผนเส้นทางในปริมาตรทำงาน</em> (บทที่ 8–9)</span><span data-lang-en>Core problem is <em>kinematics and path planning inside the workspace</em> (Chapters 8–9).</span></li>
+            <li><span data-lang-th>ปัญหาหลักคือ <em>จลนศาสตร์และการวางแผนเส้นทางในปริภูมิทำงาน</em> (บทที่ 8–9)</span><span data-lang-en>Core problem is <em>kinematics and path planning inside the workspace</em> (Chapters 8–9).</span></li>
           </ul>
         </div>
         <div class="compare__col compare__col--b">
@@ -845,6 +846,101 @@
           <span data-lang-th>ไม่สามารถล้อมรั้วทั้งแปลงได้ เครื่องจักรจึงต้องตรวจจับคน สัตว์ และสิ่งกีดขวางได้เอง และมีระบบหยุดฉุกเฉินที่เชื่อถือได้</span>
           <span data-lang-en>You cannot fence an entire field, so the machine itself must detect people, animals and obstacles, and carry a dependable emergency stop.</span></li>
       </ol>
+
+      <h3><span data-lang-th>1.8.1 ข้อ 4 เป็นตัวเลขได้ และเป็นตัวเลขที่ตัดสินโครงการ</span><span data-lang-en>1.8.1 Problem 4 is a number, and it is the number that decides a project</span></h3>
+
+      <p>
+        <span data-lang-th>ห้าข้อแรกข้างบนเป็นโจทย์ทางวิศวกรรมที่ทั้งเล่มนี้จะค่อย ๆ แก้ให้ แต่ข้อ 4 ไม่ใช่โจทย์ทางวิศวกรรม มันคือโจทย์ทางเลขคณิต และคำนวณได้ตั้งแต่วันแรกก่อนออกแบบอะไรเลย หุ่นยนต์สร้างมูลค่าเฉพาะตอนที่มันเดินเครื่องเท่านั้น ฉะนั้นตัวเลขที่ต้องรู้คือจำนวนชั่วโมงที่มันได้ทำงานจริงต่อปี</span>
+        <span data-lang-en>The first five problems above are engineering problems, and this book spends the rest of its chapters working on them. Problem 4 is not an engineering problem. It is arithmetic, and it can be done on day one, before anything is designed. A robot creates value only while it is running, so the number to know is how many hours a year it actually runs.</span>
+      </p>
+
+      <div class="math">$$ H \;=\; D \times h, \qquad N \;=\; \frac{C}{s\,H} $$</div>
+
+      <div class="where">
+        <span data-lang-th><strong>โดยที่</strong></span><span data-lang-en><strong>where</strong></span>
+        <ul>
+          <li>\( D \) — <span data-lang-th>จำนวนวันที่ได้ใช้งานจริงต่อปี ไม่ใช่จำนวนวันในฤดูกาล</span><span data-lang-en>days actually worked per year, not days in the season</span></li>
+          <li>\( h \) — <span data-lang-th>ชั่วโมงทำงานต่อวัน</span><span data-lang-en>working hours per day</span></li>
+          <li>\( H \) — <span data-lang-th>ชั่วโมงทำงานต่อปี ตัวเลขเดียวที่ข้อ 4 พูดถึงจริง ๆ</span><span data-lang-en>working hours per year, the one figure problem 4 is really about</span></li>
+          <li>\( C \) — <span data-lang-th>ราคาเครื่องรวมติดตั้งและฝึกอบรม</span><span data-lang-en>machine cost including installation and training</span></li>
+          <li>\( s \) — <span data-lang-th>มูลค่าที่ประหยัดหรือเพิ่มขึ้นต่อชั่วโมงเดินเครื่อง หักค่าใช้จ่ายของตัวเครื่องเองแล้ว</span><span data-lang-en>value saved or added per running hour, net of the machine's own running cost</span></li>
+          <li>\( N \) — <span data-lang-th>ระยะเวลาคืนทุนเป็นปี</span><span data-lang-en>payback period in years</span></li>
+        </ul>
+      </div>
+
+      <p>
+        <span data-lang-th>ตารางต่อไปนี้เทียบงานสองแบบด้วยราคาเครื่องเท่ากันและมูลค่าต่อชั่วโมงเท่ากัน เพื่อให้เห็นผลของ \( H \) เพียงอย่างเดียว ตัวเลขที่ใช้เป็นสมมติฐานเพื่อการสอน ให้แทนด้วยราคาและค่าแรงจริงในพื้นที่เสมอ โดยตั้ง \( C = 1{,}500{,}000 \) บาท และคิดค่าแรง 400 บาทต่อวันแปดชั่วโมง คือ 50 บาทต่อชั่วโมง เครื่องทดแทนแรงงานสี่คนจึงได้ \( s = 200 \) บาทต่อชั่วโมง</span>
+        <span data-lang-en>The table compares two jobs at the same machine cost and the same value per hour, so that only \( H \) differs. The figures are teaching assumptions and should always be replaced with local prices and wages: take \( C = 1{,}500{,}000 \) baht, and labour at 400 baht for an eight-hour day, or 50 baht an hour, so a machine displacing four workers gives \( s = 200 \) baht an hour.</span>
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th></th>
+              <th><span data-lang-th>ก: เครื่องคัดบรรจุในโรงคัด</span><span data-lang-en>A: a packhouse grader</span></th>
+              <th><span data-lang-th>ข: เครื่องเก็บเกี่ยวมะม่วง</span><span data-lang-en>B: a mango harvester</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>\( D \)</td>
+              <td><span data-lang-th>300 วัน (หมุนตามพืชที่เข้าฤดู)</span><span data-lang-en>300 days (rotating through whatever is in season)</span></td>
+              <td><span data-lang-th>21 วัน (ฤดูเก็บเกี่ยวสามสัปดาห์)</span><span data-lang-en>21 days (a three-week harvest)</span></td>
+            </tr>
+            <tr>
+              <td>\( h \)</td>
+              <td><span data-lang-th>16 ชั่วโมง (สองกะ)</span><span data-lang-en>16 hours (two shifts)</span></td>
+              <td><span data-lang-th>10 ชั่วโมง (เท่าที่แสงเอื้อ)</span><span data-lang-en>10 hours (as much as daylight allows)</span></td>
+            </tr>
+            <tr>
+              <td><b>\( H \)</b></td>
+              <td><b>4&nbsp;800 <span data-lang-th>ชม./ปี</span><span data-lang-en>h/yr</span></b></td>
+              <td><b>210 <span data-lang-th>ชม./ปี</span><span data-lang-en>h/yr</span></b></td>
+            </tr>
+            <tr>
+              <td>\( s\,H \)</td>
+              <td>960&nbsp;000 <span data-lang-th>บาท/ปี</span><span data-lang-en>baht/yr</span></td>
+              <td>42&nbsp;000 <span data-lang-th>บาท/ปี</span><span data-lang-en>baht/yr</span></td>
+            </tr>
+            <tr>
+              <td><b>\( N \)</b></td>
+              <td><b>1.6 <span data-lang-th>ปี</span><span data-lang-en>yr</span></b></td>
+              <td><b>35.7 <span data-lang-th>ปี</span><span data-lang-en>yr</span></b></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        <span data-lang-th>อัตราส่วนชั่วโมงทำงานคือ \( 4\,800/210 = 22.9 \) เท่า และเพราะ \( N \) แปรผกผันกับ \( H \) ตรง ๆ ระยะคืนทุนจึงต่างกัน 22.9 เท่าพอดีเช่นกัน นี่คือตัวเลขที่อยู่เบื้องหลังคำว่า “คืนทุนยากกว่า” ในข้อ 4 แต่ข้อสรุปจริงแรงกว่าคำนั้น เพราะ 35.7 ปีนานเกินอายุใช้งานของเครื่องจักรใด ๆ งานแบบ ข ในรูปนี้จึง <em>ไม่คืนทุนเลย</em> ไม่ใช่แค่คืนทุนช้า ข้อสรุปนี้ไม่ได้ขึ้นกับว่าออกแบบเก่งแค่ไหน และไม่มีเทคนิคการควบคุมใดในบทต่อ ๆ ไปแก้ให้ได้</span>
+        <span data-lang-en>The ratio of working hours is \( 4\,800/210 = 22.9 \), and since \( N \) is inversely proportional to \( H \), the paybacks differ by that same factor of 22.9. That is the number behind problem 4's phrase “payback is far harder”. The real conclusion is stronger than the phrase, though: 35.7 years outlives any machine, so job B in this form does <em>not</em> pay back at all, rather than paying back slowly. No amount of design skill changes that, and none of the control techniques in the chapters ahead can fix it.</span>
+      </p>
+
+      <p>
+        <span data-lang-th>จัดรูปสมการเดิมใหม่จะได้ว่าต้องแก้อะไร ถ้ายอมรับระยะคืนทุน \( N = 7 \) ปีตามอายุเงินกู้เครื่องจักรทั่วไป เงื่อนไขคือ \( H \ge C/(sN) = 1\,071 \) ชั่วโมงต่อปี หรือราว 107 วันที่วันละสิบชั่วโมง ซึ่งเป็น 5.1 เท่าของ 210 ชั่วโมงที่มีอยู่ ทางออกจึงมีเพียงสามทาง และทุกทางคือการดัน \( H \) หรือ \( s \) ไม่ใช่การลดราคาเครื่อง</span>
+        <span data-lang-en>Rearranging the same relation says what has to change. Accept a payback of \( N = 7 \) years, the usual term of a machinery loan, and the requirement becomes \( H \ge C/(sN) = 1\,071 \) hours a year, about 107 ten-hour days — 5.1 times the 210 hours available. There are only three ways out, and every one of them pushes \( H \) or \( s \) rather than cutting the price of the machine.</span>
+      </p>
+
+      <ol class="steps">
+        <li><b><span data-lang-th>ทำให้เครื่องเปลี่ยนงานได้</span><span data-lang-en>Make the machine change jobs</span></b><br>
+          <span data-lang-th>ถอดเปลี่ยนมือจับหรืออุปกรณ์ปลายแขนเพื่อให้ตัวฐาน แขน และระบบควบคุมเดิมใช้กับพืชอื่นหรือฤดูอื่นได้ นี่คือความหมายทางเศรษฐศาสตร์ของคำว่า <em>โปรแกรมใหม่ได้</em> ใน §1.4 ไม่ใช่แค่คุณสมบัติที่ฟังดูดี</span>
+          <span data-lang-en>Swap the gripper or the end-effector so the same base, arm and controller serve another crop or another season. This is the economic meaning of <em>reprogrammable</em> in §1.4, not merely a nice-sounding property.</span></li>
+        <li><b><span data-lang-th>ให้หลายฟาร์มใช้ร่วมกัน</span><span data-lang-en>Share it across farms</span></b><br>
+          <span data-lang-th>5.1 เท่าของ 210 ชั่วโมงแปลว่าต้องมีอย่างน้อยหกฟาร์มที่ฤดูเก็บเกี่ยวไม่ทับกันสนิท ซึ่งคือรูปแบบรับจ้างเก็บเกี่ยวที่มีอยู่แล้วจริงในไทย และอธิบายได้ว่าทำไมเครื่องจักรเกษตรราคาสูงจึงมักเป็นของผู้รับจ้าง ไม่ใช่ของเจ้าของแปลง</span>
+          <span data-lang-en>Needing 5.1 times 210 hours means at least six farms whose harvest windows do not quite coincide. That is the contracting model already common in Thailand, and it explains why expensive farm machinery tends to belong to contractors rather than to the grower.</span></li>
+        <li><b><span data-lang-th>ทำให้ชั่วโมงหนึ่งมีค่ามากกว่าค่าแรงที่ทดแทน</span><span data-lang-en>Make an hour worth more than the labour it replaces</span></b><br>
+          <span data-lang-th>ถ้าคง \( H = 210 \) ชั่วโมงไว้ ต้องได้ \( s = C/(HN) = 1\,020 \) บาทต่อชั่วโมง คือ 5.1 เท่าของค่าแรงที่ทดแทนได้ ส่วนเกินนั้นมาจากค่าแรงไม่ได้แน่นอน มันต้องมาจากสิ่งอื่น เช่น การเก็บได้ตรงช่วงสุกพอดีจนขายได้ราคาสูงขึ้น การลดการสูญเสียหลังการเก็บเกี่ยว หรือการเก็บทันก่อนฝนลง ซึ่งทั้งหมดต้องวัดเป็นตัวเลขให้ได้ ไม่ใช่อ้างลอย ๆ</span>
+          <span data-lang-en>Hold \( H = 210 \) hours and you need \( s = C/(HN) = 1\,020 \) baht an hour, 5.1 times the labour displaced. That excess cannot come from wages; it has to come from something else — picking at exactly the right ripeness and selling at a better grade, cutting post-harvest loss, or finishing before the rain. Each of those has to be measured, not asserted.</span></li>
+      </ol>
+
+      <div class="callout callout--warn">
+        <div class="callout__title"><i class="fa-solid fa-triangle-exclamation"></i> <span data-lang-th>คิดข้อนี้ก่อนเลือกเซนเซอร์</span><span data-lang-en>Do this sum before choosing a sensor</span></div>
+        <p class="mb-0">
+          <span data-lang-th>สมการสองบรรทัดข้างบนไม่ต้องใช้เนื้อหาบทใดเลยในวิชานี้ แต่มันตัดสินว่าบทที่เหลือจะถูกนำไปใช้กับอะไร โครงการหุ่นยนต์เกษตรที่ล้มเหลวจำนวนมากไม่ได้ล้มเพราะการรับรู้หรือการควบคุมทำไม่ได้ แต่ล้มเพราะ \( H \) น้อยเกินไปตั้งแต่ก่อนเริ่ม และไม่มีใครคำนวณไว้ ให้ประมาณ \( H \) กับ \( s \) ในหน้าแรกของข้อเสนอโครงการเสมอ พร้อมเขียนกำกับว่าประมาณมาจากอะไร แล้วค่อยไปคุยเรื่องเทคนิค สำหรับงานที่ตัวเลขออกมาไม่ผ่าน คำตอบที่ถูกคือเปลี่ยนขอบเขตงาน ไม่ใช่เริ่มออกแบบแล้วหวังว่าจะหาทางได้ทีหลัง</span>
+          <span data-lang-en>Those two lines need nothing from any chapter of this course, yet they decide what the rest of it gets applied to. A great many agricultural robotics projects fail not because perception or control proved impossible but because \( H \) was too small before anyone started, and nobody worked it out. Estimate \( H \) and \( s \) on the first page of a project proposal, writing down where each figure came from, and only then discuss technique. Where the sum does not pass, the right answer is to change the scope of the job, not to start designing and hope something turns up.</span>
+        </p>
+      </div>
     </section>
 
     <!-- ---------------------------------------------------- 1.9 --------- -->
@@ -873,12 +969,17 @@
             <li><span data-lang-th>ระบุบนแผนภาพว่าอะไรคือ \( \ysp(t) \), \( \ypv(t) \), \( u(t) \), \( q(t) \) และ \( d(t) \) ของเครื่องนี้ พร้อมระบุหน่วยของ \( u \) กับ \( q \) ให้ชัดว่าต่างกันอย่างไร</span><span data-lang-en>Mark on the diagram what \( \ysp(t) \), \( \ypv(t) \), \( u(t) \), \( q(t) \) and \( d(t) \) are for this machine, giving the units of \( u \) and \( q \) so the difference between them is explicit.</span></li>
             <li><span data-lang-th>ระบุว่าเป็นหุ่นยนต์แบบติดตั้งกับที่ เคลื่อนที่ หรือแบบผสม พร้อมเหตุผล</span><span data-lang-en>State whether it is fixed, mobile or hybrid, with a reason.</span></li>
             <li><span data-lang-th>ระบุความท้าทายจากหัวข้อ 1.8 ที่กระทบเครื่องนี้มากที่สุด 2 ข้อ และเสนอแนวทางลดผลกระทบ</span><span data-lang-en>Identify the two challenges from §1.8 that hit it hardest, and propose a mitigation for each.</span></li>
+            <li>
+              <span data-lang-th>ประมาณ \( D \), \( h \) และ \( s \) ของเครื่องนี้ตาม §1.8.1 แล้วคำนวณ \( H \) กับระยะคืนทุน \( N \) จากราคาเครื่องที่คาดไว้ ตัวเลขทุกตัวต้องเขียนกำกับว่าประมาณมาจากอะไร ถ้า \( N \) ยาวเกินอายุใช้งานของเครื่อง ให้เลือกหนึ่งในสามทางออกของ §1.8.1 แล้วคำนวณซ้ำว่าต้องได้เท่าไรจึงจะผ่าน</span>
+              <span data-lang-en>Estimate \( D \), \( h \) and \( s \) for this machine as in §1.8.1, then compute \( H \) and the payback \( N \) from an assumed machine price, writing down where every figure came from. If \( N \) outlives the machine, pick one of the three ways out in §1.8.1 and recompute what it would take to pass.</span>
+            </li>
             <li><span data-lang-th>นำเสนอ 3 นาทีต่อกลุ่ม</span><span data-lang-en>Present for three minutes per group.</span></li>
           </ol>
 
           <h4><span data-lang-th>สิ่งที่ต้องส่ง</span><span data-lang-en>What to hand in</span></h4>
           <ul class="checklist">
             <li><span data-lang-th>แผนภาพบล็อก 1 หน้า (เขียนมือได้) ถ่ายภาพส่งท้ายคาบ</span><span data-lang-en>One page of block diagram, hand-drawn is fine, photographed and submitted at the end of the hour.</span></li>
+            <li><span data-lang-th>ตัวเลข \( D, h, H, s, C \) และ \( N \) ของเครื่องที่เลือก พร้อมที่มาของแต่ละค่า และข้อสรุปว่าคุ้มหรือไม่คุ้ม</span><span data-lang-en>The chosen machine's \( D, h, H, s, C \) and \( N \), the source of each figure, and a verdict on whether it pays.</span></li>
             <li><span data-lang-th>รายชื่อสมาชิกกลุ่มและบทบาทของแต่ละคน</span><span data-lang-en>A group member list with each person's role.</span></li>
           </ul>
         </div>
@@ -894,8 +995,10 @@
         <li><span data-lang-th>เมคคาทรอนิกส์คือการบูรณาการเครื่องกล อิเล็กทรอนิกส์ และการควบคุมด้วยคอมพิวเตอร์ <strong>ตั้งแต่ขั้นออกแบบ</strong></span><span data-lang-en>Mechatronics integrates mechanics, electronics and computer control <strong>from the design stage</strong>.</span></li>
         <li><span data-lang-th>ทุกระบบแยกได้เป็น 5 ส่วน: ระบบทางกล เซนเซอร์ คอนโทรลเลอร์ แอคชูเอเตอร์ และพลังงาน/การสื่อสาร</span><span data-lang-en>Every system decomposes into five blocks: mechanism, sensors, controller, actuators, power/communication.</span></li>
         <li><span data-lang-th>หุ่นยนต์ต่างจากเครื่องจักรอัตโนมัติตรงที่โปรแกรมใหม่ได้และทำงานได้หลายอย่าง</span><span data-lang-en>A robot differs from ordinary automation by being reprogrammable and multi-functional.</span></li>
-        <li><span data-lang-th>หุ่นยนต์ติดตั้งกับที่ให้ความแม่นยำสูงในปริมาตรทำงานจำกัด ส่วนหุ่นยนต์เคลื่อนที่ให้ความครอบคลุมพื้นที่กว้างแลกกับความแม่นยำที่ลดลง</span><span data-lang-en>Fixed robots buy precision inside a bounded workspace; mobile robots buy coverage at the cost of precision.</span></li>
+        <li><span data-lang-th>หุ่นยนต์ติดตั้งกับที่ให้ความแม่นยำสูงในปริภูมิทำงานจำกัด ส่วนหุ่นยนต์เคลื่อนที่ให้ความครอบคลุมพื้นที่กว้างแลกกับความแม่นยำที่ลดลง</span><span data-lang-en>Fixed robots buy precision inside a bounded workspace; mobile robots buy coverage at the cost of precision.</span></li>
         <li><span data-lang-th>ความท้าทายหลักของงานเกษตรคือความแปรผันทางชีวภาพและสภาพแวดล้อมที่ไม่ถูกจัดระเบียบ</span><span data-lang-en>Agriculture's defining challenges are biological variability and an unstructured environment.</span></li>
+        <li><span data-lang-th>อัตราการใช้งานเป็นโจทย์ทางเลขคณิต ไม่ใช่ทางวิศวกรรม ชั่วโมงทำงานต่อปี \( H = D \times h \) และระยะคืนทุน \( N = C/(sH) \) คำนวณได้ก่อนออกแบบอะไรเลย</span><span data-lang-en>Utilisation is arithmetic, not engineering: the annual hours \( H = D \times h \) and the payback \( N = C/(sH) \) can both be worked out before anything is designed.</span></li>
+        <li><span data-lang-th>เครื่องที่เดินเพียง 210 ชั่วโมงต่อปีคืนทุนช้ากว่าเครื่องที่เดิน 4&nbsp;800 ชั่วโมงอยู่ 22.9 เท่า ทางแก้มีสามทางคือเปลี่ยนงานได้ ใช้ร่วมกันหลายฟาร์ม หรือทำให้หนึ่งชั่วโมงมีค่ามากกว่าค่าแรงที่ทดแทน</span><span data-lang-en>A machine running 210 hours a year pays back 22.9 times slower than one running 4&nbsp;800; the three ways out are changing jobs, sharing across farms, or making an hour worth more than the labour it replaces.</span></li>
       </ul>
 
       <h3><span data-lang-th>คำศัพท์สำคัญ</span><span data-lang-en>Key terms</span></h3>
@@ -909,8 +1012,12 @@
           <div class="deflist__def"><span data-lang-th>แอคชูเอเตอร์ — อุปกรณ์แปลงพลังงานเป็นการเคลื่อนที่หรือแรง</span><span data-lang-en>Device converting energy into motion or force</span></div>
         </div>
         <div class="deflist__item">
+          <div class="deflist__term">Utilisation \( H \)</div>
+          <div class="deflist__def"><span data-lang-th>ชั่วโมงทำงานจริงต่อปี \( H = D \times h \) ตัวหารของระยะเวลาคืนทุน \( N = C/(sH) \) จึงเป็นตัวเลขที่ตัดสินว่าโครงการเป็นไปได้หรือไม่ ก่อนจะพูดถึงเทคนิคใด ๆ</span><span data-lang-en>The hours actually worked per year, \( H = D \times h \). It is the denominator of the payback \( N = C/(sH) \), so it decides whether a project is feasible before any technique is discussed</span></div>
+        </div>
+        <div class="deflist__item">
           <div class="deflist__term">Workspace</div>
-          <div class="deflist__def"><span data-lang-th>ปริมาตรทำงาน — ขอบเขตทั้งหมดที่ปลายมือหุ่นยนต์เข้าถึงได้</span><span data-lang-en>The full volume the robot end-effector can reach</span></div>
+          <div class="deflist__def"><span data-lang-th>ปริภูมิทำงาน — เซตของจุดทั้งหมดที่ปลายมือหุ่นยนต์เข้าถึงได้ เป็น <em>ปริภูมิ</em> ไม่ใช่ <em>ปริมาตร</em> เพราะสิ่งที่สำคัญคือรูปร่างของมัน ส่วนปริมาตรเป็นเพียงตัวเลขที่คำนวณออกมาจากรูปร่างนั้นอีกทีใน §8.3.1 และบทที่ 8 ยังแยกต่อเป็นปริภูมิที่เอื้อมถึงกับปริภูมิที่ใช้งานได้ ซึ่งเป็นการแยกที่พูดถึงไม่ได้เลยถ้าคำนี้แปลว่าปริมาตร</span><span data-lang-en>The set of points the end-effector can reach. It is a <em>space</em>, not a <em>volume</em>: what matters is its shape, while the volume is a number derived from that shape in §8.3.1. Chapter 8 further splits it into the reachable and the dexterous workspace, a distinction that cannot even be stated if the word means volume</span></div>
         </div>
         <div class="deflist__item">
           <div class="deflist__term">Localization</div>

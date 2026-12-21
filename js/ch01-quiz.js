@@ -92,7 +92,7 @@ AMRQuiz.mount('ch01-pre', {
         { th: 'หุ่นยนต์แบบติดตั้งอยู่กับที่ไม่จำเป็นต้องมีเซนเซอร์ตรวจตำแหน่งชิ้นงานเหมือนแบบเคลื่อนที่', en: 'A fixed robot needs no sensing of workpiece position, unlike a mobile robot' },
         { th: 'สภาพแวดล้อมในโรงคัดบรรจุมีฝุ่นและความชื้นน้อยกว่าในแปลงเกษตรอย่างเห็นได้ชัด', en: 'A packhouse environment is noticeably less dusty and humid than an open field' },
         { th: 'หุ่นยนต์แบบติดตั้งอยู่กับที่มีราคาถูกกว่าหุ่นยนต์แบบเคลื่อนที่ในทุกระดับความสามารถ', en: 'A fixed robot costs less than a mobile robot at every level of capability' },
-        { th: 'ชิ้นงานถูกลำเลียงเข้ามาในปริมาตรทำงานที่คำนวณไว้แล้ว และต้องการความแม่นยำสูงที่ความเร็วสูง', en: 'The work arrives inside a pre-computed workspace, and accuracy is needed at speed' }
+        { th: 'ชิ้นงานถูกลำเลียงเข้ามาในปริภูมิทำงานที่คำนวณไว้แล้ว และต้องการความแม่นยำสูงที่ความเร็วสูง', en: 'The work arrives inside a pre-computed workspace, and accuracy is needed at speed' }
       ],
       answer: 3,
       explain: {
@@ -147,8 +147,8 @@ AMRQuiz.mount('ch01-pre', {
       ],
       answer: 0,
       explain: {
-        th: 'ตัวแปรที่ตัดสินการคืนทุนคืออัตราการใช้งาน เครื่องเก็บเกี่ยวทุเรียนใช้ได้เพียงไม่กี่สัปดาห์ต่อปีและต้องเจอสภาพแวดล้อมที่ไม่ถูกจัดระเบียบ ส่วนเครื่องในโรงคัดบรรจุทำงานได้ยาวนานกว่าและอยู่ในสภาพแวดล้อมที่ควบคุมได้ ทุกข้อมีข้อดีจริง แต่โจทย์ถามถึงการคืนทุน',
-        en: 'Payback hinges on utilisation. A durian harvester runs a few weeks a year in an unstructured environment, while packhouse equipment runs far longer in conditions we arrange. Every option has genuine merit; the question asks about payback.'
+        th: 'ตัวแปรที่ตัดสินการคืนทุนคืออัตราการใช้งาน เครื่องเก็บเกี่ยวทุเรียนใช้ได้เพียงไม่กี่สัปดาห์ต่อปีและต้องเจอสภาพแวดล้อมที่ไม่ถูกจัดระเบียบ ส่วนเครื่องในโรงคัดบรรจุทำงานได้ยาวนานกว่าและอยู่ในสภาพแวดล้อมที่ควบคุมได้ ทุกข้อมีข้อดีจริง แต่โจทย์ถามถึงการคืนทุน ตัวเลขของข้อสรุปนี้อยู่ใน §1.8.1',
+        en: 'Payback hinges on utilisation. A durian harvester runs a few weeks a year in an unstructured environment, while packhouse equipment runs far longer in conditions we arrange. Every option has genuine merit; the question asks about payback. §1.8.1 puts the numbers on this.'
       }
     }
   ]
@@ -240,11 +240,11 @@ AMRQuiz.mount('ch01-post', {
         { th: 'เพราะหุ่นยนต์ติดตั้งกับที่วัดผลด้วยจำนวนครั้งต่อเวลา ส่วนแบบเคลื่อนที่วัดด้วยสัดส่วนพื้นที่ที่ครอบคลุม', en: 'Because a fixed robot is measured in picks per unit time, a mobile one in area covered' },
         { th: 'เพราะหุ่นยนต์ติดตั้งกับที่มีกำลังขับสูงกว่า จึงได้ประโยชน์จากการเพิ่มความเร็วมากกว่าแบบเคลื่อนที่เสมอ', en: 'Because a fixed robot has more drive power and always gains more from extra speed than a mobile one' },
         { th: 'เพราะหุ่นยนต์เคลื่อนที่มีความคลาดเคลื่อนสะสม ทำให้ความเร็วที่เพิ่มไม่ส่งผลต่อผลิตภาพเลย', en: 'Because a mobile robot&rsquo;s accumulated error means added speed does not raise output at all' },
-        { th: 'เพราะปริมาตรทำงานของหุ่นยนต์ติดตั้งกับที่ขยายตามความเร็วที่เพิ่มขึ้นในแต่ละรอบการหยิบ', en: 'Because a fixed robot&rsquo;s workspace grows with speed on each pick cycle' }
+        { th: 'เพราะปริภูมิทำงานของหุ่นยนต์ติดตั้งกับที่ขยายตามความเร็วที่เพิ่มขึ้นในแต่ละรอบการหยิบ', en: 'Because a fixed robot&rsquo;s workspace grows with speed on each pick cycle' }
       ],
       answer: 0,
       explain: {
-        th: 'ประเด็นคือ <em>หน่วยวัดผลิตภาพ</em> ของสองแบบต่างกันโดยธรรมชาติของงาน ข้อ C ผิดเพราะความเร็วที่เพิ่มยังทำให้ครอบคลุมพื้นที่ได้เร็วขึ้นจริง และข้อ D ผิดเพราะปริมาตรทำงานเป็นสมบัติทางเรขาคณิตที่ไม่ขึ้นกับความเร็ว',
+        th: 'ประเด็นคือ <em>หน่วยวัดผลิตภาพ</em> ของสองแบบต่างกันโดยธรรมชาติของงาน ข้อ C ผิดเพราะความเร็วที่เพิ่มยังทำให้ครอบคลุมพื้นที่ได้เร็วขึ้นจริง และข้อ D ผิดเพราะปริภูมิทำงานเป็นสมบัติทางเรขาคณิตที่ไม่ขึ้นกับความเร็ว',
         en: 'The point is that the two have intrinsically different productivity measures. C is wrong because extra speed does cover ground faster, and D is wrong because workspace is a geometric property independent of speed.'
       }
     },
@@ -295,8 +295,8 @@ AMRQuiz.mount('ch01-post', {
       ],
       answer: 3,
       explain: {
-        th: 'อัตราการใช้งานต่ำแปลว่ามีชั่วโมงสร้างรายได้น้อย ราคาที่ตลาดยอมจ่ายจึงต่ำลงตาม นี่คือเหตุผลเชิงเศรษฐศาสตร์ที่อธิบายว่าทำไมหุ่นยนต์เก็บเกี่ยวเชิงพาณิชย์จึงเกิดช้ากว่าหุ่นยนต์ในโรงคัดบรรจุ ส่วนข้อ C สลับเหตุผล เพราะชั่วโมงสะสมของเครื่องเก็บเกี่ยวต่ำกว่า',
-        en: 'Low utilisation means few revenue-earning hours, which lowers the price the market will bear. This is the economics behind commercial harvesting robots arriving later than packhouse ones. Option C inverts the logic: the harvester accumulates fewer hours, not more.'
+        th: 'อัตราการใช้งานต่ำแปลว่ามีชั่วโมงสร้างรายได้น้อย ราคาที่ตลาดยอมจ่ายจึงต่ำลงตาม นี่คือเหตุผลเชิงเศรษฐศาสตร์ที่อธิบายว่าทำไมหุ่นยนต์เก็บเกี่ยวเชิงพาณิชย์จึงเกิดช้ากว่าหุ่นยนต์ในโรงคัดบรรจุ ส่วนข้อ C สลับเหตุผล เพราะชั่วโมงสะสมของเครื่องเก็บเกี่ยวต่ำกว่า ตัวเลขของข้อสรุปนี้อยู่ใน §1.8.1',
+        en: 'Low utilisation means few revenue-earning hours, which lowers the price the market will bear. This is the economics behind commercial harvesting robots arriving later than packhouse ones. Option C inverts the logic: the harvester accumulates fewer hours, not more. §1.8.1 puts the numbers on this.'
       }
     },
     {

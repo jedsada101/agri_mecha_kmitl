@@ -129,6 +129,7 @@
         <li><span data-lang-th>คำนวณความพร้อมใช้งานของระบบจากความพร้อมใช้งานของชิ้นส่วน และระบุจุดอ่อนที่สุด</span><span data-lang-en>Compute system availability from component availability and identify the weakest point.</span></li>
         <li><span data-lang-th>อธิบายกระบวนการออกแบบแบบรูปตัววี และบอกว่าการทดสอบแต่ละขั้นตรวจสอบข้อกำหนดขั้นใด</span><span data-lang-en>Explain the V-model and say which level of requirement each test verifies.</span></li>
         <li><span data-lang-th>คำนวณระยะเวลาคืนทุนและมูลค่าปัจจุบันสุทธิของการลงทุนในระบบอัตโนมัติ</span><span data-lang-en>Compute the payback period and net present value of an investment in automation.</span></li>
+        <li><span data-lang-th>คำนวณประโยชน์ต่ำสุดที่ยังคุ้มและอัตราผลตอบแทนภายใน แล้วทดสอบข้อเสนอด้วยทั้งประโยชน์ที่สูงเกินจริงและต้นทุนของเงิน</span><span data-lang-en>Compute the break-even benefit and the internal rate of return, then test a proposal against both an overstated benefit and the cost of money.</span></li>
         <li><span data-lang-th>ระบุสาเหตุที่พบบ่อยของความล้มเหลวในโครงการเกษตรอัจฉริยะ และออกแบบเพื่อหลีกเลี่ยง</span><span data-lang-en>Name the common causes of failure in smart-farm projects and design against them.</span></li>
         <li><span data-lang-th>ออกแบบ นำเสนอ และปกป้องระบบอัตโนมัติสำหรับงานเกษตรหนึ่งงานได้อย่างครบถ้วน</span><span data-lang-en>Design, present and defend a complete automated system for one agricultural task.</span></li>
       </ul>
@@ -419,8 +420,16 @@
       </p>
 
       <div class="eq">
-        <div class="eq__body">$$ t_{\text{cycle}} \;=\; N \left[ \frac{11\,(13 + 2n)}{R} + t_{\text{gap}} \right] $$</div>
+        <div class="eq__body">$$ t_{\text{poll}} \;=\; N \left[ \frac{11\,(13 + 2n)}{R} + t_{\text{gap}} \right] $$</div>
         <div class="eq__num">(11.2)</div>
+      </div>
+
+      <div class="callout callout--warn">
+        <div class="callout__title"><i class="fa-solid fa-triangle-exclamation"></i> <span data-lang-th>ทำไมสมการนี้จึงเขียน \( t_{\text{poll}} \) ไม่ใช่ \( t_{\text{cycle}} \)</span><span data-lang-en>Why this equation writes \( t_{\text{poll}} \) and not \( t_{\text{cycle}} \)</span></div>
+        <p class="mb-0">
+          <span data-lang-th>ทั้งงานเครือข่ายและงานหุ่นยนต์ต่างเรียกเวลาของตนว่า “เวลาต่อรอบ” กันทั้งคู่ และทั้งคู่ก็เป็นศัพท์มาตรฐานของวงการตัวเอง ปัญหาคือบทนี้ใช้มันทั้งสองความหมาย ห่างกันเพียงสองหัวข้อ และตัวเลขทั้งสองก็อยู่ในหลักสิบเดียวกัน คือ 0.347 s ของสาย Modbus ในตัวอย่างคำนวณ 11.1 กับ 0.45 s ของหุ่นยนต์ในตัวอย่างคำนวณ 11.3 ถ้าใช้สัญลักษณ์เดียวกันก็สลับกันได้ง่ายมาก โดยเฉพาะใน §11.3 และ §11.4 ที่ทั้งสองอยู่ในระบบเดียวกัน บทนี้จึงรักษา \( t_{\text{cycle}} \) ไว้ให้เครื่องจักรอย่างที่บทที่ 8 และ 9 ใช้ และใช้คำที่บทนี้เรียกเองอยู่แล้วคือ “รอบการสำรวจ” มาเป็น \( t_{\text{poll}} \) สำหรับเครือข่าย สองค่านี้ไม่ได้แทนกันได้เลย เครือข่ายที่เร็วขึ้นไม่ทำให้หุ่นยนต์หยิบเร็วขึ้นแม้แต่นิดเดียว</span>
+          <span data-lang-en>Both the network and the robot call their own figure a “cycle time”, and in each field that is the standard term. The trouble is that this chapter uses both, three sections apart, and the two numbers land in the same range: 0.347 s for the Modbus line of worked example 11.1 against 0.45 s for the robot of worked example 11.3. One symbol for both would be easy to confuse, especially in §11.3 and §11.4 where both sit in the same system. So the chapter keeps \( t_{\text{cycle}} \) for the machine, the sense Chapters 8 and 9 already give it, and takes the term this chapter’s own prose uses — the “poll cycle” — as \( t_{\text{poll}} \) for the network. The two are not interchangeable in the slightest: a faster line does not make the robot pick any faster.</span>
+        </p>
       </div>
 
       <div class="callout callout--tip">
@@ -430,7 +439,7 @@
           <span data-lang-en>A greenhouse has 12 devices on one RS-485 line, each needing 10 registers read, at 19 200 baud with a 10 ms gap between transactions. Find the poll cycle.</span>
         </p>
         <div class="eq">
-          <div class="eq__body">$$ t_{\text{cycle}} = 12\left[ \frac{11(13 + 20)}{19\,200} + 0.010 \right] = 12\left[ 0.0189 + 0.010 \right] = 0.347\ \text{s} $$</div>
+          <div class="eq__body">$$ t_{\text{poll}} = 12\left[ \frac{11(13 + 20)}{19\,200} + 0.010 \right] = 12\left[ 0.0189 + 0.010 \right] = 0.347\ \text{s} $$</div>
           <div class="eq__num">(11.3)</div>
         </div>
         <p>
@@ -438,7 +447,7 @@
           <span data-lang-en>One team proposes raising the line to 115 200 baud for a sixfold gain. The actual result is</span>
         </p>
         <div class="eq">
-          <div class="eq__body">$$ t_{\text{cycle}} = 12\left[ 0.00315 + 0.010 \right] = 0.158\ \text{s} $$</div>
+          <div class="eq__body">$$ t_{\text{poll}} = 12\left[ 0.00315 + 0.010 \right] = 0.158\ \text{s} $$</div>
           <div class="eq__num">(11.4)</div>
         </div>
         <p class="mb-0">
@@ -1016,6 +1025,92 @@
           <span data-lang-en> Set the discount rate to zero and the gold line lies exactly on the green bars, breaking even in the same year. Now raise the rate: the two separate and the true break-even moves outwards. At a high enough rate the NPV turns negative while the simple payback still looks short — the commonest trap in a project proposal. Try cutting the annual benefit by 20% as well, which is about how far such estimates really miss, and see whether the conclusion survives.</span>
         </figcaption>
       </figure>
+
+      <h3><span data-lang-th>11.6.1 “ลดประโยชน์ลง 20–30%” แล้วได้คำตอบว่าอย่างไร</span><span data-lang-en>11.6.1 “Cut the benefit by 20–30%” — and then what?</span></h3>
+
+      <p>
+        <span data-lang-th>§11.7 จะยกสาเหตุของความล้มเหลวมาห้าข้อ และข้อที่สามมาพร้อมกฎปฏิบัติหนึ่งข้อ คือให้คำนวณใหม่โดยลดประโยชน์ลง 20–30% ก่อนเสนอเสมอ และแอนิเมชัน 11.3 ก็ชวนให้ทดลองอย่างเดียวกัน แต่ทั้งสองที่ไม่ได้บอกคือผลที่ได้หน้าตาเป็นอย่างไร หัวข้อนี้คำนวณให้ดูบนตัวเลขชุดเดิมของตัวอย่างคำนวณ 11.5 โดยเขียนสมการ (11.14) ใหม่ให้อยู่ในรูปที่จัดการได้</span>
+        <span data-lang-en>§11.7 will list five causes of failure, and the third of them carries a rule of thumb: always recompute with the benefit cut by 20–30% before proposing anything. Animation 11.3 invites the same experiment. Neither says what the answer looks like, so this section works it through on worked example 11.5’s own figures, starting by rearranging equation (11.14) into a form that can be pushed about.</span>
+      </p>
+
+      <div class="math">$$ \text{NPV} \;=\; B\,a_{r,n} - I, \qquad
+        a_{r,n} \;=\; \frac{1 - (1+r)^{-n}}{r} \;=\; 5.7466
+        \quad (r = 8\%,\; n = 8\ \text{ปี · years}) $$</div>
+
+      <p>
+        <span data-lang-th>ตัวคูณคิดลด \( a_{r,n} \) เขียนด้วยอักษรเล็ก เพราะ \( A \) ถูกใช้เป็นความพร้อมใช้งานไปแล้วในสมการ (11.7) และ (11.9) เมื่อเขียนได้อย่างนี้แล้ว คำถามว่า “คุ้มหรือไม่” กลายเป็นคำถามว่าประโยชน์ต่อปีต่ำที่สุดที่ยังไหวคือเท่าไร ซึ่งตอบได้ด้วยการให้ NPV เท่าศูนย์</span>
+        <span data-lang-en>The annuity factor \( a_{r,n} \) is written in lower case because \( A \) is already availability in equations (11.7) and (11.9). Written this way, “does it pay?” becomes the question of the smallest annual benefit that still works, which is what setting the NPV to zero gives.</span>
+      </p>
+
+      <div class="math">$$ B_{\min} \;=\; \frac{I}{a_{r,n}} \;=\; \frac{850\,000}{5.7466} \;=\; 147\,900\ \text{บาท/ปี · baht per year},
+        \qquad \frac{B - B_{\min}}{B} \;=\; 38.4\% $$</div>
+
+      <p>
+        <span data-lang-th>ข้อเสนอนี้จึงเสียประโยชน์ต่อปีได้ถึง 38.4% ก่อนที่ NPV จะถึงศูนย์ แปลว่าการหักลดตามกฎของ §11.7 ผ่านทั้งสองปลายช่วง ตารางข้างล่างแสดงทุกกรณีเทียบกัน โดยระยะคืนทุนที่คิดลดแล้วคำนวณแบบปีต่อปี และ IRR คืออัตราคิดลดที่ทำให้ NPV เท่าศูนย์พอดี</span>
+        <span data-lang-en>The proposal can therefore lose 38.4% of its annual benefit before the NPV reaches zero, which already tells us that §11.7’s haircut passes at both ends. The table below sets out every case side by side. The discounted payback is accumulated year by year at the discount rate, and the IRR — the internal rate of return — is the discount rate at which the NPV becomes exactly zero.</span>
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th><span data-lang-th>กรณี</span><span data-lang-en>Case</span></th>
+              <th>\( B \) <span data-lang-th>(บาท/ปี)</span><span data-lang-en>(baht/yr)</span></th>
+              <th><span data-lang-th>คืนทุนแบบง่าย (ปี)</span><span data-lang-en>Simple payback (yr)</span></th>
+              <th><span data-lang-th>คืนทุนเมื่อคิดลด (ปี)</span><span data-lang-en>Discounted payback (yr)</span></th>
+              <th>NPV <span data-lang-th>ที่ 8% (บาท)</span><span data-lang-en>at 8% (baht)</span></th>
+              <th><span data-lang-th>อัตราผลตอบแทนภายใน (IRR)</span><span data-lang-en>IRR</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span data-lang-th>ตามที่ตัวอย่างคำนวณ 11.5 เสนอไว้</span><span data-lang-en>Worked example 11.5 as proposed</span></td>
+              <td>240 000</td><td>3.5</td><td>4.3</td><td>+529 000</td><td>22.8%</td>
+            </tr>
+            <tr>
+              <td><span data-lang-th>ลดประโยชน์รวม \( B \) ลง 20%</span><span data-lang-en>Whole benefit \( B \) cut by 20%</span></td>
+              <td>192 000</td><td>4.4</td><td>5.7</td><td>+253 000</td><td>15.4%</td>
+            </tr>
+            <tr>
+              <td><span data-lang-th>ลดประโยชน์รวม \( B \) ลง 30%</span><span data-lang-en>Whole benefit \( B \) cut by 30%</span></td>
+              <td>168 000</td><td>5.1</td><td>6.8</td><td>+115 000</td><td>11.5%</td>
+            </tr>
+            <tr>
+              <td><span data-lang-th>ลดเฉพาะมูลค่าผลผลิต \( \Delta V_{\text{yield}} \) ลง 30%</span><span data-lang-en>Yield claim \( \Delta V_{\text{yield}} \) alone cut by 30%</span></td>
+              <td>186 000</td><td>4.6</td><td>5.9</td><td>+219 000</td><td>14.4%</td>
+            </tr>
+            <tr>
+              <td><span data-lang-th>ลดเฉพาะมูลค่าผลผลิตลง 50%</span><span data-lang-en>Yield claim alone cut by 50%</span></td>
+              <td>150 000</td><td>5.7</td><td>7.9</td><td>+12 000</td><td>8.4%</td>
+            </tr>
+            <tr>
+              <td><span data-lang-th>จุดคุ้มทุนพอดี \( B = B_{\min} \)</span><span data-lang-en>Exactly break-even, \( B = B_{\min} \)</span></td>
+              <td>147 900</td><td>5.7</td><td>8.0</td><td>0</td><td>8.0%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        <span data-lang-th>ตารางนี้บอกสองเรื่อง เรื่องแรก กฎข้อนี้กำกวม ค่าแรงงานที่ประหยัดได้เป็นเรื่องของสัญญาจ้าง ค่าเดินระบบก็มีมิเตอร์วัดอยู่ เทอมที่ไม่แน่นอนจริง ๆ มีเพียง \( \Delta V_{\text{yield}} \) ตัวเดียว การหัก 20% ออกจาก \( B \) คือ 48 000 บาท ซึ่งเท่ากับ 26.7% ของมูลค่าผลผลิต ขณะที่การหัก 20% ออกจากมูลค่าผลผลิตโดยตรงเป็นเพียง 36 000 บาท สองการอ่านกฎเดียวกันจึงต่างกันอยู่หนึ่งในสาม จึงต้องบอกด้วยว่าหักจากเทอมใด คิดให้ถูกทาง มูลค่าผลผลิตที่เสนอมาคลาดได้มากถึง 51.2% ระบบก็ยังคุ้ม</span>
+        <span data-lang-en>Two things in the table repay attention. The first is that the rule is ambiguous. The labour saving is contractual and the operating cost is metered; the only genuinely uncertain term is \( \Delta V_{\text{yield}} \). Taking 20% off \( B \) removes 48 000 baht, which is 26.7% of the yield claim, whereas taking 20% off the yield claim removes only 36 000. The two readings of one rule differ by a third, so a proposal must say which term was cut. Taken off the term that deserves it, the yield claim may be 51.2% optimistic and the system still pays.</span>
+      </p>
+
+      <div class="math">$$ \Delta V_{\min} \;=\; B_{\min} - C_{\text{labour}} + C_{\text{operate}}
+        \;=\; 147\,900 - 120\,000 + 60\,000 \;=\; 87\,900\ \text{บาท/ปี · baht per year} $$</div>
+
+      <p>
+        <span data-lang-th>เรื่องที่สองคือแถวสุดท้ายเป็นเอกลักษณ์ที่ควรสังเกต ที่ \( B = B_{\min} \) ระยะคืนทุนเมื่อคิดลดเท่ากับอายุระบบแปดปีพอดี การพูดว่า NPV เท่าศูนย์ กับการพูดว่าเงินกลับมาครบในวันสุดท้ายของอายุ จึงเป็นข้อความเดียวกัน นี่คือเหตุผลที่ §11.6 เรียกคืนทุนแบบง่าย 3.5 ปีว่ามองโลกในแง่ดีเกินไป</span>
+        <span data-lang-en>The second is that the bottom row is an identity worth recognising: at \( B = B_{\min} \) the discounted payback is exactly the eight-year life. Saying that the NPV is zero and saying that the money comes back on the last day of service are the same statement — which is why §11.6 calls the 3.5-year simple payback optimistic.</span>
+      </p>
+
+      <div class="callout callout--warn">
+        <div class="callout__title"><i class="fa-solid fa-triangle-exclamation"></i> <span data-lang-th>กฎ 20–30% ไม่ใช่ด่านที่โครงการตกจริง</span><span data-lang-en>The 20–30% rule is not the test projects actually fail</span></div>
+        <p class="mb-0">
+          <span data-lang-th>บนตัวเลขชุดนี้ การหักประโยชน์ผ่านทั้งสองระดับ ซึ่งเป็นข่าวดีสำหรับข้อเสนอ และเป็นเหตุผลที่กฎข้อนี้ให้ความอุ่นใจที่ผิดไปด้วย สิ่งที่การหักทำจริง ๆ คือกด IRR จาก 22.8% ลงมาเหลือ 11.5% และเมื่อตัวเลขนั้นต่ำกว่าต้นทุนของเงินที่ฟาร์มจ่ายจริง เครื่องหมายของ NPV ก็กลับทันที ลองคิดกรณีมูลค่าผลผลิตหายไป 30% ใหม่ที่อัตราคิดลด 15% ซึ่งเกษตรรายย่อยถูกเสนออัตรานี้ได้ไม่ยาก จะพบว่า +219 000 กลายเป็น −5 400 โครงการเดิม การหักเท่าเดิม เปลี่ยนแค่ผู้ให้กู้ จึงต้องขยับการหักกับอัตราคิดลดไปพร้อมกันเสมอ ไม่ใช่ทีละอย่าง สิ่งเดียวที่ทุกแถวข้างบนจับไม่ได้คือระบบที่ไม่ได้เดิน สมการ (11.7) คูณอัตราของโรงคัดด้วยความพร้อมใช้งานไว้ชัดเจน แต่ไม่มีสิ่งใดในบทนี้บอกว่าโรงเรือนที่หยุดไปหนึ่งวันเสียผลผลิตไปเท่าไร ตัวเลขนั้นต้องมาจากเกษตรกรเอง</span>
+          <span data-lang-en>On these figures the haircut passes at both ends, which is good news for the proposal and also why the rule gives false comfort. What it actually does is pull the IRR from 22.8% down to 11.5%, and once that figure falls below what the farm pays for money the sign of the NPV follows. Recompute the 30%-light yield case at a 15% discount rate — a rate a smallholder may well be quoted — and +219 000 becomes −5 400: the same project, the same haircut, a different lender. The haircut and the discount rate must therefore be moved together, never one at a time. The one thing no row above can capture is a system that is not running: equation (11.7) multiplies the packhouse rate by availability explicitly, but nothing in this chapter says what a day of greenhouse downtime costs in fruit, and that figure has to come from the grower.</span>
+        </p>
+      </div>
     </section>
 
     <!-- ---------------------------------------------------- 11.7 -------- -->
@@ -1083,7 +1178,8 @@
             <li><span data-lang-th>คำนวณ \( B \) ใหม่ด้วยสมการ (11.13) โดยสมมติค่าใช้จ่ายเพิ่ม 90 000 บาท/ปี แล้วหาคืนทุนทั้งแบบง่ายและแบบคิดลดที่ 8%</span><span data-lang-en>Recompute \( B \) with equation (11.13), assuming 90 000 baht a year of running cost, and find both the simple and the discounted payback at 8%.</span></li>
             <li><span data-lang-th>ตรวจข้อ 6 ด้วยสมการ (11.9) โดยสมมติว่ามีชิ้นส่วนเรียงกัน 6 ชิ้นที่ 0.98 แล้วหาความพร้อมใช้งานจริงของทั้งระบบ</span><span data-lang-en>Check item 6 with equation (11.9) for six components in series at 0.98, and find the system&rsquo;s real availability.</span></li>
             <li><span data-lang-th>ประเมินข้อ 7 โดยคิดว่าเกิดปัญหาในช่วงที่ทุเรียนกำลังติดผล แล้วเสนอวิธีลด MTTR ที่ไม่ต้องเปลี่ยนอุปกรณ์เลย</span><span data-lang-en>Assess item 7 supposing the fault occurs while the durian is setting fruit, and propose ways to cut the MTTR without changing any equipment.</span></li>
-            <li><span data-lang-th>เขียนข้อเสนอแก้ไขหนึ่งหน้า ที่ยังทำงานได้ตามวัตถุประสงค์เดิมแต่แก้ข้อบกพร่องครบทั้งเจ็ดข้อ</span><span data-lang-en>Write a one-page revised proposal that still meets the original purpose while curing all seven faults.</span></li>
+            <li><span data-lang-th>นำตัวเลขจากข้อ 3 มาคิดต่อด้วย §11.6.1 หา \( B_{\min} \) สัดส่วนของประโยชน์ที่ข้อเสนอนี้เสียไปได้ และ IRR จากนั้นหักประโยชน์ลง 20–30% ตามกฎของ §11.7 แล้วตอบว่าข้อสรุปเรื่องเงินเปลี่ยนไปหรือไม่ และระบุว่าการคิดนี้ปลดข้อบกพร่องข้อใดได้ และข้อใดที่มันแตะไม่ถึงเลย</span><span data-lang-en>Carry the figures of step 3 further with §11.6.1: find \( B_{\min} \), the fraction of the claimed benefit this proposal could lose, and the IRR; then apply §11.7’s 20–30% haircut and say whether the financial conclusion changes. State which of the seven faults this clears and which it does not touch at all.</span></li>
+          <li><span data-lang-th>เขียนข้อเสนอแก้ไขหนึ่งหน้า ที่ยังทำงานได้ตามวัตถุประสงค์เดิมแต่แก้ข้อบกพร่องครบทั้งเจ็ดข้อ</span><span data-lang-en>Write a one-page revised proposal that still meets the original purpose while curing all seven faults.</span></li>
           </ol>
 
           <div class="callout callout--info" style="margin-bottom:1rem">
@@ -1098,6 +1194,7 @@
           <ul class="checklist">
             <li><span data-lang-th>ตารางข้อบกพร่องทั้งเจ็ด พร้อมสมการหรือหัวข้อที่ใช้ตัดสินและวิธีแก้ของแต่ละข้อ</span><span data-lang-en>A table of all seven faults, with what settles each and the remedy proposed.</span></li>
             <li><span data-lang-th>ตัวเลขที่คำนวณใหม่ ได้แก่ ความถี่ที่ LoRaWAN ทำได้ คืนทุนที่แท้จริง และความพร้อมใช้งานของระบบ</span><span data-lang-en>The recomputed figures: the rate LoRaWAN permits, the true payback and the system availability.</span></li>
+            <li><span data-lang-th>\( B_{\min} \) สัดส่วนที่เสียได้ และ IRR ของตัวเลขที่คำนวณใหม่ พร้อมหนึ่งประโยคว่าเศรษฐศาสตร์ตอบข้อบกพร่องข้อใดได้และข้อใดไม่ได้</span><span data-lang-en>The break-even benefit, the margin and the IRR of the recomputed figures, with one sentence on which faults the economics clears and which it cannot reach.</span></li>
             <li><span data-lang-th>ข้อเสนอแก้ไขหนึ่งหน้า พร้อมระบุว่าข้อใดเป็นข้อที่อันตรายที่สุดและเพราะเหตุใด</span><span data-lang-en>The one-page revision, naming which fault was the most dangerous and why.</span></li>
           </ul>
         </div>
@@ -1220,6 +1317,8 @@
         <li><span data-lang-th>การลด MTTR มักถูกกว่าการเพิ่ม MTBF มาก และทำได้ด้วยอะไหล่สำรอง คู่มือ และการฝึกคนในฟาร์ม</span><span data-lang-en>Cutting MTTR is usually far cheaper than raising MTBF, and is done with a spare, a manual and trained farm staff.</span></li>
         <li><span data-lang-th>กระบวนการรูปตัววีบังคับให้ทุกข้อกำหนดมีการทดสอบคู่กัน ข้อกำหนดที่ทดสอบไม่ได้คือข้อกำหนดที่เขียนไม่ชัดพอ</span><span data-lang-en>The V-model pairs every requirement with a test; a requirement that cannot be tested is not yet written clearly.</span></li>
         <li><span data-lang-th>ระยะคืนทุนแบบง่ายมองโลกในแง่ดีเสมอ เพราะไม่คิดลดค่าเงิน ให้รายงาน NPV ควบคู่กันทุกครั้ง</span><span data-lang-en>A simple payback is always optimistic, ignoring the cost of money; report the NPV alongside it every time.</span></li>
+        <li><span data-lang-th>การหักประโยชน์เพื่อความปลอดภัยต้องหักจากเทอมที่ไม่แน่นอนจริง ไม่ใช่หักจากยอดรวม และข้อเสนอต้องบอกด้วยว่าหักจากเทอมใด</span><span data-lang-en>A benefit must be discounted for optimism on the term that is genuinely uncertain, not on the total, and the proposal has to say which term was cut.</span></li>
+        <li><span data-lang-th>สิ่งที่การหักประโยชน์ขยับจริง ๆ คือ IRR จึงต้องคิดร่วมกับอัตราที่ฟาร์มจ่ายเพื่อกู้เงินเสมอ ไม่ใช่คิดทีละอย่าง</span><span data-lang-en>What a haircut really moves is the IRR, so it must be recomputed together with the rate the farm pays for money, never one at a time.</span></li>
         <li><span data-lang-th>โครงการล้มเหลวเพราะวางหน้าที่ผิดชั้น ซ่อมเองไม่ได้ ประมาณการสูงเกินจริง ไม่เผื่อความแปรปรวน และไม่มีเอกสารส่งมอบ</span><span data-lang-en>Projects fail from functions in the wrong layer, from nobody able to repair them, from overstated estimates, from no allowance for variability, and from no handover pack.</span></li>
       </ul>
 
@@ -1231,7 +1330,7 @@
         </div>
         <div class="deflist__item">
           <div class="deflist__term"><span data-lang-th>รอบการสำรวจ</span><span data-lang-en>Poll cycle</span></div>
-          <div class="deflist__def"><span data-lang-th>เวลาที่ใช้ถามอุปกรณ์ทุกตัวบนสายครบหนึ่งรอบ ซึ่งเป็นขีดจำกัดจริงของเครือข่ายแบบถาม–ตอบ</span><span data-lang-en>The time to question every device on a line once, the real limit of a polled network</span></div>
+          <div class="deflist__def"><span data-lang-th>เวลาที่ใช้ถามอุปกรณ์ทุกตัวบนสายครบหนึ่งรอบ ซึ่งเป็นขีดจำกัดจริงของเครือข่ายแบบถาม–ตอบ บทนี้เขียนแทนด้วย \( t_{\text{poll}} \) เพื่อไม่ให้สับกับ \( t_{\text{cycle}} \) ของเครื่องจักร</span><span data-lang-en>The time to question every device on a line once, the real limit of a polled network — written \( t_{\text{poll}} \) here so that it is never confused with a machine’s \( t_{\text{cycle}} \)</span></div>
         </div>
         <div class="deflist__item">
           <div class="deflist__term"><span data-lang-th>รอบหน้าที่</span><span data-lang-en>Duty cycle</span></div>
@@ -1252,6 +1351,14 @@
         <div class="deflist__item">
           <div class="deflist__term">FAT / SAT</div>
           <div class="deflist__def"><span data-lang-th>การทดสอบทั้งระบบที่โรงประกอบก่อนขนย้าย และการทดสอบซ้ำที่ฟาร์มจริงก่อนส่งมอบ</span><span data-lang-en>Testing the whole system at the integrator before shipping, and again on the real farm before handover</span></div>
+        </div>
+        <div class="deflist__item">
+          <div class="deflist__term"><span data-lang-th>ประโยชน์ต่ำสุดที่ยังคุ้ม \( B_{\min} \)</span><span data-lang-en>Break-even benefit \( B_{\min} \)</span></div>
+          <div class="deflist__def"><span data-lang-th>ประโยชน์รายปีที่ทำให้ NPV เท่าศูนย์พอดี ระยะห่างระหว่างค่านี้กับประโยชน์ที่เสนอไว้คือความคลาดเคลื่อนที่ข้อเสนอทนได้ §11.6.1</span><span data-lang-en>The annual benefit at which the NPV is exactly zero; the gap between it and the benefit claimed is how much optimism the proposal can absorb, §11.6.1</span></div>
+        </div>
+        <div class="deflist__item">
+          <div class="deflist__term"><span data-lang-th>อัตราผลตอบแทนภายใน (IRR)</span><span data-lang-en>Internal rate of return (IRR)</span></div>
+          <div class="deflist__def"><span data-lang-th>อัตราคิดลดที่ทำให้ NPV เท่าศูนย์ คือต้นทุนของเงินที่สูงที่สุดที่โครงการยังรับได้</span><span data-lang-en>The discount rate at which the NPV reaches zero: the highest cost of money the project can bear</span></div>
         </div>
         <div class="deflist__item">
           <div class="deflist__term"><span data-lang-th>มูลค่าปัจจุบันสุทธิ (NPV)</span><span data-lang-en>Net present value</span></div>

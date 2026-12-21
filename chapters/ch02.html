@@ -128,6 +128,7 @@
         <li><span data-lang-th>ใช้คำศัพท์ SP, PV, MV, CV, disturbance และ error ได้ถูกต้องกับระบบที่กำหนดให้</span><span data-lang-en>Use the terms SP, PV, MV, CV, disturbance and error correctly for a given system.</span></li>
         <li><span data-lang-th>จำแนกงานควบคุมว่าเป็นการควบคุมลำดับหรือการควบคุมกระบวนการ พร้อมเหตุผล</span><span data-lang-en>Classify a control task as sequence or process control, with justification.</span></li>
         <li><span data-lang-th>เปรียบเทียบระบบเปิดกับระบบปิด และระบุว่าสถานการณ์ใดควรใช้แบบใด</span><span data-lang-en>Compare open- and closed-loop schemes and decide which suits a given situation.</span></li>
+        <li><span data-lang-th>ตัดสินใจเลือกระหว่างระบบเปิดกับระบบปิดจากขนาดสิ่งรบกวนและความคลาดเคลื่อนที่ยอมรับได้ แล้วคำนวณอัตราขยายวงรอบที่งานนั้นต้องการ</span><span data-lang-en>Decide between open and closed loop from the size of the disturbance and the tolerance allowed, then compute the loop gain the job requires.</span></li>
         <li><span data-lang-th>คำนวณความคลาดเคลื่อนสถานะคงตัวของระบบป้อนกลับอย่างง่าย และอธิบายผลของอัตราขยายวงรอบ</span><span data-lang-en>Compute the steady-state error of a simple feedback loop and explain the effect of loop gain.</span></li>
         <li><span data-lang-th>เขียนแผนภาพบล็อกของระบบควบคุมในงานเกษตร พร้อมระบุตัวแปรทุกตัว</span><span data-lang-en>Draw the block diagram of an agricultural control system with every variable labelled.</span></li>
       </ul>
@@ -837,8 +838,16 @@
           <li>\( K_{\text{sen}} \) — <span data-lang-th>อัตราขยายของเซนเซอร์ ในบทนี้ให้เท่ากับ 1 จึงได้ \( \ypv = y \)</span><span data-lang-en>sensor gain, set to 1 in this chapter, so \( \ypv = y \)</span></li>
           <li>\( K_p \) — <span data-lang-th>อัตราขยายของตัวควบคุมสัดส่วน</span><span data-lang-en>proportional controller gain</span></li>
           <li>\( K K_p \) — <span data-lang-th><strong>อัตราขยายวงรอบ (loop gain)</strong> ปริมาณที่สำคัญที่สุดในสมการนี้</span><span data-lang-en>the <strong>loop gain</strong> — the single most important quantity here</span></li>
-          <li>\( \dfrac{1}{1+KK_p} \) — <span data-lang-th>ฟังก์ชันความไว (sensitivity) บอกว่าสิ่งรบกวนเหลือรอดมาถึงผลลัพธ์กี่ส่วน</span><span data-lang-en>the sensitivity function: the fraction of the disturbance that survives to the output</span></li>
+          <li>\( \dfrac{1}{1+KK_p} \) — <span data-lang-th><strong>ฟังก์ชันความไวของวงรอบ</strong> (sensitivity function) บอกว่าสิ่งรบกวนเหลือรอดมาถึงผลลัพธ์กี่ส่วน ไม่มีหน่วย</span><span data-lang-en>the <strong>loop’s sensitivity function</strong>: the fraction of the disturbance that survives to the output, dimensionless</span></li>
         </ul>
+      </div>
+
+      <div class="callout callout--warn">
+        <div class="callout__title"><i class="fa-solid fa-triangle-exclamation"></i> <span data-lang-th>“ความไว” สองตัวนี้คนละเรื่องกัน</span><span data-lang-en>Two different things are both called sensitivity</span></div>
+        <p class="mb-0">
+          <span data-lang-th>บทที่ 3 จะใช้คำว่า <em>ความไว</em> กับความชันของเส้นสอบเทียบเซนเซอร์ \( S = \Delta v / \Delta x \) ซึ่งมีหน่วย เช่น mV ต่อองศา ส่วน <em>ฟังก์ชันความไว</em> ในบทนี้ไม่มีหน่วยเลย และบอกคนละเรื่องกันคือสัดส่วนที่สิ่งรบกวนรอดผ่านวงรอบมาได้ ทั้งสองคำเป็นศัพท์มาตรฐานของคนละสาขาย่อย จึงต้องแยกให้ออกจากบริบท ด้วยเหตุนี้วิชานี้จึงไม่ใช้สัญลักษณ์ \( S \) แทนฟังก์ชันความไวเลย เขียนเป็น \( 1/(1+KK_p) \) ตรง ๆ เสมอ เพราะ \( S \) ถูกใช้ไปแล้วทั้งกับสถานะในแอนิเมชัน 2.1 และกับความไวของเซนเซอร์ในบทที่ 3</span>
+          <span data-lang-en>Chapter 3 uses <em>sensitivity</em> for the slope of a sensor’s calibration line, \( S = \Delta v / \Delta x \), which carries units such as mV per degree. The <em>sensitivity function</em> of this chapter has no units at all and says something else entirely: what fraction of a disturbance survives the loop. Both are standard terms in their own subfields, so they have to be told apart from context. For that reason this course never writes the sensitivity function as \( S \) — always as \( 1/(1+KK_p) \) — because \( S \) is already the state in Animation 2.1 and the sensor sensitivity in Chapter 3.</span>
+        </p>
       </div>
 
       <div class="callout">
@@ -1080,6 +1089,96 @@
           <span data-lang-en>Whatever <em>nature</em> decides — weather, soil, growth — control it closed-loop. Whatever <em>you</em> fully design — the step order of a packhouse machine — is usually fine open-loop with interlock checks.</span>
         </p>
       </div>
+
+      <h3><span data-lang-th>2.8.1 ตัดสินด้วยตัวเลข ไม่ใช่ด้วยคำคุณศัพท์</span><span data-lang-en>2.8.1 Deciding with a number, not with an adjective</span></h3>
+
+      <p>
+        <span data-lang-th>รายการข้างบนทุกข้อเป็นคำคุณศัพท์ “เล็กมาก” “กว้าง” “สูง” ซึ่งไม่ช่วยตัดสินอะไรจนกว่าจะมีคนบอกว่าเล็กแค่ไหนจึงเรียกว่าเล็ก ที่จริงปริมาณที่ตัดสินเรื่องนี้มีอยู่แล้วตั้งแต่ §2.5 เพียงแต่ยังไม่ได้เอามาใช้ สิ่งที่ต้องรู้มีเพียงสองตัวเลข คือขนาดสิ่งรบกวนที่แย่ที่สุดที่งานนั้นจะเจอ \( |d|_{\max} \) กับความคลาดเคลื่อนที่ยอมรับได้ \( \text{tol} \) ทั้งคู่อยู่ในหน่วยของ \( y \) ข้อกำหนดของงานจึงเขียนได้เป็นบรรทัดเดียว</span>
+        <span data-lang-en>Every item above is an adjective — “tiny”, “wide”, “high” — and an adjective decides nothing until somebody says how small counts as small. The quantity that settles the question has in fact been available since §2.5; it simply has not been put to work. Only two numbers are needed: the worst disturbance the job will meet, \( |d|_{\max} \), and the tolerance the result must hold, \( \text{tol} \), both in the units of \( y \). The specification is then one line:</span>
+      </p>
+
+      <div class="math">$$ \frac{|d|_{\max}}{1 + K K_p} \;\le\; \text{tol} $$</div>
+
+      <p>
+        <span data-lang-th>ระบบเปิดคือกรณี \( K_p = 0 \) จึงมีอัตราขยายวงรอบเป็นศูนย์ เงื่อนไขข้างบนยุบเหลือ \( |d|_{\max} \le \text{tol} \) พูดอีกอย่างคือ <em>ระบบเปิดเพียงพอก็ต่อเมื่อยอมรับผลของสิ่งรบกวนเต็ม ๆ ได้อยู่แล้ว</em> ไม่ใช่เพราะสิ่งรบกวน “เล็ก” ในเชิงนามธรรม ถ้าไม่ผ่านเงื่อนไขนี้ ให้จัดรูปใหม่เพื่ออ่านว่าต้องใช้อัตราขยายวงรอบเท่าไร</span>
+        <span data-lang-en>Open loop is the case \( K_p = 0 \), so the loop gain is zero and the condition collapses to \( |d|_{\max} \le \text{tol} \). In words: <em>open loop is enough exactly when the full, unreduced disturbance is already acceptable</em> — not because the disturbance is “small” in the abstract. When that test fails, rearrange to read off the loop gain the job demands:</span>
+      </p>
+
+      <div class="math">$$ K K_p \;\ge\; \frac{|d|_{\max}}{\text{tol}} \;-\; 1 $$</div>
+
+      <p>
+        <span data-lang-th>ตารางต่อไปนี้แปลคำคุณศัพท์แต่ละข้อใน §2.8 ให้เป็นปริมาณที่วัดได้และเกณฑ์ที่ตรวจได้</span>
+        <span data-lang-en>The table below converts each adjective in §2.8 into a quantity you can measure and a test you can apply.</span>
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th><span data-lang-th>§2.8 บอกว่า</span><span data-lang-en>§2.8 says</span></th>
+              <th><span data-lang-th>วัดด้วยปริมาณใด</span><span data-lang-en>Measured by</span></th>
+              <th><span data-lang-th>เกณฑ์ตัดสิน</span><span data-lang-en>The test</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span data-lang-th>“สิ่งรบกวนเล็กมาก”</span><span data-lang-en>“disturbances are tiny”</span></td>
+              <td>\( |d|_{\max} \)</td>
+              <td><span data-lang-th>\( |d|_{\max} \le \text{tol} \) ถือว่าระบบเปิดเพียงพอ</span><span data-lang-en>\( |d|_{\max} \le \text{tol} \) means open loop is enough</span></td>
+            </tr>
+            <tr>
+              <td><span data-lang-th>“ความคลาดเคลื่อนที่ยอมรับได้กว้าง”</span><span data-lang-en>“the tolerance is wide”</span></td>
+              <td>\( \text{tol} \)</td>
+              <td><span data-lang-th>เกณฑ์เดียวกับแถวบน เพราะสองตัวนี้ตัดสินร่วมกันเสมอ แยกกันแล้วไม่มีความหมาย</span><span data-lang-en>the same test, since the two always decide jointly and neither means anything alone</span></td>
+            </tr>
+            <tr>
+              <td><span data-lang-th>“ต้องการความแม่นยำสูง”</span><span data-lang-en>“high accuracy is required”</span></td>
+              <td><span data-lang-th>\( \text{tol} \) ที่เล็กลง</span><span data-lang-en>a smaller \( \text{tol} \)</span></td>
+              <td><span data-lang-th>ดัน \( KK_p \) ที่ต้องการให้โตขึ้นแบบแปรผกผันกับ \( \text{tol} \)</span><span data-lang-en>pushes the required \( KK_p \) up in inverse proportion to \( \text{tol} \)</span></td>
+            </tr>
+            <tr>
+              <td><span data-lang-th>“ตัวระบบเองเปลี่ยนไปตามเวลา”</span><span data-lang-en>“the plant itself drifts”</span></td>
+              <td><span data-lang-th>สัดส่วนที่ \( K \) เปลี่ยนไป \( |\Delta K / K| \)</span><span data-lang-en>the fractional change \( |\Delta K / K| \)</span></td>
+              <td><span data-lang-th>ระบบเปิดเสียไปเต็มจำนวน \( |\Delta K/K| \cdot \ysp \)</span><span data-lang-en>open loop loses the full \( |\Delta K/K| \cdot \ysp \)</span></td>
+            </tr>
+            <tr>
+              <td><span data-lang-th>“ต้นทุนของความผิดพลาดสูง”</span><span data-lang-en>“the cost of being wrong is high”</span></td>
+              <td><span data-lang-th>ราคาเซนเซอร์ เทียบกับมูลค่าผลผลิตที่เสียไป</span><span data-lang-en>sensor price against the value of the crop lost</span></td>
+              <td><span data-lang-th>แถวเดียวในตารางที่สมการ (2.4) ตัดสินให้ไม่ได้ ต้องใช้บัญชีตัดสิน</span><span data-lang-en>the one row equation (2.4) cannot settle; accounting settles it</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        <span data-lang-th>ลองกับโรงเรือนในแอนิเมชัน 2.2 ที่ใช้ \( K = 1 \) °C ต่อหนึ่งหน่วยคำสั่ง และ \( |d|_{\max} = 6 \) °C คำตอบขึ้นกับว่าเราเรียกร้องความแม่นยำแค่ไหนล้วน ๆ</span>
+        <span data-lang-en>Try it on the greenhouse of Animation 2.2, with \( K = 1 \) °C per command unit and \( |d|_{\max} = 6 \) °C. What comes out depends entirely on how much accuracy is demanded:</span>
+      </p>
+
+      <ul>
+        <li><span data-lang-th>ยอมได้ \( \text{tol} = 6 \) °C ระบบเปิดผ่านเกณฑ์ ไม่ต้องซื้อเซนเซอร์เลย</span><span data-lang-en>\( \text{tol} = 6 \) °C: open loop passes, so buy no sensor at all.</span></li>
+        <li><span data-lang-th>ยอมได้ \( \text{tol} = 2 \) °C ต้องการ \( KK_p \ge 6/2 - 1 = 2 \) นั่นคือ \( K_p \ge 2 \)</span><span data-lang-en>\( \text{tol} = 2 \) °C: needs \( KK_p \ge 6/2 - 1 = 2 \), that is \( K_p \ge 2 \).</span></li>
+        <li><span data-lang-th>ยอมได้ \( \text{tol} = 1 \) °C ต้องการ \( K_p \ge 5 \)</span><span data-lang-en>\( \text{tol} = 1 \) °C: needs \( K_p \ge 5 \).</span></li>
+        <li><span data-lang-th>ยอมได้ \( \text{tol} = 0.5 \) °C ต้องการ \( K_p \ge 11 \)</span><span data-lang-en>\( \text{tol} = 0.5 \) °C: needs \( K_p \ge 11 \).</span></li>
+      </ul>
+
+      <p>
+        <span data-lang-th>เกณฑ์ \( K_p \ge 5 \) ที่ความคลาดเคลื่อน 1 °C อธิบายตัวอย่างคำนวณใน §2.5.3 ได้พอดี ค่า \( K_p = 3 \) ที่นั่นเหลือความคลาดเคลื่อน 1.5 °C จึง <em>ไม่ผ่าน</em> ส่วน \( K_p = 8 \) เหลือ 0.67 °C จึง <em>ผ่าน</em> ตัวเลขสองค่านั้นไม่ได้ต่างกันแค่มากกว่ากับน้อยกว่า แต่คร่อมเกณฑ์ของงานอยู่คนละฝั่ง และเกณฑ์นั้นมาจากข้อกำหนดของงาน ไม่ได้มาจากความชอบของผู้ออกแบบ</span>
+        <span data-lang-en>That threshold, \( K_p \ge 5 \) for a 1 °C tolerance, is exactly what explains the worked example in §2.5.3. Its \( K_p = 3 \) leaves 1.5 °C and therefore <em>fails</em>; its \( K_p = 8 \) leaves 0.67 °C and <em>passes</em>. The two values do not merely differ by being larger and smaller: they straddle the job”s threshold, and that threshold comes from the specification rather than from the designer”s taste.</span>
+      </p>
+
+      <p>
+        <span data-lang-th>การที่ตัวระบบเองเปลี่ยนไปก็อธิบายด้วยฟังก์ชันความไวตัวเดียวกันนี้ สมมติหัวพ่นอุดตันจน \( K \) ตกลง 20 % โดยตั้ง \( \ysp = 30 \) °C ไว้ ระบบเปิดที่สอบเทียบไว้ตอน \( K \) ยังปกติจะได้ผลลัพธ์ \( 0.8 \times 30 = 24.0 \) °C คือเพี้ยนไป 6.0 °C เต็ม ส่วนระบบปิดที่ \( K_p = 5 \) ให้ผลลัพธ์ 25.0 °C ก่อนอุดตันและ 24.0 °C หลังอุดตัน คือขยับไปเพียง 1.0 °C ขอให้สังเกตสองอย่าง หนึ่ง ตัวเลข 6.0 กับ 1.0 นี้คำนวณจากค่าเฉพาะชุดนี้ ไม่ใช่กฎทั่วไปว่าการดริฟต์ถูกลดทอนลง \( 1 + KK_p \) เท่าเสมอ เพราะกรณีดริฟต์อัตราส่วนที่ได้ขึ้นกับทั้งอัตราขยายวงรอบและขนาดของการเปลี่ยน สอง ระบบปิดที่ \( K_p = 5 \) นิ่งอยู่ที่ 25.0 °C ไม่ใช่ 30 °C ตามที่สั่ง ส่วนต่างนั้นคือออฟเซตของตัวควบคุมแบบ P ซึ่งเป็นคนละปัญหา และแก้ด้วยเทอมอินทิกรัลใน §7.4 ไม่ใช่ด้วยการเพิ่มอัตราขยาย</span>
+        <span data-lang-en>Plant drift is governed by this same sensitivity function. Suppose a clogging nozzle drops \( K \) by 20 % while the setpoint stays at \( \ysp = 30 \) °C. An open-loop system calibrated when \( K \) was healthy now delivers \( 0.8 \times 30 = 24.0 \) °C, the full 6.0 °C astray. A closed loop at \( K_p = 5 \) sits at 25.0 °C before the clog and 24.0 °C after it, so it moves only 1.0 °C. Two cautions. First, 6.0 and 1.0 are computed from these particular values; drift is <em>not</em> generally attenuated by \( 1 + KK_p \), because for a change in \( K \) the ratio depends on both the loop gain and the size of the change. Second, the closed loop settles at 25.0 °C, not the 30 °C commanded. That shortfall is the P controller”s offset, a separate problem cured by the integral term in §7.4 and not by more gain.</span>
+      </p>
+
+      <div class="callout callout--warn">
+        <div class="callout__title"><i class="fa-solid fa-triangle-exclamation"></i> <span data-lang-th>อัตราขยายที่งานต้องการ อาจเป็นค่าที่ใช้จริงไม่ได้</span><span data-lang-en>The gain the job needs may not be a gain you can use</span></div>
+        <p class="mb-0">
+          <span data-lang-th>ความสัมพันธ์ข้างบนบอกว่าต้องใช้ \( KK_p \) เท่าไร แต่ไม่ได้รับประกันว่าใส่ค่านั้นเข้าไปแล้วระบบจะยังทำงานได้ อัตราขยายที่สูงขึ้นทำให้ระบบอันดับสองแกว่งมากขึ้นตาม §6.5 และเมื่อมีเวลาประวิงร่วมด้วยก็อาจไม่เสถียรไปเลย การปรับจูนใน §7.7 จึงเป็นการหาค่าสูงสุดที่ยังรับได้ ไม่ใช่ค่าที่มากที่สุดเท่าที่ตั้งได้ ถ้าเกณฑ์ของงานเรียก \( KK_p \) สูงกว่าเพดานนั้น คำตอบไม่ใช่ดันอัตราขยายต่อ แต่คือลด \( |d|_{\max} \) ที่ต้นทางด้วยการบังแดดหรือทำฉนวน ใช้ฟีดฟอร์เวิร์ดตาม §2.6 เพื่อจัดการสิ่งรบกวนก่อนที่มันจะกลายเป็นความคลาดเคลื่อน หรือเปลี่ยนไปใช้แอคชูเอเตอร์ที่แรงและเร็วกว่าเดิม</span>
+          <span data-lang-en>The relation above says what \( KK_p \) the job needs; it does not promise the system still works once you dial that in. More gain means more oscillation in a second-order system (§6.5), and with dead time present it can mean outright instability. Tuning in §7.7 is therefore a search for the largest gain still acceptable, not for the largest gain the box will accept. When the specification demands a \( KK_p \) above that ceiling, the answer is not to keep pushing: shrink \( |d|_{\max} \) at source with shade cloth or insulation, add the feedforward of §2.6 so the disturbance is handled before it becomes an error, or fit a stronger and faster actuator.</span>
+        </p>
+      </div>
     </section>
 
     <!-- ---------------------------------------------------- 2.9 --------- -->
@@ -1119,7 +1218,11 @@
               <span data-lang-th>เลือกระบบเปิดหนึ่งระบบจากรายการ แล้วออกแบบว่าจะเปลี่ยนให้เป็นระบบปิดได้อย่างไร ต้องเพิ่มเซนเซอร์อะไร และจะได้ประโยชน์เชิงตัวเลขเท่าใดตามสมการ (2.4)</span>
               <span data-lang-en>Pick one open-loop system and design its conversion to closed loop: which sensor would you add, and what numerical benefit does equation (2.4) predict?</span>
             </li>
-            <li><span data-lang-th>แลกกระดาษกับกลุ่มข้างเคียงเพื่อตรวจทานกันเอง แล้วอภิปรายข้อที่เห็นไม่ตรงกัน</span><span data-lang-en>Swap sheets with a neighbouring pair, cross-check, and discuss any disagreement.</span></li>
+            <li>
+              <span data-lang-th>กับระบบเดียวกันนั้น ให้ประมาณสองตัวเลขตาม §2.8.1 คือสิ่งรบกวนที่แย่ที่สุดที่คาดว่าจะเจอ \( |d|_{\max} \) และความคลาดเคลื่อนที่งานยอมรับได้ \( \text{tol} \) แล้วตอบว่าการเปลี่ยนเป็นระบบปิดจำเป็นจริงหรือไม่ ถ้าจำเป็น ให้คำนวณ \( KK_p \) ขั้นต่ำที่ต้องใช้ ทั้งสองค่าเป็นการประมาณ จึงต้องเขียนกำกับไว้ด้วยว่าประมาณมาจากอะไร</span>
+              <span data-lang-en>For that same system, estimate the two numbers of §2.8.1 — the worst disturbance you expect, \( |d|_{\max} \), and the tolerance the job accepts, \( \text{tol} \) — then state whether the conversion is actually necessary, and if it is, the minimum \( KK_p \) it needs. Both figures are estimates, so write down where each one came from.</span>
+            </li>
+            <li><span data-lang-th>แลกกระดาษกับกลุ่มข้างเคียงเพื่อตรวจทานกันเอง แล้วอภิปรายข้อที่เห็นไม่ตรงกัน โดยเฉพาะค่า \( \text{tol} \) ที่แต่ละกลุ่มเลือกไม่เท่ากัน</span><span data-lang-en>Swap sheets with a neighbouring pair, cross-check, and discuss any disagreement — especially where the two pairs chose different values of \( \text{tol} \).</span></li>
           </ol>
 
           <h4><span data-lang-th>สิ่งที่ต้องส่ง</span><span data-lang-en>What to hand in</span></h4>
@@ -1127,6 +1230,7 @@
             <li><span data-lang-th>ตาราง 2×2 ที่วางระบบครบทั้งแปดระบบ</span><span data-lang-en>The completed 2×2 grid with all eight systems placed.</span></li>
             <li><span data-lang-th>ตารางตัวแปร \( \ysp, \ypv, u, d \) ของทั้งแปดระบบ</span><span data-lang-en>A table of \( \ysp, \ypv, u, d \) for all eight systems.</span></li>
             <li><span data-lang-th>ข้อเสนอการแปลงระบบเปิดเป็นระบบปิดหนึ่งระบบ พร้อมตัวเลขประกอบ</span><span data-lang-en>One open-to-closed conversion proposal, with numbers.</span></li>
+            <li><span data-lang-th>ค่า \( |d|_{\max} \), \( \text{tol} \) และ \( KK_p \) ขั้นต่ำของระบบนั้น พร้อมที่มาของตัวเลขสองตัวแรก</span><span data-lang-en>That system’s \( |d|_{\max} \), \( \text{tol} \) and minimum \( KK_p \), with the source of the first two figures.</span></li>
           </ul>
         </div>
       </div>
@@ -1143,6 +1247,7 @@
         <li><span data-lang-th>ระบบเปิดไม่มีเส้นป้อนกลับ จึงไม่รู้ผลลัพธ์จริงและไม่สามารถต้านสิ่งรบกวนได้เลย</span><span data-lang-en>An open loop has no return path, never learns the true output, and cannot reject disturbances at all.</span></li>
         <li><span data-lang-th>การป้อนกลับลดผลของสิ่งรบกวนลง \( 1 + K K_p \) เท่า ตามสมการ (2.4)</span><span data-lang-en>Feedback divides the disturbance effect by \( 1 + K K_p \), as equation (2.4) shows.</span></li>
         <li><span data-lang-th>อัตราขยายที่สูงขึ้นให้ความแม่นยำมากขึ้น แต่แลกมาด้วยความเสี่ยงที่ระบบจะแกว่ง</span><span data-lang-en>More gain buys accuracy but risks oscillation.</span></li>
+        <li><span data-lang-th>การเลือกระบบเปิดหรือระบบปิดตัดสินด้วยตัวเลขได้ ระบบเปิดพอเมื่อ \( |d|_{\max} \le \text{tol} \) ถ้าไม่พอ งานนั้นต้องการ \( KK_p \ge |d|_{\max}/\text{tol} - 1 \)</span><span data-lang-en>The open-or-closed choice reduces to a number: open loop suffices when \( |d|_{\max} \le \text{tol} \); otherwise the job demands \( KK_p \ge |d|_{\max}/\text{tol} - 1 \).</span></li>
         <li><span data-lang-th>การป้อนไปข้างหน้าเร็วกว่าแต่ต้องพึ่งแบบจำลอง ระบบที่ดีมักใช้ร่วมกับการป้อนกลับ</span><span data-lang-en>Feedforward is faster but model-dependent; good systems combine it with feedback.</span></li>
       </ul>
 
@@ -1161,8 +1266,12 @@
           <div class="deflist__def"><span data-lang-th>อัตราขยายวงรอบ \( K K_p \) ตัวกำหนดว่าระบบจะต้านสิ่งรบกวนได้ดีเพียงใด</span><span data-lang-en>\( K K_p \), which sets how well the loop rejects disturbances</span></div>
         </div>
         <div class="deflist__item">
-          <div class="deflist__term">Sensitivity</div>
-          <div class="deflist__def"><span data-lang-th>\( 1/(1+K K_p) \) สัดส่วนของสิ่งรบกวนที่ยังเหลือมาถึงผลลัพธ์</span><span data-lang-en>\( 1/(1+K K_p) \), the fraction of the disturbance that reaches the output</span></div>
+          <div class="deflist__term">Sensitivity function</div>
+          <div class="deflist__def"><span data-lang-th>\( 1/(1+K K_p) \) สัดส่วนของสิ่งรบกวนที่ยังเหลือมาถึงผลลัพธ์ ไม่มีหน่วย คนละอย่างกับความไวของเซนเซอร์ในบทที่ 3</span><span data-lang-en>\( 1/(1+K K_p) \), the dimensionless fraction of the disturbance that reaches the output — not the sensor sensitivity of Chapter 3</span></div>
+        </div>
+        <div class="deflist__item">
+          <div class="deflist__term">Tolerance \( \text{tol} \)</div>
+          <div class="deflist__def"><span data-lang-th>ความคลาดเคลื่อนสูงสุดที่งานยอมรับได้ ในหน่วยของ \( y \) เป็นตัวเลขที่แปลงคำว่า “แม่นยำพอ” ให้เป็นข้อกำหนดที่ตรวจได้</span><span data-lang-en>The largest error the job accepts, in the units of \( y \) — the number that turns “accurate enough” into a testable specification</span></div>
         </div>
         <div class="deflist__item">
           <div class="deflist__term">Steady-state error</div>

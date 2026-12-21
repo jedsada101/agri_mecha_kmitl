@@ -127,7 +127,7 @@
         <li><span data-lang-th>เลือกใช้การควบคุมแบบ ON–OFF หรือแบบต่อเนื่องให้เหมาะกับงาน และตั้งแถบตายอย่างมีเหตุผล</span><span data-lang-en>Choose between ON–OFF and continuous control for a task, and set the deadband with a reason.</span></li>
         <li><span data-lang-th>อธิบายที่มาของออฟเซตในตัวควบคุมสัดส่วน และคำนวณขนาดของมันจากอัตราขยายวงรอบ</span><span data-lang-en>Explain where proportional offset comes from and compute its size from the loop gain.</span></li>
         <li><span data-lang-th>อธิบายหน้าที่ของเทอมอินทิกรัล และระบุสภาวะที่ทำให้เกิดวินด์อัปพร้อมวิธีป้องกัน</span><span data-lang-en>State what the integral term does, identify the conditions that cause windup, and prevent it.</span></li>
-        <li><span data-lang-th>อธิบายข้อดีและข้อเสียของเทอมอนุพันธ์ และบอกเหตุผลที่งานเกษตรหลายกรณีไม่ใช้เทอมนี้</span><span data-lang-en>Weigh the derivative term&rsquo;s benefits against its costs, and say why much agricultural work omits it.</span></li>
+        <li><span data-lang-th>อธิบายข้อดีและข้อเสียของเทอมอนุพันธ์ และบอกเหตุผลที่งานเกษตรหลายกรณีไม่ใช้เทอมนี้ คำนวณอัตราการขยายสัญญาณรบกวน \( 2\pi T_d/T_n \) ได้</span><span data-lang-en>Weigh the derivative term&rsquo;s benefits against its costs, compute the factor \( 2\pi T_d/T_n \) by which it amplifies noise, and say why much agricultural work omits it.</span></li>
         <li><span data-lang-th>เขียนสมการ PID ทั้งในรูปมาตรฐานและรูปขนาน และแปลงค่าพารามิเตอร์ระหว่างสองรูปได้</span><span data-lang-en>Write PID in both standard and parallel form, and convert parameters between them.</span></li>
         <li><span data-lang-th>ปรับจูน PID ด้วยวิธี Ziegler–Nichols จากข้อมูลการทดสอบขั้นบันไดในบทที่ 6</span><span data-lang-en>Tune a PID by the Ziegler–Nichols rules from the step-test data of Chapter 6.</span></li>
       </ul>
@@ -578,6 +578,84 @@
           <span data-lang-en>A greenhouse temperature signal is noisy — air moves across the probe — and the air dynamics are already slow, so there is little to gain from looking ahead and much to lose from amplifying noise. In practice nearly every greenhouse sets \( T_d = 0 \) and runs PI. The D term earns its place in Chapters 8 and 9, controlling the position of a robot arm, where inertia is real and the encoder signal is far cleaner.</span>
         </p>
       </div>
+
+      <h3><span data-lang-th>7.5.1 “ขยายสัญญาณรบกวน” ขยายกี่เท่า</span><span data-lang-en>7.5.1 How much does it amplify the noise?</span></h3>
+
+      <p>
+        <span data-lang-th>ข้อเสียข้อแรกของเทอม D ข้างบนเขียนไว้ว่า “ขยายสัญญาณรบกวนอย่างรุนแรง” ซึ่งยังไม่ใช่ตัวเลข และตัวเลขนั้นหาได้ไม่ยากเลย สมมติสัญญาณรบกวนบนค่าที่วัดได้เป็นคลื่นรูปไซน์แอมพลิจูด \( a \) คาบ \( T_n \) อนุพันธ์ของมันมีค่าสูงสุดเท่ากับ \( a\,2\pi/T_n \) เทียบกับเทอม P ที่ส่งผลต่อคำสั่งเพียง \( K_p\,a \) จะได้อัตราขยายเปรียบเทียบดังนี้</span>
+        <span data-lang-en>The first of the costs listed above says the D term amplifies noise “violently”, which is not yet a number — and the number is easy to get. Let the noise on the measurement be a sine of amplitude \( a \) and period \( T_n \). Its derivative peaks at \( a\,2\pi/T_n \), while the P term contributes only \( K_p\,a \) to the command, so the two compare like this:</span>
+      </p>
+
+      <div class="math">$$ \frac{\lvert u_D\rvert_{\max}}{\lvert u_P\rvert_{\max}}
+            \;=\; \frac{K_p T_d\, a\, 2\pi/T_n}{K_p\, a}
+            \;=\; \frac{2\pi T_d}{T_n} $$</div>
+
+      <p>
+        <span data-lang-th>สังเกตว่า \( K_p \) และ \( a \) ตัดกันหมด เหลือเพียงอัตราส่วนของเวลาอนุพันธ์กับคาบของสัญญาณรบกวน นี่คือสาเหตุที่ปัญหานี้แก้ด้วยการลด \( K_p \) ไม่ได้ ลองใส่ตัวเลขของโรงเรือนเมล่อนที่ใช้มาตลอด คือ \( K_p = 0.5 \) kW/°C จาก §7.3 และ \( T_d = 0.5\theta = 2.0 \) นาที \( = 120 \) s ตามตารางที่ 7.1 ส่วนลมที่พัดผ่านหัววัดให้สัญญาณรบกวน \( a = 0.1 \) °C ที่คาบราว \( T_n = 10 \) s</span>
+        <span data-lang-en>Note that \( K_p \) and \( a \) both cancel, leaving only the ratio of derivative time to noise period. That is why the problem cannot be cured by lowering \( K_p \). Put in the melon house figures used throughout: \( K_p = 0.5 \) kW/°C from §7.3 and \( T_d = 0.5\theta = 2.0 \) min \( = 120 \) s from Table 7.1, with air across the probe giving \( a = 0.1 \) °C at a period of about \( T_n = 10 \) s.</span>
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th><span data-lang-th>เทอม</span><span data-lang-en>Term</span></th>
+              <th><span data-lang-th>สิ่งที่สัญญาณรบกวนทำกับคำสั่ง</span><span data-lang-en>What the noise does to the command</span></th>
+              <th><span data-lang-th>คิดเป็นสัดส่วนของฮีตเตอร์ 3 kW</span><span data-lang-en>As a fraction of a 3 kW heater</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>P</td>
+              <td>\( K_p a = 0.05 \) kW</td>
+              <td>1.7&nbsp;%</td>
+            </tr>
+            <tr>
+              <td><b><span data-lang-th>D ไม่กรอง</span><span data-lang-en>D, unfiltered</span></b></td>
+              <td><b>\( 2\pi T_d/T_n = 75.4 \) <span data-lang-th>เท่าของ P คือ 3.77 kW</span><span data-lang-en>times P, i.e. 3.77 kW</span></b></td>
+              <td><b>126&nbsp;%</b></td>
+            </tr>
+            <tr>
+              <td><span data-lang-th>D กรองที่ \( N = 10 \)</span><span data-lang-en>D, filtered at \( N = 10 \)</span></td>
+              <td>\( K_p N a = 0.50 \) kW</td>
+              <td>17&nbsp;%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        <span data-lang-th>แถวกลางอธิบายคำว่า “รุนแรง” ได้หมดจด คำสั่งที่สัญญาณรบกวนล้วน ๆ สร้างขึ้นมีขนาด 126 % ของฮีตเตอร์ทั้งตัว แปลว่าเอาต์พุตจะกระแทกสุดทั้งสองทางทุก 10 วินาที โดยที่อุณหภูมิจริงไม่ได้เปลี่ยนเลยสักองศา ไม่ใช่แค่ควบคุมได้ไม่ดี แต่รีเลย์หรือคอนแทคเตอร์จะพังก่อนจะได้รู้ด้วยซ้ำ</span>
+        <span data-lang-en>The middle row is what “violent” means in full. The command produced by noise alone is 126 % of the entire heater, so the output slams against both limits every ten seconds while the real temperature has not moved by a single degree. This is not merely poor control: the relay or contactor fails long before anyone works out why.</span>
+      </p>
+
+      <p>
+        <span data-lang-th>ทางแก้มาตรฐานคือไม่ใช้อนุพันธ์แท้ ๆ แต่ใส่ตัวกรองความถี่ต่ำผ่านคู่กับมันเสมอ ซึ่งเท่ากับจำกัดอัตราขยายที่ความถี่สูงไว้ที่ \( K_p N \) ค่า \( N \) ที่ใช้จริงอยู่ราว 8 ถึง 20 และเป็นพารามิเตอร์ที่มีอยู่ในบล็อก PID ของตัวควบคุมทุกยี่ห้อ ไม่ว่าจะเรียกชื่ออย่างไร</span>
+        <span data-lang-en>The standard remedy is never to use a true derivative but always to pair it with a low-pass filter, which caps the high-frequency gain at \( K_p N \). Values of \( N \) in use run from about 8 to 20, and it is a parameter present in the PID block of every controller on the market, whatever each vendor calls it.</span>
+      </p>
+
+      <div class="math">$$ u_D(s) \;=\; -\,K_p\,\frac{T_d\, s}{1 + T_d s/N}\;\Ypv(s)
+            \qquad\Longrightarrow\qquad
+            \left.\frac{\lvert u_D\rvert}{\lvert u_P\rvert}\right|_{\max}
+            \;=\; \min\!\left(\frac{2\pi T_d}{T_n},\; N\right) $$</div>
+
+      <p>
+        <span data-lang-th>ตัวกรองลดการขยายจาก 75.4 เท่าเหลือ 10 เท่า แต่ 10 เท่าก็ยังทำให้ฮีตเตอร์แกว่ง 17 % ทุกสิบวินาทีอยู่ดี โรงเรือนจึงตั้ง \( T_d = 0 \) ตามที่กล่าวไว้ข้างบน ข้อสรุปนี้จึงไม่ได้มาจากธรรมเนียมปฏิบัติ แต่มาจากตัวเลขสามตัวคือ \( T_d \), \( T_n \) และ \( N \)</span>
+        <span data-lang-en>The filter brings the amplification down from 75.4 to 10, but a factor of 10 still swings the heater by 17 % every ten seconds. Hence \( T_d = 0 \) in greenhouses, as stated above — a conclusion that rests on three numbers, \( T_d \), \( T_n \) and \( N \), rather than on custom.</span>
+      </p>
+
+      <p>
+        <span data-lang-th>แล้วทำไมแขนหุ่นยนต์ในบทที่ 8 และ 9 ใช้เทอม D ได้ สูตรขยายสัญญาณรบกวนเป็นสูตรเดียวกันทุกประการ สิ่งที่ต่างคือ \( a \) ไม่ใช่สูตร หัววัดอุณหภูมิในโรงเรือนมีสัญญาณรบกวน 0.1 °C บนช่วงทำงาน 6 °C คือ 1.7 % ของช่วง ส่วนเอนโคเดอร์ 2 500 พัลส์ต่อรอบอ่านแบบควอดราเจอร์ให้ความละเอียด 0.036° ต่อหนึ่งนับ บนแกนที่หมุนได้ 180° คิดเป็น 0.02 % ของช่วง นั่นคือสะอาดกว่ากัน 83 เท่า เทอม D จึงใช้ได้กับแกนหุ่นยนต์ ไม่ใช่เพราะอนุพันธ์สุภาพขึ้น แต่เพราะมีสัญญาณรบกวนให้ขยายน้อยกว่ามากตั้งแต่ต้น</span>
+        <span data-lang-en>Why, then, can the robot arms of Chapters 8 and 9 use a D term? The amplification formula is identical; what differs is \( a \), not the formula. A greenhouse probe carries 0.1 °C of noise on a 6 °C working span, or 1.7 % of it, while a 2 500 pulse-per-revolution encoder read in quadrature resolves 0.036° per count, which on an axis travelling 180° is 0.02 % of span — 83 times cleaner. The D term is usable on a robot axis not because the derivative behaves better there but because there is far less noise for it to amplify in the first place.</span>
+      </p>
+
+      <div class="callout callout--warn">
+        <div class="callout__title"><i class="fa-solid fa-triangle-exclamation"></i> <span data-lang-th>ตั้ง \( N \) สูงเท่ากับยกตัวกรองออก</span><span data-lang-en>Setting \( N \) high is the same as removing the filter</span></div>
+        <p class="mb-0">
+          <span data-lang-th>เมื่อเทอม D ตอบสนองช้ากว่าที่คาดไว้ สิ่งที่คนมักทำคือเพิ่ม \( N \) เพราะดูเหมือนเป็นการ “ให้อนุพันธ์ทำงานเต็มที่” แต่สมการข้างบนบอกว่านั่นคือการยกเพดานการขยายสัญญาณรบกวนขึ้นตรง ๆ ที่ \( N = 75 \) ขึ้นไปตัวกรองก็ไม่เหลือผลอะไรเลยในกรณีนี้ เพราะ \( 2\pi T_d/T_n = 75.4 \) อยู่แล้ว ลำดับการแก้ที่ถูกคือลด \( T_d \) ก่อน หรือไปจัดการที่ต้นเหตุของสัญญาณรบกวน เช่น ย้ายตำแหน่งหัววัดให้พ้นลมโดยตรง ตามบทที่ 3 ไม่ใช่ไล่ปรับ \( N \)</span>
+          <span data-lang-en>When the D term feels sluggish, the usual move is to raise \( N \), since that looks like letting the derivative do its job. The relation above says it simply raises the ceiling on noise amplification. Beyond \( N = 75 \) the filter has no effect at all in this case, because \( 2\pi T_d/T_n \) is already 75.4. The right order is to reduce \( T_d \) first, or to attack the noise at source — move the probe out of the direct airflow, as Chapter 3 would have it — rather than to keep adjusting \( N \).</span>
+        </p>
+      </div>
     </section>
 
     <!-- ---------------------------------------------------- 7.5 --------- -->
@@ -723,6 +801,14 @@
         <span data-lang-en>This is done directly on the running loop: raise the gain of a pure proportional controller until the loop oscillates at constant amplitude. That gain is the ultimate gain \( K_u \) and the period of the oscillation is \( P_u \).</span>
       </p>
 
+      <div class="callout callout--warn">
+        <div class="callout__title"><i class="fa-solid fa-triangle-exclamation"></i> <span data-lang-th>ตัวห้อย u สองแบบในบทเดียวกัน</span><span data-lang-en>Two kinds of subscript u in one chapter</span></div>
+        <p class="mb-0">
+          <span data-lang-th>ทั้งบทนี้ใช้ \( u \) เป็นคำสั่งที่ออกจากตัวควบคุม และใช้ตัวห้อยบอกว่าเป็น <em>ส่วนไหนของ</em> \( u \) เช่น \( u_P, u_I, u_D, u_{\text{bias}} \) แต่ตัวห้อย u ใน \( K_u \) กับ \( P_u \) ไม่ได้หมายถึงคำสั่งเลย มันย่อมาจาก <em>ultimate</em> คือ “ณ จุดวิกฤต” และ \( P \) ใน \( P_u \) ก็หมายถึงคาบ (period) ไม่ใช่เทอม P สัญลักษณ์คู่นี้มาจากบทความของ Ziegler และ Nichols ปี 1942 และยังใช้แบบนี้ในตำราและในคู่มือตัวควบคุมทุกเล่ม วิชานี้จึงไม่เปลี่ยนชื่อให้ เพราะนักศึกษาต้องอ่านเอกสารเหล่านั้นได้ ให้ดูที่ตำแหน่งแทน ถ้าตัวห้อยอยู่บน \( u \) มันบอกส่วนของคำสั่ง ถ้า u เป็นตัวห้อยของอย่างอื่น มันแปลว่าวิกฤต</span>
+          <span data-lang-en>Throughout this chapter \( u \) is the command leaving the controller, and a subscript says <em>which part of</em> \( u \) is meant: \( u_P, u_I, u_D, u_{\text{bias}} \). The subscript u in \( K_u \) and \( P_u \) means nothing of the kind. It abbreviates <em>ultimate</em>, and the \( P \) in \( P_u \) is a period, not the P term. The pair comes from Ziegler and Nichols&rsquo; 1942 paper and is still written this way in textbooks and controller manuals alike, so this course does not rename it — students have to be able to read those documents. Go by position instead: a subscript <em>on</em> \( u \) names a part of the command; a u that <em>is</em> the subscript of something else means ultimate.</span>
+        </p>
+      </div>
+
       <div class="table-wrap">
         <table>
           <caption><span data-lang-th>ตารางที่ 7.2 — กฎ Ziegler–Nichols จากอัตราขยายวิกฤต</span><span data-lang-en>Table 7.2 — Ziegler–Nichols from the ultimate gain</span></caption>
@@ -817,6 +903,14 @@
           <ol>
             <li><span data-lang-th>จับคู่อาการทั้งห้ากับสาเหตุ โดยอ้างสมการในบทนี้ประกอบทุกข้อ</span><span data-lang-en>Match all five symptoms to their causes, citing an equation from this chapter for each.</span></li>
             <li><span data-lang-th>ระบุว่าควรปรับพารามิเตอร์ใด เพิ่มหรือลด และคาดว่าจะเห็นผลอย่างไร</span><span data-lang-en>State which parameter to change, up or down, and what you expect to see.</span></li>
+            <li>
+              <span data-lang-th>สำหรับอาการที่เอาต์พุตสั่นรุนแรงขณะที่อุณหภูมิแทบไม่ขยับ ให้อ่านคาบของการสั่น \( T_n \) จากกราฟ แล้วคำนวณ \( 2\pi T_d/T_n \) ตาม §7.5.1 จากค่า \( T_d \) ที่ให้มา ตอบว่าอัตราขยายที่ได้สอดคล้องกับความสูงของการสั่นบนกราฟหรือไม่ และถ้าตัวควบคุมตั้ง \( N = 10 \) อยู่แล้ว ตัวเลขใดคือเพดานที่ใช้จริง</span>
+              <span data-lang-en>For the trace whose output jitters violently while the temperature barely moves, read the jitter period \( T_n \) off the plot, then compute \( 2\pi T_d/T_n \) as in §7.5.1 from the \( T_d \) given. Say whether the resulting factor accounts for the jitter amplitude on the plot, and which figure is the real ceiling if the controller already has \( N = 10 \).</span>
+            </li>
+            <li>
+              <span data-lang-th>สำหรับอาการเดียวกันนั้น ให้จัดลำดับทางแก้สามทาง คือลด \( T_d \) ลด \( N \) และกรองที่ต้นเหตุด้วยการย้ายหัววัด พร้อมบอกว่าทางใดเสียความสามารถในการลดค่าพุ่งเกินไปด้วย และทางใดไม่เสีย</span>
+              <span data-lang-en>For that same symptom, rank the three remedies — reduce \( T_d \), reduce \( N \), and filter at source by resiting the probe — saying which of them also costs you the overshoot reduction the D term was bought for, and which does not.</span>
+            </li>
             <li><span data-lang-th>มีอย่างน้อยหนึ่งอาการที่แก้ด้วยการจูนไม่ได้เลย ให้ระบุว่าข้อใดและต้องแก้ที่อะไรแทน</span><span data-lang-en>At least one symptom cannot be tuned away at all; identify it and say what must change instead.</span></li>
           </ol>
 
@@ -824,6 +918,7 @@
           <ul class="checklist">
             <li><span data-lang-th>ตารางจับคู่ อาการ–สาเหตุ–พารามิเตอร์ที่ปรับ–ทิศทาง ครบทั้งห้าข้อ</span><span data-lang-en>A table of symptom, cause, parameter and direction for all five.</span></li>
             <li><span data-lang-th>คำอธิบายข้อที่แก้ด้วยการจูนไม่ได้ พร้อมข้อเสนอการแก้ไขเชิงโครงสร้าง</span><span data-lang-en>An explanation of the one that tuning cannot fix, with a structural remedy.</span></li>
+            <li><span data-lang-th>ตัวเลข \( T_n \), \( 2\pi T_d/T_n \) และเพดาน \( N \) ของอาการที่เอาต์พุตสั่น พร้อมลำดับทางแก้ที่เลือก</span><span data-lang-en>The \( T_n \), \( 2\pi T_d/T_n \) and \( N \) ceiling for the jittering trace, with the chosen order of remedies.</span></li>
           </ul>
         </div>
       </div>
@@ -840,7 +935,7 @@
         <li><span data-lang-th>ตัวควบคุมสัดส่วนล้วนทิ้งออฟเซตไว้เสมอ เพราะมันสร้างเอาต์พุตได้ก็ต่อเมื่อยังมีความคลาดเคลื่อน</span><span data-lang-en>A pure P controller always leaves an offset, since it produces output only while an error remains.</span></li>
         <li><span data-lang-th>เทอม I กำจัดออฟเซตโดยการสะสม ทำให้ลด \( K_p \) ลงเพื่อความเสถียรได้โดยไม่เสียความแม่นยำ</span><span data-lang-en>The I term removes offset by accumulating, letting \( K_p \) drop for stability without losing accuracy.</span></li>
         <li><span data-lang-th>วินด์อัปไม่ใช่ปัญหาการจูน แต่เป็นข้อบกพร่องเชิงโครงสร้างที่ต้องแก้ด้วยการหยุดสะสมเมื่อเอาต์พุตอิ่มตัว</span><span data-lang-en>Windup is not a tuning fault but a structural defect, cured by halting accumulation once the output saturates.</span></li>
-        <li><span data-lang-th>เทอม D ลดการพุ่งเกินแต่ขยายสัญญาณรบกวน โรงเรือนส่วนใหญ่จึงใช้เพียง PI</span><span data-lang-en>The D term cuts overshoot but amplifies noise, which is why most greenhouses run PI only.</span></li>
+        <li><span data-lang-th>เทอม D ลดการพุ่งเกินแต่ขยายสัญญาณรบกวน โรงเรือนส่วนใหญ่จึงใช้เพียง PI โดยขยายเป็น \( 2\pi T_d/T_n \) เท่า และถูกตัวกรองจำกัดไว้ที่ \( N \) ซึ่งในโรงเรือนเมล่อนคือ 75 เท่า หรือ 10 เท่าเมื่อกรองแล้ว</span><span data-lang-en>The D term cuts overshoot but amplifies noise by \( 2\pi T_d/T_n \), capped at \( N \) by the filter — 75 times, or 10 filtered, in the melon house, which is why most greenhouses run PI only.</span></li>
         <li><span data-lang-th>คำนวณอนุพันธ์จากค่าที่วัดได้แทนความคลาดเคลื่อน เพื่อไม่ให้เกิดเดริเวทีฟคิกเมื่อเปลี่ยนเป้าหมาย</span><span data-lang-en>Take the derivative of the measurement rather than the error, so a setpoint change causes no kick.</span></li>
         <li><span data-lang-th>รูปมาตรฐานกับรูปขนานให้ผลต่างกันเวลาจูน เพราะ \( K_p \) ในรูปมาตรฐานคูณทั้งสามเทอม</span><span data-lang-en>Standard and parallel forms tune differently, since \( K_p \) in the standard form scales all three terms.</span></li>
         <li><span data-lang-th>กฎ Ziegler–Nichols ให้จุดตั้งต้น ไม่ใช่คำตอบสุดท้าย และตั้งใจให้พุ่งเกินพอสมควร</span><span data-lang-en>The Ziegler–Nichols rules give a starting point, not a final answer, and intend a fair amount of overshoot.</span></li>
@@ -867,6 +962,10 @@
         <div class="deflist__item">
           <div class="deflist__term"><span data-lang-th>เดริเวทีฟคิก</span><span data-lang-en>Derivative kick</span></div>
           <div class="deflist__def"><span data-lang-th>การกระชากของเอาต์พุตเมื่อค่าเป้าหมายเปลี่ยนกะทันหัน แก้ด้วยสมการ (7.10)</span><span data-lang-en>The output lurch when the setpoint steps, cured by equation (7.10)</span></div>
+        </div>
+        <div class="deflist__item">
+          <div class="deflist__term"><span data-lang-th>ตัวหารของตัวกรองอนุพันธ์ \( N \)</span><span data-lang-en>Derivative filter divisor \( N \)</span></div>
+          <div class="deflist__def"><span data-lang-th>เพดานการขยายสัญญาณรบกวนของเทอม D เทียบกับเทอม P ใช้กันราว 8 ถึง 20 ถ้าไม่มีตัวกรองเลย อัตราขยายจะเป็น \( 2\pi T_d/T_n \) ซึ่งไม่มีขีดจำกัด</span><span data-lang-en>The ceiling on how much more noise the D term passes than the P term, usually 8 to 20. With no filter the factor is \( 2\pi T_d/T_n \), which has no ceiling</span></div>
         </div>
         <div class="deflist__item">
           <div class="deflist__term"><span data-lang-th>อัตราขยายวิกฤต \( K_u \)</span><span data-lang-en>Ultimate gain \( K_u \)</span></div>

@@ -127,6 +127,7 @@
         <li><span data-lang-th>อธิบายชนิดของล้อทั้งสี่แบบและตีนตะขาบ พร้อมบอกการเคลื่อนที่ที่แต่ละแบบยอมให้เกิดขึ้น</span><span data-lang-en>Describe the four wheel types and tracks, and the motion each one permits.</span></li>
         <li><span data-lang-th>คำนวณจลนศาสตร์ของการขับเคลื่อนเชิงผลต่างได้ทั้งสองทิศทาง และหาตำแหน่งจุดศูนย์กลางการหมุน</span><span data-lang-en>Compute differential-drive kinematics in both directions and locate the centre of rotation.</span></li>
         <li><span data-lang-th>คำนวณตำแหน่งจากการนับรอบล้อ และประมาณการสะสมของความคลาดเคลื่อนตามระยะทางที่วิ่ง</span><span data-lang-en>Compute a pose from wheel counts and estimate how the error accumulates with distance.</span></li>
+        <li><span data-lang-th>คำนวณความเท่ากันของล้อที่ความคลาดเคลื่อนที่งานยอมให้ได้เรียกร้อง และตัดสินจากตัวเลขว่าควรบังคับด้วยกลไกหรือซื้อเซนเซอร์</span><span data-lang-en>Compute the wheel matching a given tolerance demands, and decide from that number whether to constrain the motion or buy a sensor.</span></li>
         <li><span data-lang-th>อธิบายข้อจำกัดนอนโฮโลโนมิก และบอกว่ามันส่งผลต่อการวางแผนเส้นทางอย่างไร</span><span data-lang-en>Explain the nonholonomic constraint and what it does to path planning.</span></li>
         <li><span data-lang-th>เปรียบเทียบวิธีระบุตำแหน่งด้วย GNSS, RTK, IMU และการผสานข้อมูล พร้อมเลือกให้เหมาะกับงาน</span><span data-lang-en>Compare GNSS, RTK, IMU and sensor fusion, and choose one for a given task.</span></li>
         <li><span data-lang-th>วางแผนเส้นทางให้ครอบคลุมแปลง คำนวณจำนวนแนว ระยะทาง และเวลาที่ใช้ต่อไร่</span><span data-lang-en>Plan a coverage path for a field and compute the passes, the distance and the time per hectare.</span></li>
@@ -240,6 +241,92 @@
           <span data-lang-en>A greenhouse rail robot needs no GNSS, no IMU and no SLAM, because it can move only one way and counting wheel revolutions on a rail is very accurate. Before investing in an expensive localization system, always ask whether the task can be constrained mechanically instead. In a field of straight, permanent rows, a rail or simple row-following sensors often beat a satellite navigation system costing ten times as much.</span>
         </p>
       </div>
+
+      <h3><span data-lang-th>10.1.1 ลำดับในรูปที่ 10.1 เป็นตัวเลขได้ ก่อนจะเลือกเซนเซอร์ตัวใด</span><span data-lang-en>10.1.1 The order in Figure 10.1 is a number, before any sensor is chosen</span></h3>
+
+      <p>
+        <span data-lang-th>คำบรรยายรูปที่ 10.1 เรียงทั้งสี่แบบตาม “ความไม่แน่นอนของตำแหน่ง” และกรอบข้างบนเรียกการบังคับด้วยกลไกว่า “ถูกที่สุดเสมอ” ทั้งสองข้อความยังเป็นคำคุณศัพท์ สมการ (10.13) และ (10.14) ที่ §10.5.1 จะอธิบายทีหลัง ทำให้ทั้งสองข้อกลายเป็นตัวเลขที่เทียบกับความคลาดเคลื่อนที่งานยอมให้ได้ และควรเทียบตั้งแต่ตอนนี้ ก่อนที่จะมีการเลือกเซนเซอร์ตัวใด</span>
+        <span data-lang-en>Figure 10.1’s caption orders the four platforms by “how uncertain their position is”, and the callout above calls a mechanical constraint “always the cheapest fix”. Both statements are still adjectives. Equations (10.13) and (10.14), which §10.5.1 derives later, turn both of them into a figure that can be set against the error a job tolerates — and it is worth setting now, before any sensor has been chosen.</span>
+      </p>
+
+      <div class="math">$$ e_{\perp} \;\approx\; \frac{d\,d'\,\varepsilon}{b} \;=\; 4166.7\,\varepsilon\ \text{m},
+        \qquad b = 0.60\ \text{m},\quad d = d' = 50\ \text{m} $$</div>
+
+      <p>
+        <span data-lang-th>ค่า 4166.7 มาจากหุ่นยนต์กำจัดวัชพืชในตัวอย่างคำนวณ 10.2 ไม่ใช่ตัวเลขชุดใหม่ ใส่ \( \varepsilon = 0.5\% \) ลงไปจะได้ 20.8 m กลับมาพอดี อ่านย้อนทาง สมการเดียวกันนี้บอกว่าความคลาดเคลื่อนที่ยอมให้ได้ \( \text{tol} \) เรียกร้องความเท่ากันของล้อสองข้างระดับใด</span>
+        <span data-lang-en>The 4166.7 comes from the weeding robot of worked example 10.2 and from no new figure at all: put \( \varepsilon = 0.5\% \) into it and the example’s 20.8 m comes straight back. Read the other way, the same relation states what wheel matching a tolerance \( \text{tol} \) demands.</span>
+      </p>
+
+      <div class="math">$$ \varepsilon_{\max} \;=\; \frac{b\,\text{tol}}{d\,d'} $$</div>
+
+      <p>
+        <span data-lang-th>การกำจัดวัชพืชระหว่างแถวต้องการความคลาดเคลื่อนไม่เกิน ±0.10 m จึงเรียกร้อง \( \varepsilon \le 2.4 \times 10^{-5} \) หรือ 0.0024% ซึ่งเข้มกว่าครึ่งเปอร์เซ็นต์ที่ยาอ่อนเพียงเส้นเดียวทำให้เกิดถึง 208 เท่า เครื่องปลูกกล้าที่ต้องการ ±0.02 m ต้องการ 0.00048% และ ±5 mm ต้องการ 0.00012% ไม่มีล้อเส้นใดถูกผลิต เติมลม หรือสึกหรอมมาให้ได้ตัวเลขเหล่านี้เลย การนับรอบล้อลำพังจึงไม่ได้ “แม่นน้อยกว่า” แต่ผิดอยู่คนละระดับชั้น</span>
+        <span data-lang-en>Inter-row weeding to ±0.10 m needs \( \varepsilon \le 2.4 \times 10^{-5} \), that is 0.0024%, which is 208 times tighter than the half percent that one slightly soft tyre produces. A transplanter wanting ±0.02 m needs 0.00048%, and ±5 mm needs 0.00012%. No wheel is manufactured, inflated or worn to any of those figures, so odometry alone is not merely “less accurate”: it is out by a whole order of magnitude that no amount of care can close.</span>
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th><span data-lang-th>วิธีระบุตำแหน่ง</span><span data-lang-en>Way of knowing the position</span></th>
+              <th><span data-lang-th>ความคลาดเคลื่อนด้านข้างใน 50 m + 50 m เดียวกัน</span><span data-lang-en>Cross-track error over the same 50 m + 50 m</span></th>
+              <th><span data-lang-th>กี่เท่าของค่าที่ยอมให้ ±0.10 m</span><span data-lang-en>Times the ±0.10 m tolerance</span></th>
+              <th><span data-lang-th>ผล</span><span data-lang-en>Verdict</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span data-lang-th>นับรอบล้อ ยาอ่อนหนึ่งเส้น \( \varepsilon = 0.5\% \)</span><span data-lang-en>Odometry, one soft tyre, \( \varepsilon = 0.5\% \)</span></td>
+              <td>20.8 m</td>
+              <td>208&times;</td>
+              <td><span data-lang-th>ไม่ผ่าน</span><span data-lang-en>fails</span></td>
+            </tr>
+            <tr>
+              <td><span data-lang-th>นับรอบล้อ จับคู่ล้ออย่างดีที่สุด \( \varepsilon = 0.1\% \)</span><span data-lang-en>Odometry, wheels matched as well as they can be, \( \varepsilon = 0.1\% \)</span></td>
+              <td>4.17 m</td>
+              <td>42&times;</td>
+              <td><span data-lang-th>ไม่ผ่าน</span><span data-lang-en>fails</span></td>
+            </tr>
+            <tr>
+              <td><span data-lang-th>GNSS ทั่วไป (ตารางที่ 10.3)</span><span data-lang-en>Standalone GNSS (Table 10.3)</span></td>
+              <td>2&ndash;5 m</td>
+              <td>20&ndash;50&times;</td>
+              <td><span data-lang-th>ไม่ผ่าน</span><span data-lang-en>fails</span></td>
+            </tr>
+            <tr>
+              <td><span data-lang-th>SLAM ในแปลงที่มีแถวพืชให้อ้างอิง</span><span data-lang-en>SLAM in a crop with rows to latch onto</span></td>
+              <td>0.05&ndash;0.20 m</td>
+              <td>0.5&ndash;2&times;</td>
+              <td><span data-lang-th>คาบเส้น</span><span data-lang-en>marginal</span></td>
+            </tr>
+            <tr>
+              <td><span data-lang-th>GNSS แบบ RTK</span><span data-lang-en>RTK GNSS</span></td>
+              <td>0.02&ndash;0.05 m</td>
+              <td>0.2&ndash;0.5&times;</td>
+              <td><span data-lang-th>ผ่าน เหลือเผื่อ 2&ndash;5 เท่า</span><span data-lang-en>passes, 2&ndash;5× of margin</span></td>
+            </tr>
+            <tr>
+              <td><span data-lang-th>รถรางในโรงเรือน — ความตรงของรางตอนติดตั้ง</span><span data-lang-en>Greenhouse rail robot — the rail’s straightness as installed</span></td>
+              <td>&plusmn;0.005 m</td>
+              <td>0.05&times;</td>
+              <td><span data-lang-th>ผ่าน เหลือเผื่อ 20 เท่า</span><span data-lang-en>passes, 20× of margin</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        <span data-lang-th>แถวสุดท้ายคือสิ่งที่กรอบข้างบนหมายถึง รถรางไม่ได้วัดตำแหน่งได้แม่นกว่าใคร แต่มันตัดต้นตอทิ้ง ความไม่เท่ากันของล้อ \( \varepsilon \) ยังมีอยู่เหมือนเดิม แต่รางไม่ยอมให้รถหันเหได้ สมการ (10.13) จึงให้ \( \Delta\theta = 0 \) และสมการ (10.14) ให้ศูนย์ไม่ว่า \( \varepsilon \) จะเป็นเท่าใด เหลือไว้เพียงความตรงของรางตอนติดตั้ง ซึ่งจ่ายครั้งเดียวและไม่ไหลตามเวลา นี่คือความหมายเชิงตัวเลขของคำว่าถูกที่สุด ไม่ใช่ราคาของอุปกรณ์ แต่คือจำนวนบรรทัดในตารางที่ 10.3 ที่ไม่ต้องซื้อเลยสักบรรทัดเดียว</span>
+        <span data-lang-en>The last row is what the callout above actually means. A rail robot does not measure its position more accurately than anything else in the table; it removes the cause. The wheel mismatch \( \varepsilon \) is still there, but the rail permits no heading change, so equation (10.13) returns \( \Delta\theta = 0 \) and equation (10.14) returns zero whatever \( \varepsilon \) may be. What is left is the straightness of the rail as installed, paid for once and not drifting with time. That is the numerical meaning of “cheapest”: not the price of the hardware, but the number of rows in Table 10.3 that need not be bought at all.</span>
+      </p>
+
+      <div class="callout callout--warn">
+        <div class="callout__title"><i class="fa-solid fa-triangle-exclamation"></i> <span data-lang-th>ข้อจำกัดที่ช่วยเรา ก็จำกัดเราด้วย</span><span data-lang-en>A constraint that helps also confines</span></div>
+        <p class="mb-0">
+          <span data-lang-th>รถรางออกนอกรางไม่ได้ ตัวเลขในตารางข้างบนจึงใช้ได้เฉพาะงานที่อยู่ในกรอบของข้อจำกัดนั้นจริง ๆ โรงเรือนเมล่อนที่แถวอยู่ที่เดิมทุกฤดูเข้าข่าย แต่แปลงเปิดที่ไถใหม่และเปลี่ยนพืชทุกปีไม่เข้าข่าย สำหรับแปลงเปิด ทางออกไม่ใช่ล้อที่ดีกว่าเดิม แต่คือการดึงค่ากลับให้ถี่ขึ้น เพราะ \( e_{\perp} \) แปรตามผลคูณ \( d\,d' \) การได้ค่าอ้างอิงทุก 5 m แทนที่จะเป็นทุก 50 m จึงลด 20.8 m เหลือ 0.21 m คือดีขึ้นหนึ่งร้อยเท่าจากการย่นระยะลงสิบเท่า และทุก 2.5 m เหลือ 0.052 m นี่คือเหตุผลที่คอลัมน์อัตราการให้ค่าในตารางที่ 10.3 สำคัญไม่แพ้คอลัมน์ความแม่นยำ และเป็นที่มาของการผสานข้อมูลใน §10.5.2</span>
+          <span data-lang-en>A rail robot cannot leave its rail, so the figures above hold only for work that genuinely fits inside that constraint. A melon house whose rows stand in the same place every season fits; an open field ploughed afresh and replanted every year does not. There the way out is not a better wheel but a more frequent correction: since \( e_{\perp} \) goes as the product \( d\,d' \), a fix every 5 m instead of every 50 m cuts the 20.8 m to 0.21 m — a hundredfold gain bought with a tenfold shortening — and every 2.5 m leaves 0.052 m. This is why the update-rate column of Table 10.3 matters as much as the accuracy column, and it is where the fusion of §10.5.2 comes from.</span>
+        </p>
+      </div>
     </section>
 
     <!-- ---------------------------------------------------- 10.2 -------- -->
@@ -323,8 +410,8 @@
         </svg>
         <figcaption>
           <b><span data-lang-th>รูปที่ 10.2</span><span data-lang-en>Figure 10.2</span></b>
-          <span data-lang-th> ชนิดของล้อสี่แบบ เครื่องหมายกากบาทบนล้อมาตรฐานคือการเลื่อนด้านข้างที่ล้อไม่ยอมให้เกิดขึ้น ซึ่งเป็นที่มาของข้อจำกัดนอนโฮโลโนมิกในสมการ (10.8) ล้อรอบทิศทางยกข้อจำกัดนี้ออกไปด้วยลูกกลิ้งเฉียงที่กลิ้งตามขวางได้ แต่ลูกกลิ้งเล็ก ๆ เหล่านั้นจมลงในดินร่วนและติดเศษพืชทันที จึงแทบไม่พบในแปลงจริงเลย</span>
-          <span data-lang-en> The four wheel types. The cross on the standard wheel marks the sideways motion it refuses to allow, which is the origin of the nonholonomic constraint of equation (10.8). An omnidirectional wheel removes that constraint with angled rollers that run crosswise — but those small rollers sink into loose soil and clog with plant debris at once, so they are almost never seen in a real field.</span>
+          <span data-lang-th> ชนิดของล้อสี่แบบ เครื่องหมายกากบาทบนล้อมาตรฐานคือการเลื่อนด้านข้างที่ล้อไม่ยอมให้เกิดขึ้น ซึ่งเป็นที่มาของข้อจำกัดนอนโฮโลโนมิกในสมการ (10.11) ล้อรอบทิศทางยกข้อจำกัดนี้ออกไปด้วยลูกกลิ้งเฉียงที่กลิ้งตามขวางได้ แต่ลูกกลิ้งเล็ก ๆ เหล่านั้นจมลงในดินร่วนและติดเศษพืชทันที จึงแทบไม่พบในแปลงจริงเลย</span>
+          <span data-lang-en> The four wheel types. The cross on the standard wheel marks the sideways motion it refuses to allow, which is the origin of the nonholonomic constraint of equation (10.11). An omnidirectional wheel removes that constraint with angled rollers that run crosswise — but those small rollers sink into loose soil and clog with plant debris at once, so they are almost never seen in a real field.</span>
         </figcaption>
       </figure>
 
@@ -412,14 +499,14 @@
         </div>
         <div class="fig-key">
           <span><b>ICR</b> = <span data-lang-th>ICC ในบทนี้</span><span data-lang-en>the ICC of this chapter</span></span>
-          <span><b>φ</b> = \( 	heta \) <span data-lang-th>ทิศหัวรถ</span><span data-lang-en>heading</span></span>
+          <span><b>φ</b> = \( \theta \) <span data-lang-th>ทิศหัวรถ</span><span data-lang-en>heading</span></span>
           <span><b>V</b> = \( v \) <span data-lang-th>ความเร็วเดินหน้า</span><span data-lang-en>forward speed</span></span>
           <span><b>b</b>, <b>R</b>, <b>ω</b>, <b>v<sub>L</sub></b>, <b>v<sub>R</sub></b> <span data-lang-th>ใช้สัญลักษณ์เดียวกับสมการ (10.2) และ (10.3)</span><span data-lang-en>the same symbols as equations (10.2) and (10.3)</span></span>
         </div>
         <figcaption>
           <b><span data-lang-th>รูปที่ 10.3</span><span data-lang-en>Figure 10.3</span></b>
-          <span data-lang-th> รถขับเคลื่อนเชิงผลต่างมองจากด้านบนขณะเลี้ยว จุดศูนย์กลางการหมุนอยู่บนแนวแกนล้อที่ยืดออกไปเสมอ ล้อนอกวิ่งบนวงกลมที่ใหญ่กว่าจึงต้องเร็วกว่า และผลต่างของความเร็วสองข้างเป็นตัวกำหนดว่าจุดนั้นอยู่ไกลแค่ไหน เมื่อความเร็วเท่ากัน จุดนั้นจะอยู่ที่อนันต์ ซึ่งก็คือการวิ่งตรง และเมื่อความเร็วตรงข้ามกันพอดี มันจะอยู่กลางตัวรถ คือการหมุนอยู่กับที่ ภาพนี้แสดงเฟรมโลก \( O	ext{-}XY \) และท่าของรถ \( (x, y, arphi) \) ไว้ด้วย ซึ่งเป็นสิ่งที่สมการ (10.8) และ (10.9) ใช้โดยตรง</span>
-          <span data-lang-en> A differential-drive robot seen from above while turning. The ICR — the instantaneous centre, which this course calls the ICC — always lies on the extended wheel axis. The outer wheel runs on the larger circle and so must turn faster, and the difference between the two speeds sets how far away that centre sits. With equal speeds it goes to infinity, which is driving straight; with exactly opposite speeds it sits at the centre of the vehicle, which is turning on the spot. The figure also carries the world frame \( O	ext{-}XY \) and the pose \( (x, y, arphi) \) that equations (10.8) and (10.9) work in.</span>
+          <span data-lang-th> รถขับเคลื่อนเชิงผลต่างมองจากด้านบนขณะเลี้ยว จุดศูนย์กลางการหมุนอยู่บนแนวแกนล้อที่ยืดออกไปเสมอ ล้อนอกวิ่งบนวงกลมที่ใหญ่กว่าจึงต้องเร็วกว่า และผลต่างของความเร็วสองข้างเป็นตัวกำหนดว่าจุดนั้นอยู่ไกลแค่ไหน เมื่อความเร็วเท่ากัน จุดนั้นจะอยู่ที่อนันต์ ซึ่งก็คือการวิ่งตรง และเมื่อความเร็วตรงข้ามกันพอดี มันจะอยู่กลางตัวรถ คือการหมุนอยู่กับที่ ภาพนี้แสดงเฟรมโลก \( O\text{-}XY \) และท่าของรถ \( (x, y, \varphi) \) ไว้ด้วย ซึ่งเป็นสิ่งที่สมการ (10.8) และ (10.9) ใช้โดยตรง</span>
+          <span data-lang-en> A differential-drive robot seen from above while turning. The ICR — the instantaneous centre, which this course calls the ICC — always lies on the extended wheel axis. The outer wheel runs on the larger circle and so must turn faster, and the difference between the two speeds sets how far away that centre sits. With equal speeds it goes to infinity, which is driving straight; with exactly opposite speeds it sits at the centre of the vehicle, which is turning on the spot. The figure also carries the world frame \( O\text{-}XY \) and the pose \( (x, y, \varphi) \) that equations (10.8) and (10.9) work in.</span>
           <small class="fig-credit">
             <span data-lang-th>ภาพ: Mr.Doctor.No, “Differential Drive Kinematics of a Wheeled Mobile Robot.svg”, วิกิมีเดียคอมมอนส์ — สัญญาอนุญาต CC BY-SA 4.0 ใช้โดยไม่ดัดแปลง</span>
             <span data-lang-en>Image: Mr.Doctor.No, “Differential Drive Kinematics of a Wheeled Mobile Robot.svg”, Wikimedia Commons — licensed CC BY-SA 4.0, used unmodified</span>
@@ -507,12 +594,12 @@
       </div>
 
       <p>
-        <span data-lang-th>ความเร็วล้อแต่ละข้างได้มาจากจำนวนพัลส์ \( n \) ที่นับได้ในคาบนั้น โดยที่ \( N \) คือจำนวนนับต่อรอบของตัวเข้ารหัสและ \( g \) คืออัตราทดเกียร์ ซึ่งเป็นสมการเดียวกับ (8.8) ในบทที่ 8 เพียงแต่อ่านกลับทาง</span>
-        <span data-lang-en>Each wheel speed comes from the pulse count \( n \) in that interval, where \( N \) is the encoder&rsquo;s counts per revolution and \( g \) the gear ratio — the same relation as equation (8.8), simply read the other way.</span>
+        <span data-lang-th>ความเร็วล้อแต่ละข้างได้มาจากจำนวนพัลส์ \( n \) ที่นับได้ในคาบนั้น โดยที่ \( N_{\text{enc}} \) คือจำนวนนับต่อรอบของตัวเข้ารหัสและ \( N \) คืออัตราทดเกียร์ ซึ่งเป็นสมการเดียวกับ (8.8) ในบทที่ 8 และใช้ตัวอักษรชุดเดียวกัน เพียงแต่อ่านกลับทาง</span>
+        <span data-lang-en>Each wheel speed comes from the pulse count \( n \) in that interval, where \( N_{\text{enc}} \) is the encoder&rsquo;s counts per revolution and \( N \) the gear ratio — the same relation as equation (8.8), written with the same letters, simply read the other way.</span>
       </p>
 
       <div class="eq">
-        <div class="eq__body">$$ \Delta s \;=\; \frac{2\pi r\, n}{N g}, \qquad v \;=\; \frac{\Delta s}{\Delta t} $$</div>
+        <div class="eq__body">$$ \Delta s \;=\; \frac{2\pi r\, n}{N_{\text{enc}}\, N}, \qquad v \;=\; \frac{\Delta s}{\Delta t} $$</div>
         <div class="eq__num">(10.10)</div>
       </div>
 
@@ -906,6 +993,14 @@
         <div class="eq__num">(10.17)</div>
       </div>
 
+      <div class="callout callout--warn">
+        <div class="callout__title"><i class="fa-solid fa-triangle-exclamation"></i> <span data-lang-th>ตัวอักษรใน (10.17) และ (10.18) ถูกใช้ไปแล้วในบทนี้</span><span data-lang-en>Letters in equations (10.17) and (10.18) are already in use in this chapter</span></div>
+        <p class="mb-0">
+          <span data-lang-th>สัญลักษณ์ชุดนี้มาจากบทความต้นฉบับของ A* โดย Hart, Nilsson และ Raphael ในปี 1968 และทั้งวงการใช้อย่างนั้นมาตลอด บทนี้จึงเรียกชื่อการชนกันไว้แทนที่จะเปลี่ยนสัญลักษณ์ \( n \) ใน (10.17) คือโหนดในกริด ไม่ใช่จำนวนพัลส์ของ (10.10) ส่วน \( O \) ใน (10.18) คือสัดส่วนการซ้อนทับ ไม่ใช่จุดกำเนิดของเฟรมโลก \( O\text{-}XY \) ในรูปที่ 10.3 กฎอ่านมีสองข้อ ตัวอักษรที่มีวงเล็บ \( (n) \) ต่อท้ายคือฟังก์ชันบนกราฟ และ \( O \) ที่ตามด้วยขีดและชื่อแกนคือเฟรมพิกัด นอกนั้นเป็นปริมาณของตัวรถ ด้วยเหตุผลเดียวกัน สมการ (10.10) จึงเขียนอัตราทดเกียร์เป็น \( N \) อย่างบทที่ 8 ไม่ใช่ \( g \) เพราะ \( g \) ถูกจองไว้ให้ \( g(n) \) ไปแล้ว เมื่อสัญลักษณ์ตัวหนึ่งเป็นมาตรฐานของวงการ อีกตัวคือตัวที่ต้องขยับ</span>
+          <span data-lang-en>This notation comes from the original A* paper of Hart, Nilsson and Raphael in 1968 and the whole field has used it ever since, so this chapter names the collisions instead of changing the letters. The \( n \) of equation (10.17) is a node in the grid, not the pulse count of equation (10.10); the \( O \) of equation (10.18) is an overlap fraction, not the origin of the world frame \( O\text{-}XY \) in Figure 10.3. Two rules of form settle both: a letter carrying a bracketed \( (n) \) is a function on the graph, and an \( O \) followed by a dash and axis names is a coordinate frame, while everything else is a quantity belonging to the vehicle. For the same reason equation (10.10) writes the gear ratio as \( N \), as Chapter 8 does, rather than as \( g \): \( g \) is already spoken for by \( g(n) \). When one of two symbols is a field’s standard, the other one is what has to move.</span>
+        </p>
+      </div>
+
       <h3><span data-lang-th>10.6.1 การวางแผนให้ครอบคลุมแปลง</span><span data-lang-en>10.6.1 Planning to cover a field</span></h3>
 
       <p>
@@ -919,7 +1014,7 @@
       </p>
 
       <div class="eq">
-        <div class="eq__body">$$ w_{\text{eff}} \;=\; w\,(1 - O), \qquad N \;=\; \left\lceil \frac{W}{w_{\text{eff}}} \right\rceil $$</div>
+        <div class="eq__body">$$ w_{\text{eff}} \;=\; w\,(1 - O), \qquad N_{\text{pass}} \;=\; \left\lceil \frac{W}{w_{\text{eff}}} \right\rceil $$</div>
         <div class="eq__num">(10.18)</div>
       </div>
 
@@ -934,8 +1029,8 @@
       </div>
 
       <div class="eq">
-        <div class="eq__body">$$ D_{\text{total}} \;=\; N\,L_{\text{pass}} + (N-1)\,\ell_{\text{turn}}, \qquad
-                               T \;=\; \frac{N\,L_{\text{pass}}}{v} + (N-1)\,t_{\text{turn}} $$</div>
+        <div class="eq__body">$$ D_{\text{total}} \;=\; N_{\text{pass}}\,L_{\text{pass}} + (N_{\text{pass}}-1)\,\ell_{\text{turn}}, \qquad
+                               T \;=\; \frac{N_{\text{pass}}\,L_{\text{pass}}}{v} + (N_{\text{pass}}-1)\,t_{\text{turn}} $$</div>
         <div class="eq__num">(10.20)</div>
       </div>
 
@@ -1005,7 +1100,7 @@
           <span data-lang-en>A field is \( L = 200 \) m by \( W = 120 \) m, the boom is \( w = 3.0 \) m wide with a 10% overlap, the vehicle runs at 1.5 m/s, each turn takes 25 s and the minimum turning radius is 2.5 m. Find the number of passes, the total distance, the time and the work rate per hour.</span>
         </p>
         <div class="eq">
-          <div class="eq__body">$$ w_{\text{eff}} = 3.0(1 - 0.10) = 2.7\ \text{m}, \qquad N = \left\lceil \frac{120}{2.7} \right\rceil = \lceil 44.4 \rceil = 45 $$</div>
+          <div class="eq__body">$$ w_{\text{eff}} = 3.0(1 - 0.10) = 2.7\ \text{m}, \qquad N_{\text{pass}} = \left\lceil \frac{120}{2.7} \right\rceil = \lceil 44.4 \rceil = 45 $$</div>
           <div class="eq__num">(10.21)</div>
         </div>
         <div class="eq">
@@ -1203,7 +1298,8 @@
             <li><span data-lang-th>คำนวณสัดส่วนเวลาที่เสียไปกับการกลับรถของแต่ละแบบ แล้วอธิบายว่าทำไมตัวเลขนี้จึงต่างกันมาก</span><span data-lang-en>Compute the fraction of time each plan loses to turning, and explain why the two differ so much.</span></li>
             <li><span data-lang-th>คำนวณปริมาณสารที่ใช้เกินจากการซ้อนทับ ทั้งที่ 10% และถ้าลดลงเหลือ 3% คิดเป็นกี่เปอร์เซ็นต์ของทั้งแปลง</span><span data-lang-en>Compute the chemical used in excess from the overlap, at 10% and if it were cut to 3%, as a percentage of the whole field.</span></li>
             <li><span data-lang-th>จากการซ้อมทับ 3% ที่ต้องการ ให้ย้อนกลับไปหาว่าระบบระบุตำแหน่งต้องแม่นยำกี่เซนติเมตร แล้วเลือกแหล่งข้อมูลจากตารางที่ 10.3 พร้อมเหตุผล</span><span data-lang-en>From the 3% overlap wanted, work backwards to the positioning accuracy in centimetres that implies, and choose a source from Table 10.3 with your reasons.</span></li>
-            <li><span data-lang-th>วาดเส้นทางรอบเสาไฟฟ้า และระบุว่าพื้นที่ใดที่รถเข้าไม่ถึงและต้องจัดการด้วยวิธีอื่น</span><span data-lang-en>Sketch the route around the pole and identify the ground the vehicle cannot reach, which must be handled another way.</span></li>
+            <li><span data-lang-th>จากความแม่นยำที่ได้ในข้อก่อน ให้สมมติว่ารถพ่นสารมีระยะระหว่างล้อซ้ายขวา \( b = 2.0 \) m และรัศมีล้อต่างกัน \( \varepsilon = 0.5\% \) ตามตัวอย่างคำนวณ 10.2 แล้วใช้ §10.1.1 หาว่าระหว่างการได้ค่าอ้างอิงสองครั้งต้องห่างกันได้ไม่เกินกี่เมตร แล้วแปลงเป็นกี่วินาทีที่ความเร็ว 1.8 m/s แล้วเทียบกับคอลัมน์อัตราการให้ค่าในตารางที่ 10.3</span><span data-lang-en>Assume the sprayer has a 2.0 m track \( b \) between its wheels and the 0.5% radius mismatch of worked example 10.2, then use §10.1.1 to find how far apart two fixes may be and still hold the lateral error inside your answer to the previous step. Turn that into a time at 1.8 m/s and compare it with the update-rate column of Table 10.3.</span></li>
+          <li><span data-lang-th>วาดเส้นทางรอบเสาไฟฟ้า และระบุว่าพื้นที่ใดที่รถเข้าไม่ถึงและต้องจัดการด้วยวิธีอื่น</span><span data-lang-en>Sketch the route around the pole and identify the ground the vehicle cannot reach, which must be handled another way.</span></li>
           </ol>
 
           <div class="callout callout--info" style="margin-bottom:1rem">
@@ -1219,6 +1315,7 @@
             <li><span data-lang-th>ตารางเปรียบเทียบแผนทั้งสองแบบ ครบทั้งจำนวนแนว ระยะทาง เวลา และสัดส่วนเวลากลับรถ</span><span data-lang-en>A table comparing both plans: passes, distance, time and the fraction lost to turning.</span></li>
             <li><span data-lang-th>ภาพวาดมาตราส่วนของแผนที่เลือก พร้อมเส้นทางรอบเสาไฟฟ้าและพื้นที่ที่เข้าไม่ถึง</span><span data-lang-en>A scale drawing of the chosen plan, with the route around the pole and the unreachable ground.</span></li>
             <li><span data-lang-th>ข้อกำหนดความแม่นยำของระบบนำทางเป็นเซนติเมตร พร้อมแหล่งข้อมูลที่เลือกและเหตุผล</span><span data-lang-en>A navigation accuracy requirement in centimetres, with the source chosen and why.</span></li>
+            <li><span data-lang-th>ระยะห่างสูงสุดระหว่างการได้ค่าอ้างอิงสองครั้ง เป็นเมตรและเป็นวินาที พร้อมระบุว่าความแม่นยำหรืออัตราการให้ค่าเป็นข้อจำกัดที่แท้จริง</span><span data-lang-en>The longest allowable gap between fixes, in metres and in seconds, stating which of accuracy or update rate is the binding constraint.</span></li>
           </ul>
         </div>
       </div>
@@ -1231,13 +1328,14 @@
 
       <ul>
         <li><span data-lang-th>ความต่างสำคัญระหว่างแขนกลกับหุ่นยนต์เคลื่อนที่ไม่ใช่กลไก แต่คือหุ่นยนต์เคลื่อนที่ไม่รู้ตำแหน่งของตัวเองแน่นอน</span><span data-lang-en>What separates a mobile robot from an arm is not mechanics but that it never knows its own position for certain.</span></li>
-        <li><span data-lang-th>การบังคับการเคลื่อนที่ด้วยกลไก เช่น ราง เป็นวิธีแก้ปัญหาการระบุตำแหน่งที่ถูกที่สุดเสมอ ควรพิจารณาก่อนเลือกเซนเซอร์ราคาแพง</span><span data-lang-en>Constraining the motion mechanically, with a rail for instance, is always the cheapest answer to localization, and deserves consideration before any expensive sensor.</span></li>
+        <li><span data-lang-th>การบังคับการเคลื่อนที่ด้วยกลไก เช่น ราง เป็นวิธีแก้ปัญหาการระบุตำแหน่งที่ถูกที่สุดเสมอ ควรพิจารณาก่อนเลือกเซนเซอร์ราคาแพง โดย §10.1.1 บอกว่าถูกกว่ากี่เท่า</span><span data-lang-en>Constraining the motion mechanically, with a rail for instance, is always the cheapest answer to localization, and deserves consideration before any expensive sensor — §10.1.1 puts a figure on how much cheaper.</span></li>
         <li><span data-lang-th>ล้อมาตรฐานห้ามการเลื่อนด้านข้าง ซึ่งเป็นที่มาของข้อจำกัดนอนโฮโลโนมิกในสมการ (10.11)</span><span data-lang-en>A standard wheel forbids sideways motion, and that is the origin of the nonholonomic constraint of equation (10.11).</span></li>
         <li><span data-lang-th>การขับเคลื่อนเชิงผลต่างเลี้ยวได้โดยไม่มีกลไกเลี้ยวเลย ความเร็วล้อสองค่ากำหนดทั้ง \( v \), \( \omega \) และตำแหน่งของ ICC พร้อมกัน</span><span data-lang-en>A differential drive turns with no steering mechanism at all: two wheel speeds fix \( v \), \( \omega \) and the ICC together.</span></li>
         <li><span data-lang-th>สมการจลนศาสตร์ทั้งหมดในบทนี้ไม่มีมวลและแรงเสียดทาน จึงใช้ได้ก็ต่อเมื่อล้อไม่ลื่นไถลเท่านั้น</span><span data-lang-en>Every kinematic equation here contains no mass and no friction, so it holds only while the wheels do not slip.</span></li>
         <li><span data-lang-th>ความลื่นไถลเป็นค่าบวกเสมอ ไม่ใช่สัญญาณรบกวนสุ่ม ความคลาดเคลื่อนจึงสะสมไปทางเดียวและไม่มีวันหักล้างกัน</span><span data-lang-en>Slip is always positive rather than random noise, so its error accumulates in one direction and never cancels.</span></li>
         <li><span data-lang-th>ความคลาดเคลื่อนของทิศทางร้ายแรงกว่าของระยะทางมาก เพราะมันถูกคูณด้วยทุกเมตรที่วิ่งต่อไปตามสมการ (10.14)</span><span data-lang-en>A heading error is far worse than a distance error, because it is multiplied by every further metre driven — equation (10.14).</span></li>
         <li><span data-lang-th>รัศมีล้อที่ต่างกันเพียง 0.5% ทำให้รถออกนอกเส้นทางยี่สิบเมตรในระยะร้อยเมตร การนับรอบล้อลำพังจึงใช้ในแปลงไม่ได้</span><span data-lang-en>Half a percent of difference between wheel radii takes a vehicle twenty metres off course in a hundred, so odometry alone is unusable in a field.</span></li>
+        <li><span data-lang-th>ความคลาดเคลื่อนด้านข้างแปรตามผลคูณของระยะสองช่วง การแก้ค่าให้ถี่ขึ้นสิบเท่าจึงลดความคลาดเคลื่อนได้ร้อยเท่า อัตราการให้ค่าจึงสำคัญไม่แพ้ความแม่นยำ</span><span data-lang-en>Cross-track error goes as the product of the two distances, so correcting ten times as often cuts it a hundredfold: the update rate matters as much as the accuracy.</span></li>
         <li><span data-lang-th>การผสานข้อมูลใช้เซนเซอร์ที่เร็วแต่ไหลร่วมกับเซนเซอร์ที่ช้าแต่ไม่ไหล ซึ่งเป็นแนวคิดเดียวกับเทอม P และ I ในบทที่ 7</span><span data-lang-en>Fusion pairs a fast sensor that drifts with a slow one that does not — the same idea as the P and I terms of Chapter 7.</span></li>
         <li><span data-lang-th>งานเกษตรต้องการเส้นทางที่ครอบคลุมทุกตารางเมตร ไม่ใช่เส้นทางที่สั้นที่สุด จึงเป็นปัญหาคนละประเภทกับการหาเส้นทาง</span><span data-lang-en>Agricultural work needs a route covering every square metre rather than the shortest one, which is a different problem from path finding.</span></li>
         <li><span data-lang-th>รัศมีวงเลี้ยวต่ำสุดกำหนดความกว้างหัวแปลง ซึ่งกำหนดความยาวแนวทำงาน ซึ่งกำหนดสัดส่วนเวลาที่เสียไปกับการกลับรถ</span><span data-lang-en>The minimum turning radius sets the headland width, which sets the pass length, which sets the fraction of time lost to turning.</span></li>
@@ -1265,6 +1363,10 @@
         <div class="deflist__item">
           <div class="deflist__term"><span data-lang-th>อัตราการลื่นไถล</span><span data-lang-en>Slip ratio</span></div>
           <div class="deflist__def"><span data-lang-th>ส่วนต่างระหว่างระยะที่ล้อหมุนไปกับระยะที่เดินทางได้จริง มีค่าเป็นบวกเสมอตามสมการ (10.1)</span><span data-lang-en>The shortfall between what the wheel turned and what the ground gave, always positive — equation (10.1)</span></div>
+        </div>
+        <div class="deflist__item">
+          <div class="deflist__term"><span data-lang-th>ความคลาดเคลื่อนด้านข้าง \( e_{\perp} \)</span><span data-lang-en>Cross-track error \( e_{\perp} \)</span></div>
+          <div class="deflist__def"><span data-lang-th>ระยะที่รถออกจากแนวที่ตั้งใจจะไป วัดตั้งฉากกับแนวนั้น เป็นปริมาณที่ความคลาดเคลื่อนที่งานยอมให้ได้พูดถึงจริง ๆ ตามสมการ (10.14)</span><span data-lang-en>The sideways distance from the line the vehicle meant to follow, measured perpendicular to it — the quantity a positioning tolerance is really about, from equation (10.14)</span></div>
         </div>
         <div class="deflist__item">
           <div class="deflist__term">RTK</div>
@@ -1300,6 +1402,7 @@
         <li>Thrun, S., Burgard, W., &amp; Fox, D. (2005). <em>Probabilistic Robotics</em>. MIT Press. <span data-lang-th>— ตำราอ้างอิงเรื่องตัวกรองคาลมาน การผสานข้อมูล และ SLAM</span><span data-lang-en>— the reference work on Kalman filtering, sensor fusion and SLAM.</span></li>
         <li>Dudek, G., &amp; Jenkin, M. (2010). <em>Computational Principles of Mobile Robotics</em> (2nd ed.). Cambridge University Press.</li>
         <li>LaValle, S. M. (2006). <em>Planning Algorithms</em>. Cambridge University Press. <span data-lang-th>— การวางแผนเส้นทางภายใต้ข้อจำกัดนอนโฮโลโนมิกในหัวข้อ 10.4</span><span data-lang-en>— planning under the nonholonomic constraints of §10.4.</span></li>
+        <li>Hart, P. E., Nilsson, N. J., &amp; Raphael, B. (1968). A formal basis for the heuristic determination of minimum cost paths. <em>IEEE Transactions on Systems Science and Cybernetics, 4</em>(2), 100–107. <span data-lang-th>— บทความต้นฉบับของ A* และของสัญลักษณ์ \( f(n) = g(n) + h(n) \) ในสมการ (10.17)</span><span data-lang-en>— the original A* paper, and the source of the \( f(n) = g(n) + h(n) \) notation of equation (10.17).</span></li>
         <li>Choset, H. (2001). Coverage for robotics: A survey of recent results. <em>Annals of Mathematics and Artificial Intelligence, 31</em>(1–4), 113–126.</li>
         <li>Oksanen, T., &amp; Visala, A. (2009). Coverage path planning algorithms for agricultural field machines. <em>Journal of Field Robotics, 26</em>(8), 651–668. <span data-lang-th>— ขยายหัวข้อ 10.6 ไปสู่แปลงที่ไม่ได้เป็นสี่เหลี่ยม</span><span data-lang-en>— extends §10.6 to fields that are not rectangular.</span></li>
         <li>Bechar, A., &amp; Vigneault, C. (2016). Agricultural robots for field operations: Concepts and components. <em>Biosystems Engineering, 149</em>, 94–111.</li>

@@ -109,8 +109,8 @@ AMRQuiz.mount('ch06-pre', {
       options: [
         { th: 'แกนที่มี \\( \\zeta = 0.3 \\) เพราะพุ่งถึงเป้าหมายครั้งแรกได้เร็วกว่าอย่างเห็นได้ชัด', en: 'The \\( \\zeta = 0.3 \\) axis, since it reaches the target first by a clear margin' },
         { th: 'แกนที่มี \\( \\zeta = 0.7 \\) เพราะเวลาเข้าที่แปรผกผันกับ \\( \\zeta \\) และแทบไม่แกว่งเลย', en: 'The \\( \\zeta = 0.7 \\) axis, since settling time varies inversely with \\( \\zeta \\) and it barely rings' },
-        { th: 'ทั้งสองแกนเท่ากัน เพราะเวลาเข้าที่ถูกกำหนดโดย \\( \\omega_n \\) เพียงตัวเดียวเท่านั้น', en: 'Both equally, since settling time is governed by \\( \\omega_n \\) alone' },
-        { th: 'ตอบไม่ได้ เพราะต้องทราบอัตราขยายของตัวควบคุมทั้งสองแกนประกอบด้วยเสมอ', en: 'Unanswerable without also knowing each axis&rsquo;s controller gain' }
+        { th: 'ทั้งสองแกนเท่ากัน เพราะ \\( \\omega_n \\) เป็นตัวกำหนดเวลาเข้าที่ ส่วน \\( \\zeta \\) กำหนดเพียงขนาดการพุ่งเกิน', en: 'Both equally, since \\( \\omega_n \\) sets the settling time while \\( \\zeta \\) only sets the overshoot' },
+        { th: 'ตอบไม่ได้ เพราะ \\( \\zeta \\) กับ \\( \\omega_n \\) อธิบายเฉพาะตัวกลไก ยังต้องทราบอัตราขยายของตัวควบคุมอีก', en: 'Unanswerable: \\( \\zeta \\) and \\( \\omega_n \\) describe the mechanism, not the controller gains that go with it' }
       ],
       answer: 1,
       explain: {
@@ -142,9 +142,9 @@ AMRQuiz.mount('ch06-pre', {
       },
       options: [
         { th: 'ระบบที่สองควบคุมยากกว่ามาก เพราะตัวควบคุมต้องสั่งงานโดยยังไม่เห็นผลของคำสั่งก่อนหน้า', en: 'The second is far harder to control, the controller acting before it can see its last command' },
-        { th: 'ระบบที่สองควบคุมง่ายกว่า เพราะความหน่วงที่ยาวช่วยกรองสัญญาณรบกวนออกไปได้มากกว่า', en: 'The second is easier, its long delay filtering out more of the noise' },
-        { th: 'ทั้งสองระบบควบคุมยากเท่ากัน เพราะค่าคงที่เวลาซึ่งเท่ากันเป็นตัวกำหนดความยากทั้งหมด', en: 'Both are equally hard, the identical time constants governing the difficulty entirely' },
-        { th: 'ระบบแรกควบคุมยากกว่า เพราะตอบสนองเร็วจนตัวควบคุมตามการเปลี่ยนแปลงไม่ทัน', en: 'The first is harder, responding so fast that the controller cannot keep up' }
+        { th: 'ระบบที่สองควบคุมง่ายกว่า เพราะความหน่วงที่ยาวช่วยกรองสัญญาณรบกวนที่ตัวควบคุมจะไล่ตาม', en: 'The second is easier, its long delay filtering out noise the controller would chase' },
+        { th: 'ทั้งสองระบบควบคุมยากเท่ากัน เพราะค่าคงที่เวลาซึ่งเท่ากันเป็นตัวกำหนดความยากทั้งหมด', en: 'Both are equally hard, since the time constants are identical and they govern the difficulty' },
+        { th: 'ระบบแรกควบคุมยากกว่า เพราะตอบสนองเร็วจนไม่เหลือเวลาให้นิ่งระหว่างคำสั่งแต่ละครั้ง', en: 'The first is harder, its fast response leaving no time to settle between commands' }
       ],
       answer: 0,
       explain: {
@@ -221,10 +221,10 @@ AMRQuiz.mount('ch06-post', {
         en: 'A robot axis has \\( \\zeta = 0.4 \\) and \\( \\omega_n = 5 \\) rad/s. What is its approximate settling time?'
       },
       options: [
-        { th: 'ประมาณ 0.8 วินาที จากการหารสี่ด้วยความถี่ธรรมชาติโดยไม่คิดอัตราส่วนการหน่วง', en: 'About 0.8 s, dividing four by the natural frequency alone' },
+        { th: 'ประมาณ 0.8 วินาที จากการหารสี่ด้วยความถี่ธรรมชาติโดยไม่คิดอัตราส่วนการหน่วง', en: 'About 0.8 s, dividing four by the natural frequency and ignoring the damping ratio' },
         { th: 'ประมาณ 2.0 วินาที จากการหารสี่ด้วยผลคูณของอัตราส่วนการหน่วงกับความถี่ธรรมชาติ', en: 'About 2.0 s, dividing four by the product of damping ratio and natural frequency' },
         { th: 'ประมาณ 1.6 วินาที จากการคูณอัตราส่วนการหน่วงเข้ากับความถี่ธรรมชาติโดยตรง', en: 'About 1.6 s, from multiplying the damping ratio by the natural frequency' },
-        { th: 'ประมาณ 5.0 วินาที จากการหารความถี่ธรรมชาติด้วยอัตราส่วนการหน่วงที่กำหนดให้', en: 'About 5.0 s, dividing the natural frequency by the damping ratio' }
+        { th: 'ประมาณ 5.0 วินาที จากการหารความถี่ธรรมชาติด้วยอัตราส่วนการหน่วงที่กำหนดให้', en: 'About 5.0 s, from dividing the natural frequency by the damping ratio given' }
       ],
       answer: 1,
       explain: {
@@ -289,7 +289,7 @@ AMRQuiz.mount('ch06-post', {
         en: 'Repeating a step test on the thermal chamber with the fan left running should show what?'
       },
       options: [
-        { th: '\\( K \\) ลดลงแต่ \\( \\tau \\) เพิ่มขึ้น เพราะการสูญเสียความร้อนที่มากขึ้นทำให้ระบบตอบสนองช้าลง', en: '\\( K \\) falls but \\( \\tau \\) rises, the greater heat loss slowing the response' },
+        { th: '\\( K \\) ลดลงแต่ \\( \\tau \\) เพิ่มขึ้น เพราะการสูญเสียความร้อนที่มากขึ้นทำให้ระบบตอบสนองช้าลง', en: '\\( K \\) falls but \\( \\tau \\) rises, the greater heat loss making the system respond more slowly' },
         { th: '\\( K \\) คงเดิมแต่ \\( \\tau \\) ลดลง เพราะพัดลมไม่ได้เปลี่ยนอุณหภูมิสุดท้ายที่ระบบไปถึง', en: '\\( K \\) is unchanged but \\( \\tau \\) falls, the fan not altering the final temperature' },
         { th: 'ทั้ง \\( K \\) และ \\( \\tau \\) เพิ่มขึ้น เพราะพัดลมช่วยกระจายความร้อนให้ทั่วถึงกล่องมากขึ้น', en: 'Both \\( K \\) and \\( \\tau \\) rise, the fan spreading heat more evenly through the box' },
         { th: 'ทั้ง \\( K \\) และ \\( \\tau \\) ลดลง เพราะพัดลมเพิ่มการสูญเสียความร้อนซึ่งก็คือเพิ่มค่า \\( UA \\)', en: 'Both \\( K \\) and \\( \\tau \\) fall, the fan raising heat loss, which is to say raising \\( UA \\)' }
@@ -307,9 +307,9 @@ AMRQuiz.mount('ch06-post', {
       },
       options: [
         { th: 'เพราะเซนเซอร์เป็นส่วนหนึ่งของเส้นทางที่สัญญาณวิ่งครบรอบ ซึ่งเป็นสิ่งที่กำหนดพฤติกรรมของวงรอบ', en: 'Because the sensor lies on the path a signal travels right round, which is what sets the loop&rsquo;s behaviour' },
-        { th: 'เพราะเซนเซอร์มีความหน่วงเวลาของตัวเองเสมอ จึงต้องนำมารวมไว้ในตัวส่วนตามนิยามของพีชคณิตบล็อก', en: 'Because a sensor always has its own delay, which block algebra requires in the denominator' },
-        { th: 'เพราะตัวส่วนแทนความคลาดเคลื่อนของการวัด ซึ่งมาจากเซนเซอร์เพียงองค์ประกอบเดียวเท่านั้น', en: 'Because the denominator represents measurement error, which comes from the sensor alone' },
-        { th: 'เพราะเซนเซอร์ต่อขนานกับกระบวนการ การต่อขนานจึงทำให้เกิดการบวกกันที่ตัวส่วนของสมการ', en: 'Because the sensor parallels the process, and parallel paths add in the denominator' }
+        { th: 'เพราะเซนเซอร์มีความหน่วงเวลาของตัวเองเสมอ กฎของพีชคณิตบล็อกจึงกำหนดให้นำไปรวมไว้ที่ตัวส่วน', en: 'Because a sensor always has a delay of its own, which the rules of block algebra put in the denominator' },
+        { th: 'เพราะตัวส่วนแทนความคลาดเคลื่อนของการวัด และเซนเซอร์เป็นองค์ประกอบเดียวในวงรอบที่ทำหน้าที่วัด', en: 'Because the denominator represents measurement error, and the sensor is the only part of the loop that measures' },
+        { th: 'เพราะเซนเซอร์ต่อขนานกับกระบวนการ และกฎการต่อขนานทำให้เกิดการบวกกันที่ตัวส่วนของสมการ', en: 'Because the sensor sits in parallel with the process, and parallel paths add in the denominator' }
       ],
       answer: 0,
       explain: {
@@ -324,8 +324,8 @@ AMRQuiz.mount('ch06-post', {
       },
       options: [
         { th: 'แบบจำลองควรใช้สมการเชิงอนุพันธ์ย่อยแทนสมการสามัญ เพื่อให้สะท้อนการกระจายตัวเชิงพื้นที่', en: 'It should use partial rather than ordinary differential equations, to capture spatial variation' },
-        { th: 'แบบจำลองควรแยกออกเป็นหลายไฟล์ตามระบบย่อย เพื่อให้ทีมงานแบ่งกันพัฒนาได้สะดวกขึ้น', en: 'It should be split across files by subsystem, so the team can develop it in parallel' },
-        { th: 'แบบจำลองยังไม่ครบ เพราะยังขาดพลวัตของคาร์บอนไดออกไซด์ซึ่งมีผลต่อการสังเคราะห์แสงโดยตรง', en: 'It is still incomplete, lacking the carbon-dioxide dynamics that drive photosynthesis' },
+        { th: 'แบบจำลองควรแยกออกเป็นหลายไฟล์ตามระบบย่อย เพื่อให้ทีมงานแบ่งกันพัฒนาและทดสอบทีละส่วนได้', en: 'It should be split across files by subsystem, so the team can develop and test each part' },
+        { th: 'แบบจำลองยังไม่ครบ เพราะยังขาดพลวัตของคาร์บอนไดออกไซด์ ซึ่งมีผลโดยตรงต่อการสังเคราะห์แสงและการเติบโต', en: 'It is still incomplete, lacking the carbon-dioxide dynamics that drive photosynthesis and growth' },
         { th: 'แบบจำลองละเอียดเกินความจำเป็นสำหรับการปรับจูน ซึ่งต้องการเพียง \\( K, \\tau, \\theta \\) สามค่า', en: 'It is finer than tuning requires, which needs only the three numbers \\( K, \\tau, \\theta \\)' }
       ],
       answer: 3,

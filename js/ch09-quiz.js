@@ -89,9 +89,9 @@ AMRQuiz.mount('ch09-pre', {
         en: 'An inverse-kinematics routine using \\( \\arctan(y/x) \\) instead of \\( \\operatorname{atan2}(y, x) \\) shows what symptom?'
       },
       options: [
-        { th: 'ความเร็วของข้อต่อพุ่งสูงผิดปกติเมื่อเข้าใกล้ขอบของปริภูมิทำงานด้านนอก', en: 'Joint speeds rise abnormally as the outer edge of the workspace is approached' },
-        { th: 'โปรแกรมคืนคำตอบเพียงชุดเดียวแทนที่จะเป็นสองชุด ทำให้เลือกท่าที่เหมาะสมไม่ได้', en: 'The routine returns one solution instead of two, so the better pose cannot be chosen' },
-        { th: 'ค่ามุมคลาดเคลื่อนไปเล็กน้อยอย่างสม่ำเสมอ ซึ่งชดเชยได้ด้วยการบวกค่าคงที่เข้าไป', en: 'A small consistent angular error, correctable by adding a constant' },
+        { th: 'ความเร็วของข้อต่อพุ่งสูงผิดปกติเมื่อเข้าใกล้ขอบของปริภูมิทำงานด้านนอก', en: 'Joint speeds rise abnormally as the arm approaches the outer edge of its workspace' },
+        { th: 'โปรแกรมคืนคำตอบเพียงชุดเดียวแทนที่จะเป็นสองชุด ทำให้เลือกท่าที่เหมาะสมไม่ได้', en: 'The routine returns one solution instead of two, so the better of the two poses cannot be chosen' },
+        { th: 'ค่ามุมคลาดเคลื่อนไปเล็กน้อยอย่างสม่ำเสมอ ซึ่งชดเชยได้ด้วยการบวกค่าคงที่เข้าไป', en: 'A small systematic angular error, correctable by adding a constant offset' },
         { th: 'หุ่นยนต์เหวี่ยงไปอยู่ด้านตรงข้ามของฐาน เมื่อเป้าหมายอยู่ในจตุภาคที่สองหรือสาม', en: 'The robot swings to the opposite side of its base for targets in the second or third quadrant' }
       ],
       answer: 3,
@@ -220,7 +220,7 @@ AMRQuiz.mount('ch09-post', {
         en: 'An arm with \\( L_1 = 400 \\) mm and \\( L_2 = 250 \\) mm is commanded to a point 700 mm from the base. What should the program do?'
       },
       options: [
-        { th: 'เลือกคำตอบที่ใกล้เคียงที่สุด คือเหยียดแขนตรงไปทางนั้นแล้วหยุดที่ขอบปริภูมิทำงาน', en: 'Take the nearest solution, extending straight that way and stopping at the workspace edge' },
+        { th: 'เลือกคำตอบที่ใกล้เคียงที่สุด คือเหยียดแขนตรงไปทางนั้นแล้วหยุดที่ขอบปริภูมิทำงานของแขน', en: 'Take the nearest solution, extending straight that way and stopping at the workspace edge' },
         { th: 'รายงานว่าเอื้อมไม่ถึง เพราะ \\( c_2 \\) ที่คำนวณได้มีค่า 1.34 ซึ่งเกินช่วงของอาร์กโคไซน์', en: 'Report it unreachable: the computed \\( c_2 \\) is 1.34, outside the range of arc cosine' },
         { th: 'ใช้คำตอบแบบข้อศอกลงแทน เพราะข้อศอกลงให้ระยะเอื้อมที่มากกว่าข้อศอกขึ้นเสมอ', en: 'Use the elbow-down solution, which always reaches further than elbow up' },
         { th: 'คำนวณต่อไปตามปกติ แล้วปล่อยให้ตัวควบคุมของหุ่นยนต์ตรวจจับขีดจำกัดเองในภายหลัง', en: 'Compute on as normal and let the robot controller catch the limit later' }
@@ -288,7 +288,7 @@ AMRQuiz.mount('ch09-post', {
         en: 'A packing line must pick 70 fruits a minute within a 600 mm span. Which structure, and why?'
       },
       options: [
-        { th: 'แบบอนุกรม เพราะแก้จลนศาสตร์ย้อนกลับได้ง่ายกว่า ตัวควบคุมจึงคำนวณได้ทันทุกรอบ', en: 'Serial: its inverse kinematics is easier, so the controller keeps up each cycle' },
+        { th: 'แบบอนุกรม เพราะแก้จลนศาสตร์ย้อนกลับได้ง่ายกว่า ตัวควบคุมจึงคำนวณได้ทันทุกรอบ', en: 'Serial: its inverse kinematics is simpler, so the controller keeps up on every cycle' },
         { th: 'แบบขนาน เพราะปริภูมิทำงานกว้างกว่าเมื่อเทียบกับขนาดตัวของหุ่นยนต์ที่ติดตั้งไป', en: 'Parallel: its workspace is larger for the size of the robot that is installed' },
         { th: 'แบบอนุกรม เพราะความแข็งเกร็งสูงกว่า ความคลาดเคลื่อนจึงไม่สะสมไปตามโซ่ของลิงก์', en: 'Serial: it is stiffer, so errors do not accumulate along the chain of links' },
         { th: 'แบบขนาน เพราะมอเตอร์อยู่ที่ฐาน มวลที่ต้องเร่งจึงน้อย และปริภูมิแคบก็ยังพอกับงานนี้', en: 'Parallel: the motors stay on the base, so little mass accelerates and the span suffices' }
@@ -323,7 +323,7 @@ AMRQuiz.mount('ch09-post', {
       },
       options: [
         { th: 'ต้องสอบเทียบหุ่นยนต์ทั้งตัวก่อนทุกครั้ง มิฉะนั้นโปรแกรมนอกสายการผลิตจะใช้ไม่ได้เลย', en: 'Calibrate the whole robot first, or offline programming cannot be used at all' },
-        { th: 'ต้องสอนจุดใหม่ทั้งหมดบนหุ่นยนต์จริง เพราะจุดที่สร้างในโปรแกรมจำลองใช้แทนกันไม่ได้', en: 'Re-teach every point on the real robot, simulated points being unusable as substitutes' },
+        { th: 'ต้องสอนจุดใหม่ทั้งหมดบนหุ่นยนต์จริง เพราะจุดที่สร้างในโปรแกรมจำลองใช้แทนกันไม่ได้', en: 'Re-teach every point on the real robot, since simulated points are unusable as substitutes' },
         { th: 'เดินได้เลยที่ความเร็วปกติ เพราะการตรวจในโปรแกรมครอบคลุมทุกความเสี่ยงที่เป็นไปได้แล้ว', en: 'Run at full speed: the checks in software have covered every possible risk' },
         { th: 'ต้องเดินรอบแรกที่ความเร็วต่ำและแตะจุดอ้างอิงจริง เพราะโปรแกรมใช้ค่าออกแบบไม่ใช่ค่าจริง', en: 'Run the first pass slowly and touch up a real reference, the software having used design values' }
       ],

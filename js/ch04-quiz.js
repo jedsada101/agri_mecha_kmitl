@@ -59,8 +59,8 @@ AMRQuiz.mount('ch04-pre', {
       },
       options: [
         { th: 'เครื่องจะยังเดินต่อได้แม้สายสัญญาณขาด เพราะสัญญาณที่หายไปดูเหมือนไม่มีใครกดปุ่ม', en: 'The machine keeps running even with a broken wire, because the absent signal looks like nobody pressed it' },
-        { th: 'เครื่องจะตอบสนองต่อการกดปุ่มช้าลงประมาณหนึ่งรอบสแกนเมื่อเทียบกับแบบปกติปิด', en: 'The machine responds to the button about one scan later than it would with a closed contact' },
-        { th: 'เครื่องจะทำงานเหมือนเดิมทุกประการ เพียงต้องกลับลอจิกในโปรแกรมให้ตรงกับการเดินสาย', en: 'The machine behaves identically, provided the program logic is inverted to match the wiring' },
+        { th: 'เครื่องจะตอบสนองต่อการกดปุ่มช้าลงประมาณหนึ่งรอบสแกนเมื่อเทียบกับแบบปกติปิด', en: 'The machine responds to the button about one scan later than it would with a normally-closed contact' },
+        { th: 'เครื่องจะทำงานเหมือนเดิมทุกประการ เพียงต้องกลับลอจิกในโปรแกรมให้ตรงกับการเดินสาย', en: 'The machine behaves identically, provided the program logic is inverted to match the wiring as installed' },
         { th: 'เครื่องจะหยุดเองทุกครั้งที่สายสัญญาณขาด ซึ่งทำให้เสียเวลาผลิตโดยไม่จำเป็น', en: 'The machine stops by itself whenever the wire breaks, wasting production time needlessly' }
       ],
       answer: 0,

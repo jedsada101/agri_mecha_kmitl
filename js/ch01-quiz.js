@@ -21,9 +21,9 @@ AMRQuiz.mount('ch01-pre', {
         en: 'Of these four machines, which most deserves to be called a mechatronic design?'
       },
       options: [
-        { th: 'รถไถที่เปลี่ยนจากเครื่องยนต์ดีเซลมาเป็นมอเตอร์ไฟฟ้า โดยใช้โครงสร้างและชุดส่งกำลังเดิมทั้งหมด', en: 'A tiller re-engined from diesel to an electric motor, keeping the original frame and drivetrain' },
+        { th: 'รถไถที่เปลี่ยนจากเครื่องยนต์ดีเซลมาเป็นมอเตอร์ไฟฟ้า โดยใช้โครงสร้างและชุดส่งกำลังเดิมทั้งหมด', en: 'A tiller re-engined from diesel to an electric motor, keeping the original frame and drivetrain unchanged' },
         { th: 'แขนเก็บผลไม้ที่ลดความแข็งแรงของโครงลงเพื่อให้เบา แล้วชดเชยการสั่นด้วยอัลกอริทึมควบคุม', en: 'A picking arm made lighter by reducing structural stiffness, with vibration handled in the control algorithm' },
-        { th: 'เครื่องสีข้าวที่ติดจอสัมผัสและเชื่อมต่ออินเทอร์เน็ตเพื่อรายงานปริมาณการผลิตรายวัน', en: 'A rice mill fitted with a touchscreen and internet link to report daily output' },
+        { th: 'เครื่องสีข้าวที่ติดจอสัมผัสและเชื่อมต่ออินเทอร์เน็ตเพื่อรายงานปริมาณการผลิตรายวัน', en: 'A rice mill fitted with a touchscreen and an internet link that reports its daily production volume' },
         { th: 'เครื่องหยอดเมล็ดที่เพิ่มเซนเซอร์นับเมล็ดไว้ตรวจสอบการทำงานหลังออกแบบกลไกเสร็จแล้ว', en: 'A seeder given a seed-counting sensor to verify operation after the mechanism was finalised' }
       ],
       answer: 1,
@@ -56,9 +56,9 @@ AMRQuiz.mount('ch01-pre', {
       },
       options: [
         { th: 'แบบติดตั้งอยู่กับที่ เพราะฐานของหุ่นยนต์ยึดแน่น ส่วนที่เคลื่อนที่คือชิ้นงาน', en: 'Fixed, because the robot&rsquo;s base is bolted down and it is the workpiece that moves' },
-        { th: 'แบบผสม เพราะมีทั้งแขนกลที่ยึดแน่นและเป้าหมายที่เปลี่ยนตำแหน่งได้อิสระ', en: 'Hybrid, because it combines a bolted arm with a freely repositioning target' },
-        { th: 'ไม่จัดเป็นหุ่นยนต์ เพราะทำงานซ้ำรูปแบบเดียวและไม่ได้เคลื่อนที่ไปที่อื่น', en: 'Not a robot, since it repeats one pattern and never travels anywhere' },
-        { th: 'แบบเคลื่อนที่ เพราะสิ่งที่หุ่นยนต์ทำงานด้วยคือสัตว์ที่เคลื่อนไหวได้ตลอดเวลา', en: 'Mobile, because what it works on is an animal that moves continuously' }
+        { th: 'แบบผสม เพราะมีทั้งแขนกลที่ยึดแน่นและเป้าหมายที่เปลี่ยนตำแหน่งได้อิสระ', en: 'Hybrid, because it combines an arm that is bolted down with a freely repositioning target' },
+        { th: 'ไม่จัดเป็นหุ่นยนต์ เพราะทำงานซ้ำรูปแบบเดียวและไม่ได้เคลื่อนที่ไปที่อื่น', en: 'Not a robot, since it repeats one pattern and never travels anywhere itself' },
+        { th: 'แบบเคลื่อนที่ เพราะสิ่งที่หุ่นยนต์ทำงานด้วยคือสัตว์ที่เคลื่อนไหวได้ตลอดเวลา', en: 'Mobile, because the thing it works on is an animal that moves about continuously' }
       ],
       answer: 0,
       explain: {
@@ -72,7 +72,7 @@ AMRQuiz.mount('ch01-pre', {
         en: 'Which statement most precisely separates an automatic machine from an autonomous one?'
       },
       options: [
-        { th: 'automatic ใช้เซนเซอร์เพียงไม่กี่ตัว ส่วน autonomous ต้องใช้เซนเซอร์จำนวนมากและกล้อง', en: 'Automatic uses only a few sensors; autonomous requires many sensors and cameras' },
+        { th: 'automatic ใช้เซนเซอร์เพียงไม่กี่ตัว ส่วน autonomous ต้องใช้เซนเซอร์จำนวนมาก กล้อง และการประมวลผลภาพ', en: 'Automatic uses only a few sensors; autonomous requires many sensors, cameras and image processing' },
         { th: 'automatic เป็นคำที่ใช้กับเครื่องจักรกล ส่วน autonomous ใช้กับระบบที่มีซอฟต์แวร์ควบคุม', en: 'Automatic describes mechanical machines; autonomous describes software-controlled systems' },
         { th: 'automatic ทำตามลำดับที่กำหนดไว้ล่วงหน้า ส่วน autonomous เลือกการกระทำจากข้อมูลที่รับเข้ามาขณะนั้น', en: 'Automatic follows a predefined sequence; autonomous chooses its action from data available at the time' },
         { th: 'automatic ทำงานโดยไม่ต้องมีคนอยู่ใกล้ ส่วน autonomous ต้องมีผู้ควบคุมคอยกำกับดูแลอยู่เสมอ', en: 'Automatic needs nobody nearby; autonomous always needs a supervisor watching over it' }
@@ -238,7 +238,7 @@ AMRQuiz.mount('ch01-post', {
       },
       options: [
         { th: 'เพราะหุ่นยนต์ติดตั้งกับที่วัดผลด้วยจำนวนครั้งต่อเวลา ส่วนแบบเคลื่อนที่วัดด้วยสัดส่วนพื้นที่ที่ครอบคลุม', en: 'Because a fixed robot is measured in picks per unit time, a mobile one in area covered' },
-        { th: 'เพราะหุ่นยนต์ติดตั้งกับที่มีกำลังขับสูงกว่า จึงได้ประโยชน์จากการเพิ่มความเร็วมากกว่าเสมอ', en: 'Because a fixed robot has more drive power and so always gains more from extra speed' },
+        { th: 'เพราะหุ่นยนต์ติดตั้งกับที่มีกำลังขับสูงกว่า จึงได้ประโยชน์จากการเพิ่มความเร็วมากกว่าแบบเคลื่อนที่เสมอ', en: 'Because a fixed robot has more drive power and always gains more from extra speed than a mobile one' },
         { th: 'เพราะหุ่นยนต์เคลื่อนที่มีความคลาดเคลื่อนสะสม ทำให้ความเร็วที่เพิ่มไม่ส่งผลต่อผลิตภาพเลย', en: 'Because a mobile robot&rsquo;s accumulated error means added speed does not raise output at all' },
         { th: 'เพราะปริมาตรทำงานของหุ่นยนต์ติดตั้งกับที่ขยายตามความเร็วที่เพิ่มขึ้นในแต่ละรอบการหยิบ', en: 'Because a fixed robot&rsquo;s workspace grows with speed on each pick cycle' }
       ],
@@ -323,8 +323,8 @@ AMRQuiz.mount('ch01-post', {
       },
       options: [
         { th: 'หุ่นยนต์ในแปลงไม่มีมาตรฐานความปลอดภัยรองรับ จึงไม่มีเกณฑ์ให้ออกแบบตามได้', en: 'Field robots have no safety standard to work to, leaving no criteria to design against' },
-        { th: 'หุ่นยนต์ในแปลงใช้แรงดันไฟฟ้าสูงกว่า จึงมีความเสี่ยงทางไฟฟ้าต่อผู้ปฏิบัติงานมากกว่า', en: 'Field robots run at higher voltages, raising the electrical risk to operators' },
-        { th: 'หุ่นยนต์ในแปลงเคลื่อนที่เร็วกว่า จึงมีพลังงานจลน์สูงกว่าเมื่อเกิดการชนกับสิ่งกีดขวาง', en: 'A field robot moves faster, carrying more kinetic energy into any collision' },
+        { th: 'หุ่นยนต์ในแปลงใช้แรงดันไฟฟ้าสูงกว่า จึงมีความเสี่ยงทางไฟฟ้าต่อผู้ปฏิบัติงานมากกว่า', en: 'Field robots run at higher voltages, raising the electrical risk to anyone working near them' },
+        { th: 'หุ่นยนต์ในแปลงเคลื่อนที่เร็วกว่า จึงมีพลังงานจลน์สูงกว่าเมื่อเกิดการชนกับสิ่งกีดขวาง', en: 'A field robot moves faster, carrying more kinetic energy into a collision with an obstacle' },
         { th: 'พื้นที่ทำงานล้อมรั้วไม่ได้ เครื่องจึงต้องตรวจจับคนและสัตว์ได้เองรอบคันตลอดเวลา', en: 'The working area cannot be fenced, so the machine itself must detect people and animals all round' }
       ],
       answer: 3,

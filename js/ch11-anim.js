@@ -247,7 +247,7 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   /* ------------------------------------------------------ Animation 11.3 */
-  var M3 = { X0: 64, X1: 548, Y0: 50, Y1: 330, N: 10 };
+  var M3 = { X0: 64, X1: 548, Y0: 50, Y1: 330, N: 8 };   // the eight-year life of worked example 11.5
 
   /* The present value of B received every year for t years. */
   function annuity(t, r) {

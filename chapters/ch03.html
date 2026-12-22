@@ -369,7 +369,6 @@
             <tr><td><span data-lang-th>ADC 12 บิต</span><span data-lang-en>12-bit ADC</span></td><td>0.0061</td><td>0.015&nbsp;%</td><td>0.0061</td><td>0.25&nbsp;%</td></tr>
             <tr><td><span data-lang-th>ปัดเศษตอนสเกล</span><span data-lang-en>Rounding in the scaling</span></td><td>0.050</td><td>0.98&nbsp;%</td><td>0.050</td><td>16.6&nbsp;%</td></tr>
             <tr><td><b><span data-lang-th>รวมแบบกำลังสอง (RSS)</span><span data-lang-en>Total, in quadrature (RSS)</span></b></td><td><b>0.505</b></td><td>100&nbsp;%</td><td><b>0.123</b></td><td>100&nbsp;%</td></tr>
-            <tr><td><span data-lang-th>ถ้าทุกด่านเอนไปทางเดียวกัน คือบวกตรง ๆ</span><span data-lang-en>If every stage leans the same way: added directly</span></td><td>0.606</td><td>&mdash;</td><td>0.206</td><td>&mdash;</td></tr>
           </tbody>
         </table>
       </div>
@@ -384,10 +383,9 @@
         <span data-lang-en>Case B is the same system with only the sensor changed. Lift the worst stage and the stages that did not matter become the ones that do: conditioning and rounding, together 2&nbsp;% before, now take a third between them. This is why an error budget has to be recomputed every time any one component changes, rather than once at design time.</span>
       </p>
 
-
       <p>
-        <span data-lang-th>แถวสุดท้ายตอบคำถามที่ตารางนี้ชวนให้ถามเสมอ ว่าทำไมผลรวมจึงน้อยกว่าการบวกเลขในคอลัมน์ตรง ๆ การบวกแบบกำลังสองใช้ได้ก็ต่อเมื่อความคลาดเคลื่อนทั้งสี่เป็นแบบสุ่มและไม่สัมพันธ์กัน จึงหักล้างกันเองได้บางส่วน แต่ค่า ±0.5 °C ในแผ่นข้อมูลไม่ใช่ส่วนเบี่ยงเบนมาตรฐาน มันคือขอบเขตของค่าเยื้องที่ค่อนข้างคงที่สำหรับเซนเซอร์ตัวหนึ่ง ๆ ซึ่งเป็นความคลาดเคลื่อนเชิงระบบและบวกกันตรง ๆ ตามกฎผสมใน §8.4.4 ค่า 0.505 จึงเป็นกรณีดีที่สุด ส่วน 0.606 คือกรณีที่ทุกด่านเอนไปทางเดียวกัน ความจริงของเซนเซอร์ตัวที่ถืออยู่อยู่ระหว่างสองค่านี้</span>
-        <span data-lang-en>The last row answers the question this table always provokes: why is the total smaller than its own column added up? Quadrature is valid only while all four errors are random and uncorrelated, so that they partly cancel one another. A datasheet&rsquo;s &plusmn;0.5 &deg;C is not a standard deviation, though: it bounds an offset that stays more or less fixed for one particular sensor, which makes it systematic, and systematic terms add directly &mdash; the mixed rule of &sect;8.4.4. So 0.505 is the best case, 0.606 is what happens when every stage leans the same way, and the truth for the sensor in your hand lies between them.</span>
+        <span data-lang-th>เหลือคำถามที่ตารางนี้ชวนให้ถามเสมอ ว่าทำไมผลรวมจึงน้อยกว่าการบวกเลขในคอลัมน์ตรง ๆ ซึ่งได้ 0.606 ไม่ใช่ 0.505 การบวกแบบกำลังสองใช้ได้ก็ต่อเมื่อความคลาดเคลื่อนทั้งสี่เป็นแบบสุ่มและไม่สัมพันธ์กัน จึงหักล้างกันเองได้บางส่วน แต่ค่า ±0.5 °C ในแผ่นข้อมูลไม่ใช่ส่วนเบี่ยงเบนมาตรฐาน มันคือขอบเขตของค่าเยื้องที่ค่อนข้างคงที่สำหรับเซนเซอร์ตัวหนึ่ง ๆ ซึ่งเป็นความคลาดเคลื่อนเชิงระบบและบวกกันตรง ๆ ตามกฎผสมใน §8.4.4 ค่า 0.505 จึงเป็นกรณีดีที่สุด ส่วน 0.606 คือกรณีที่ทุกด่านเอนไปทางเดียวกัน ความจริงของเซนเซอร์ตัวที่ถืออยู่อยู่ระหว่างสองค่านี้</span>
+        <span data-lang-en>That leaves the question this table always provokes: why is the total smaller than its own column added up, which gives 0.606 rather than 0.505? Quadrature is valid only while all four errors are random and uncorrelated, so that they partly cancel one another. A datasheet&rsquo;s &plusmn;0.5 &deg;C is not a standard deviation, though: it bounds an offset that stays more or less fixed for one particular sensor, which makes it systematic, and systematic terms add directly &mdash; the mixed rule of &sect;8.4.4. So 0.505 is the best case, 0.606 is what happens when every stage leans the same way, and the truth for the sensor in your hand lies between them.</span>
       </p>
 
       <div class="callout callout--warn">

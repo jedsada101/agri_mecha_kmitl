@@ -853,19 +853,19 @@
               <td><span data-lang-th>แบ็กแลชเมื่อกลับทาง</span><span data-lang-en>Backlash on reversal</span></td>
               <td><span data-lang-th>สุ่ม</span><span data-lang-en>random</span></td>
               <td>0.050</td>
-              <td>7.6&nbsp;%</td>
+              <td>7.1&nbsp;%</td>
             </tr>
             <tr>
               <td><span data-lang-th>ความเที่ยงตรงตามแค็ตตาล็อก</span><span data-lang-en>Catalogue repeatability</span></td>
               <td><span data-lang-th>สุ่ม</span><span data-lang-en>random</span></td>
               <td>0.020</td>
-              <td>3.1&nbsp;%</td>
+              <td>1.1&nbsp;%</td>
             </tr>
             <tr>
               <td><span data-lang-th>ความละเอียดของตัวเข้ารหัส สมการ (8.10)</span><span data-lang-en>Encoder resolution, equation (8.10)</span></td>
               <td><span data-lang-th>สุ่ม</span><span data-lang-en>random</span></td>
               <td>0.005</td>
-              <td>0.8&nbsp;%</td>
+              <td>0.07&nbsp;%</td>
             </tr>
             <tr>
               <td><b><span data-lang-th>รวม: ระบบ 0.600 บวก สุ่ม 0.054</span><span data-lang-en>Total: systematic 0.600 plus random 0.054</span></b></td>
@@ -878,8 +878,13 @@
       </div>
 
       <p>
-        <span data-lang-th>อัตราส่วนต่อความเที่ยงตรงคือ \( 0.654/0.020 = 32.7 \) เท่า ซึ่งตกกลางช่วง “สิบถึงห้าสิบเท่า” ที่ §8.4.1 บอกไว้พอดี ตัวเลขนั้นจึงไม่ใช่กฎที่ต้องท่องจำ แต่เป็นผลลัพธ์ที่คำนวณได้ และคำนวณใหม่ได้ทุกครั้งที่เปลี่ยนภาระ เปลี่ยนระยะเอื้อม หรือย้ายเครื่องไปห้องที่คุมอุณหภูมิ สิ่งที่งบบอกชัดที่สุดคือสัดส่วน ความคลาดเคลื่อนเชิงระบบกินงบถึง 91.7 % ส่วนที่เป็นสุ่มทั้งหมดรวมกันเหลือ 8.3 % และความละเอียดของตัวเข้ารหัสที่ตัวอย่าง 8.2 คำนวณไว้อย่างประณีตนั้นมีส่วนร่วมเพียง 0.8 % ซึ่งคือบทเรียนเดียวกับที่ตัวอย่างนั้นสรุปไว้ เพียงแต่ตอนนี้มีตัวเลขกำกับ</span>
-        <span data-lang-en>The ratio to repeatability is \( 0.654/0.020 = 32.7 \), landing in the middle of the ten-to-fifty band §8.4.1 quotes. That band is therefore not a rule to memorise but a computed result, recomputable whenever the payload, the reach or the room temperature changes. What the budget says most clearly is the split: systematic errors take 91.7 % of it, every random term together leaves 8.3 %, and the encoder resolution that worked example 8.2 computed so carefully contributes 0.8 % — the same lesson that example draws, now with a figure attached.</span>
+        <span data-lang-th>คอลัมน์ “ส่วนร่วม” คือส่วนที่แต่ละแถวมีในผลรวม 0.654 mm แถวเชิงระบบมีส่วนเท่าขนาดของมันเอง เพราะมันบวกกันตรง ๆ ส่วนแถวสุ่มมีส่วนเพียง \( e_i^{2}/(e_{\text{rnd}}\,e_{\text{total}}) \) เพราะการบวกแบบกำลังสองทำให้ค่าสุ่มที่เล็กกว่าถูกค่าที่ใหญ่กว่ากลืนไปเกือบหมด แบ็กแลชขนาด 0.050 mm จึงนับเป็น 7.1 % ขณะที่ความละเอียดของตัวเข้ารหัสขนาด 0.005 mm นับเป็นเพียง 0.07 % คือหนึ่งในร้อยของแบ็กแลช ไม่ใช่หนึ่งในสิบอย่างที่ขนาดชวนให้คิด</span>
+        <span data-lang-en>The “share” column is each row’s part of the 0.654 mm total. A systematic row contributes its full size, because those add directly; a random row contributes only \( e_i^{2}/(e_{\text{rnd}}\,e_{\text{total}}) \), because quadrature lets a larger random term swallow a smaller one almost whole. So the 0.050 mm of backlash counts for 7.1 % while the 0.005 mm of encoder resolution counts for 0.07 % — a hundredth of the backlash rather than the tenth their sizes suggest.</span>
+      </p>
+
+      <p>
+        <span data-lang-th>อัตราส่วนต่อความเที่ยงตรงคือ \( 0.654/0.020 = 32.7 \) เท่า ซึ่งตกกลางช่วง “สิบถึงห้าสิบเท่า” ที่ §8.4.1 บอกไว้พอดี ตัวเลขนั้นจึงไม่ใช่กฎที่ต้องท่องจำ แต่เป็นผลลัพธ์ที่คำนวณได้ และคำนวณใหม่ได้ทุกครั้งที่เปลี่ยนภาระ เปลี่ยนระยะเอื้อม หรือย้ายเครื่องไปห้องที่คุมอุณหภูมิ สิ่งที่งบบอกชัดที่สุดคือสัดส่วน ความคลาดเคลื่อนเชิงระบบกินงบถึง 91.7 % ส่วนที่เป็นสุ่มทั้งหมดรวมกันเหลือ 8.3 % และความละเอียดของตัวเข้ารหัสที่ตัวอย่าง 8.2 คำนวณไว้อย่างประณีตนั้นมีส่วนร่วมเพียง 0.07 % ซึ่งคือบทเรียนเดียวกับที่ตัวอย่างนั้นสรุปไว้ เพียงแต่ตอนนี้มีตัวเลขกำกับ</span>
+        <span data-lang-en>The ratio to repeatability is \( 0.654/0.020 = 32.7 \), landing in the middle of the ten-to-fifty band §8.4.1 quotes. That band is therefore not a rule to memorise but a computed result, recomputable whenever the payload, the reach or the room temperature changes. What the budget says most clearly is the split: systematic errors take 91.7 % of it, every random term together leaves 8.3 %, and the encoder resolution that worked example 8.2 computed so carefully contributes 0.07 % — the same lesson that example draws, now with a figure attached.</span>
       </p>
 
       <div class="callout callout--warn">
